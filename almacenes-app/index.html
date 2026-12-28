@@ -1,0 +1,516 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L. · Control de Almacenes</title>
+  <link rel="icon" href="assets/Logo ML.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/Logo ML.jpg" alt="Logo ML" class="brand-logo" />
+        <div>
+          <h1>MORALES LARRAZABAL M.L.</h1>
+          <p>Consultoría y Construcciones S.R.L. · Almacenes</p>
+        </div>
+      </div>
+      <div class="session-box">
+        <label>Usuario</label>
+        <input id="sessionUser" type="text" placeholder="Nombre responsable" />
+        <label>Rol</label>
+        <select id="sessionRole">
+          <option value="Administrador">Administrador</option>
+          <option value="Jefe de Logística">Jefe de Logística</option>
+          <option value="Almacén General">Almacén General</option>
+          <option value="Almacén de Obra">Almacén de Obra</option>
+          <option value="Compras">Compras</option>
+          <option value="Mantenimiento">Mantenimiento</option>
+          <option value="Auditor">Auditor (lectura)</option>
+        </select>
+        <label>Almacén / Obra activa</label>
+        <select id="sessionWarehouse"></select>
+        <button class="btn secondary small" id="btnSaveSession">Guardar sesión</button>
+      </div>
+      <nav class="nav" id="nav">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="items">Base de datos de ítems</button>
+        <button data-view="movements">Ingresos / Salidas</button>
+        <button data-view="receipts">Comprobantes</button>
+        <button data-view="stock">Stock por almacén</button>
+        <button data-view="assets">Activos / Fichas</button>
+        <button data-view="orders">Pedidos</button>
+        <button data-view="reports">Reportes / Kardex</button>
+        <button data-view="settings">Configuración</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sync-status" id="sidebarSync">BD local</div>
+        <button class="btn ghost small" id="btnExport">Exportar datos (JSON)</button>
+        <label class="btn ghost small file-label">Importar JSON<input type="file" id="importFile" accept="application/json" hidden></label>
+        <button class="btn ghost small danger-text" id="btnReset">Restablecer demo</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="viewTitle">Dashboard</h2>
+          <p id="viewSubtitle" class="muted">Resumen general de almacenes y movimientos.</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="pill" id="clock"></div>
+          <button class="btn primary" id="quickNewIngreso">+ Ingreso</button>
+          <button class="btn" id="quickNewSalida">+ Salida/Transferencia</button>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view">
+        <div class="cards">
+          <div class="card stat"><div class="stat-label">Ítems en base</div><div class="stat-value" id="statItems">0</div><div class="stat-note">Catálogo maestro</div></div>
+          <div class="card stat"><div class="stat-label">Stock total (unidades)</div><div class="stat-value" id="statStock">0</div><div class="stat-note">En todos los almacenes</div></div>
+          <div class="card stat"><div class="stat-label">Comprobantes</div><div class="stat-value" id="statReceipts">0</div><div class="stat-note">Ingresos / salidas / transferencias</div></div>
+          <div class="card stat warn"><div class="stat-label">Alertas stock mínimo</div><div class="stat-value" id="statAlerts">0</div><div class="stat-note">Ítems bajo mínimo</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3>Movimientos recientes</h3><span class="muted">Últimos 10</span></div>
+            <div class="table-wrap"><table class="table" id="tblRecent"><thead><tr><th>Fecha</th><th>Tipo</th><th>N°</th><th>Origen</th><th>Destino</th><th>Responsable</th></tr></thead><tbody></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Stock por categoría</h3><span class="muted">Consolidado</span></div>
+            <div id="categoryBars" class="bars"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Alertas de stock mínimo</h3><span class="muted">Requieren reposición / compra</span></div>
+          <div class="table-wrap"><table class="table" id="tblAlerts"><thead><tr><th>Código</th><th>Ítem</th><th>Categoría</th><th>Almacén</th><th>Stock</th><th>Mínimo</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="view-items" class="view hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3>Catálogo maestro de ítems</h3>
+            <div class="row gap">
+              <input id="itemSearch" class="search" placeholder="Buscar por código, nombre, categoría..." />
+              <select id="itemCategoryFilter"></select>
+              <button class="btn primary" id="btnNewItem">+ Nuevo ítem</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="table" id="tblItems"><thead><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Unidad</th><th>Stock mín.</th><th>Stock total</th><th>Precio ref. / vigente</th><th>Estado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-header">
+            <h3>Registro de precios · MATERIALES ABRIL 2023 <span class="badge" id="priceCountBadge">0</span></h3>
+            <div class="row gap">
+              <input id="priceSearch" class="search" placeholder="Buscar insumo en el listado de abril 2023 por ID o nombre..." />
+            </div>
+          </div>
+          <p class="muted small-note" style="margin-bottom:10px">Los precios de <strong>MATERIALES-ABRIL-2023</strong> (6.709 registros) son <strong>referenciales e históricos</strong>; las columnas <em>Estado</em> y <em>Clasificación</em> no se utilizan. Registre el <strong>precio vigente</strong> manualmente por insumo, proveedor y fecha; también puede extraer un insumo de esta lista al catálogo maestro con código automático.</p>
+          <div class="table-wrap"><table class="table" id="tblPriceRef"><thead><tr><th>ID</th><th>Descripción (abril 2023)</th><th>U.M.</th><th>Precio abril 2023</th><th>Precio vigente</th><th>Proveedor / Fecha</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="view-movements" class="view hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 id="movementFormTitle">Registrar movimiento</h3><div class="row gap"><span class="badge" id="movementCodePreview">FOR-ALM-01</span></div></div>
+            <form id="movementForm" class="form">
+              <div class="form-grid">
+                <label>Tipo de movimiento
+                  <select id="movType" required>
+                    <option value="INGRESO">INGRESO (FOR-ALM-01)</option>
+                    <option value="SALIDA">SALIDA (FOR-ALM-02)</option>
+                    <option value="TRANSFERENCIA">TRANSFERENCIA (FOR-ALM-02)</option>
+                    <option value="DEVOLUCION">DEVOLUCIÓN (FOR-ALM-05)</option>
+                    <option value="AJUSTE">AJUSTE (FOR-ALM-12)</option>
+                  </select>
+                </label>
+                <label>Fecha y hora <input type="datetime-local" id="movDate" required /></label>
+                <label>Almacén origen <select id="movOrigin" required></select></label>
+                <label>Almacén / Obra destino <select id="movDest"></select></label>
+                <label>Documento respaldo (factura/guía/OC) <span class="opt-tag">Opcional</span>
+                  <input id="movDoc" placeholder="Ej. Factura 001-123" />
+                </label>
+                <label>Proveedor / Origen <span class="opt-tag">Opcional</span>
+                  <input id="movSupplier" placeholder="Proveedor o procedencia" />
+                </label>
+                <label>Responsable de entrega
+                  <input id="movDeliverer" placeholder="Nombre quien entrega" required />
+                </label>
+                <label>Responsable de recepción
+                  <input id="movReceiver" placeholder="Nombre quien recibe" required />
+                </label>
+              </div>
+              <label>Motivo / Área de trabajo / Referencia <span class="opt-tag">Opcional</span>
+                <input id="movReason" placeholder="Ej. Obra ML - muro perimetral / mantenimiento" />
+              </label>
+              <label>Observaciones / comentarios <span class="opt-tag">Opcional</span>
+                <textarea id="movNotes" rows="2" placeholder="Defectos, faltantes, sobrantes, estado del material..."></textarea>
+              </label>
+
+              <div class="detail-block">
+                <div class="detail-header">
+                  <h4>Detalle de ítems</h4>
+                  <button type="button" class="btn secondary small" id="btnAddLine">+ Agregar línea</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="table" id="tblLines">
+                    <thead><tr><th style="width:28%">Ítem</th><th>Código</th><th>Unidad</th><th>Stock origen</th><th style="width:10%">Cantidad</th><th>Estado/Obs.</th><th></th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="signatures">
+                <div class="sig-box">
+                  <div class="sig-head"><span>Firma responsable de entrega</span><button type="button" class="btn ghost small" data-clear-sig="sigDeliver">Limpiar</button></div>
+                  <canvas id="sigDeliver" width="420" height="160" class="sig-canvas"></canvas>
+                </div>
+                <div class="sig-box">
+                  <div class="sig-head"><span>Firma responsable de recepción</span><button type="button" class="btn ghost small" data-clear-sig="sigReceive">Limpiar</button></div>
+                  <canvas id="sigReceive" width="420" height="160" class="sig-canvas"></canvas>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Confirmar y generar comprobante</button>
+                <button type="button" class="btn" id="btnClearMovement">Limpiar</button>
+              </div>
+              <p class="muted small-note">Al confirmar, el stock y el kardex se actualizan en tiempo real. Para SALIDA/TRANSFERENCIA se valida stock disponible en origen.</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>Últimos comprobantes</h3><span class="muted">Clic para ver/imprimir</span></div>
+            <div class="table-wrap"><table class="table" id="tblRecentReceipts"><thead><tr><th>N°</th><th>Tipo</th><th>Fecha</th><th>Origen</th><th>Destino</th><th></th></tr></thead><tbody></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-receipts" class="view hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3>Comprobantes generados <span class="badge" id="receiptCountBadge">0</span></h3>
+            <div class="row gap wrap">
+              <select id="receiptWorkFilter" title="Filtrar por obra / almacén destino u origen"></select>
+              <input type="month" id="receiptMonthFilter" title="Filtrar por mes" />
+              <select id="receiptTypeFilter">
+                <option value="">Todos los tipos</option>
+                <option value="INGRESO">Ingreso</option>
+                <option value="SALIDA">Salida</option>
+                <option value="TRANSFERENCIA">Transferencia</option>
+                <option value="DEVOLUCION">Devolución</option>
+                <option value="AJUSTE">Ajuste</option>
+              </select>
+              <input id="receiptSearch" class="search" placeholder="Buscar por N°, responsable, obra..." />
+              <button class="btn secondary small" id="btnExportReceipts">Exportar filtrados (JSON)</button>
+              <button class="btn small" id="btnClearReceiptFilters">Limpiar filtros</button>
+            </div>
+          </div>
+          <p class="muted small-note" style="margin-bottom:10px">Los comprobantes se guardan con <strong>obra</strong> y <strong>periodo (YYYY-MM)</strong> indexados para almacenamiento en nube / base de datos y filtrado rápido.</p>
+          <div class="table-wrap"><table class="table" id="tblReceipts"><thead><tr><th>N°</th><th>Tipo</th><th>Fecha</th><th>Obra</th><th>Origen</th><th>Destino</th><th>Entrega</th><th>Recepción</th><th>Estado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="view-stock" class="view hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3>Stock por almacén / obra</h3>
+            <div class="row gap">
+              <select id="stockWarehouseFilter"></select>
+              <select id="stockCategoryFilter"></select>
+              <input id="stockSearch" class="search" placeholder="Buscar ítem..." />
+            </div>
+          </div>
+          <div class="table-wrap"><table class="table" id="tblStock"><thead><tr><th>Almacén</th><th>Código</th><th>Ítem</th><th>Categoría</th><th>Unidad</th><th>Stock</th><th>Mín.</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="view-assets" class="view hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3>Fichas de activos</h3><div class="row gap"><input id="assetSearch" class="search" placeholder="Buscar activo..." /><button class="btn primary" id="btnNewAsset">+ Nuevo activo</button></div></div>
+            <div class="table-wrap"><table class="table" id="tblAssets"><thead><tr><th>Código</th><th>Activo</th><th>Categoría</th><th>Destino (Obra/Oficina)</th><th>Estado</th><th>Vida útil</th><th>Próx. mant.</th><th></th></tr></thead><tbody></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 id="assetFormTitle">Registro de activo (FOR-ALM-06)</h3></div>
+            <form id="assetForm" class="form">
+              <input type="hidden" id="assetId" />
+              <div class="form-grid">
+                <label>Código activo <input id="assetCode" required readonly placeholder="Se genera automáticamente" /></label>
+                <label>Categoría
+                  <select id="assetCategory">
+                    <option>Herramientas y equipos</option>
+                    <option>Maquinaria pesada</option>
+                    <option>Vehículos livianos</option>
+                  </select>
+                </label>
+                <label>Nombre / descripción <input id="assetName" required /></label>
+                <label>Marca / modelo <input id="assetBrand" /></label>
+                <label>Serie / placa <input id="assetSerial" /></label>
+                <label>Destino asignado
+                  <select id="assetDestType">
+                    <option value="OFICINA">Oficina Central</option>
+                    <option value="OBRA">Obra</option>
+                    <option value="ALMACEN">Almacén</option>
+                  </select>
+                </label>
+                <label>Obra / Almacén / Oficina <select id="assetLocation"></select></label>
+                <label>Responsable / custodio <input id="assetCustodian" /></label>
+                <label>Estado actual
+                  <select id="assetStatus">
+                    <option>Operativo</option>
+                    <option>En obra</option>
+                    <option>En mantenimiento</option>
+                    <option>En reparación</option>
+                    <option>Dado de baja</option>
+                  </select>
+                </label>
+                <label>Fecha adquisición <input type="date" id="assetDate" /></label>
+                <label>Vida útil estimada (años) <input type="number" id="assetLifeYears" min="0" step="0.5" placeholder="Ej. 10" /></label>
+                <label>Horómetro / Km actuales <input type="number" id="assetMeter" min="0" step="1" placeholder="Ej. 1500" /></label>
+                <label>Vida útil estimada (horas/km) <input type="number" id="assetLifeMeter" min="0" step="1" placeholder="Ej. 10000" /></label>
+                <label>Próximo mantenimiento <input type="date" id="assetNextMaint" /></label>
+              </div>
+              <label>Explicación del estado actual <textarea id="assetCondition" rows="2" placeholder="Describa el estado físico/funcional de la máquina o equipo..."></textarea></label>
+              <label>Recomendaciones / observaciones <textarea id="assetNotes" rows="2"></textarea></label>
+              <label>Plan de mantenimiento <textarea id="assetMaintPlan" rows="3" placeholder="Ej. Cambio de aceite cada 250 h / revisión mensual..."></textarea></label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Guardar ficha</button>
+                <button type="button" class="btn" id="btnAssetClear">Nueva</button>
+              </div>
+            </form>
+            <div class="subcard">
+              <div class="card-header"><h4>Programación de mantenimiento (próximos)</h4></div>
+              <div class="table-wrap"><table class="table" id="tblMaint"><thead><tr><th>Activo</th><th>Destino</th><th>Estado</th><th>Próx. mant.</th></tr></thead><tbody></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-orders" class="view hidden">
+        <div class="grid-2" style="grid-template-columns: 1.8fr 1fr">
+          <div class="card">
+            <div class="card-header"><h3>Pedido · Compra · Recepción · Rendición (FOR-ALM-04)</h3><span class="badge" id="baseCatalogBadge">Material Base: 0</span></div>
+            <form id="orderForm" class="form">
+              <div class="sub-section-title">1. PEDIDO DE MATERIAL</div>
+              <div class="form-grid">
+                <label>Fecha pedido <input type="date" id="orderDate" required /></label>
+                <label>Origen del pedido <select id="orderOrigin"></select></label>
+                <label>Obra solicitante <select id="orderWork"></select></label>
+                <label>Responsable pedido <input id="orderRequester" required /></label>
+                <label>Área / Prioridad <input id="orderArea" placeholder="Ej. Muro perimetral / Urgente" /></label>
+              </div>
+              <div class="sub-section-title">2. COMPRAS Y RENDICIÓN DE CUENTAS <span class="opt-tag">Opcional al pedido</span></div>
+              <div class="form-grid">
+                <label>Responsable de compra <input id="orderBuyer" /></label>
+                <label>C.I. responsable compra <input id="orderBuyerCi" /></label>
+                <label>Representante de empresa <input id="orderRep" /></label>
+                <label>C.I. representante <input id="orderRepCi" /></label>
+                <label>Fecha entrega de dinero <input type="date" id="orderMoneyDate" /></label>
+                <label>Monto para compra (Bs.) <input type="number" id="orderAmount" step="0.01" min="0" /></label>
+                <label>Forma de pago
+                  <select id="orderPayMethod"><option>Efectivo</option><option>Depósito</option><option>Cheque</option></select>
+                </label>
+                <label>Proveedor <input id="orderSupplier" placeholder="Opcional" /></label>
+              </div>
+              <div class="detail-block">
+                <div class="detail-header">
+                  <h4>Detalle (enlazado a Almacenes y Material Base)</h4>
+                  <div class="row gap wrap">
+                    <button type="button" class="btn secondary small" id="btnAddOrderLine">+ Agregar línea</button>
+                    <button type="button" class="btn small" id="btnPasteOrderLines">Pegar desde Excel</button>
+                    <button type="button" class="btn small" id="btnRepeatOrder">Repetir pedido anterior</button>
+                  </div>
+                </div>
+                <div class="quick-add" style="position:relative;margin-bottom:8px">
+                  <input id="orderQuickSearch" class="search" style="width:100%" placeholder="Búsqueda rápida: escriba código o nombre del material y pulse Enter para agregar al pedido..." autocomplete="off" />
+                  <div id="orderSuggestions" class="suggestions hidden"></div>
+                </div>
+                <p class="muted small-note" style="margin-bottom:8px">Escriba en la búsqueda rápida, pegue un bloque de Excel o seleccione de <strong>Material Base</strong> / <strong>BD de Almacén</strong> / <strong>NUEVO</strong>. El stock se consulta en tiempo real.</p>
+                <div class="table-wrap"><table class="table order-lines-table" id="tblOrderLines"><thead><tr><th style="min-width:110px">Origen</th><th style="min-width:230px">Material / Código</th><th style="min-width:120px">Características</th><th style="min-width:60px">Und.</th><th style="min-width:60px">Stock</th><th style="min-width:65px">Solic.</th><th style="min-width:65px">Comprar</th><th style="min-width:65px">Autoriz.</th><th style="min-width:65px">Recib.</th><th style="min-width:70px">P. Unit.</th><th style="min-width:75px">Pagado</th><th style="min-width:110px">Obs.</th><th style="min-width:60px"></th></tr></thead><tbody></tbody></table></div>
+                <div id="orderTotals" class="kardex-summary" style="margin-top:10px;margin-bottom:0"></div>
+              </div>
+              <label>Observaciones generales <textarea id="orderNotes" rows="2"></textarea></label>
+              <div class="form-actions"><button type="submit" class="btn primary">Registrar pedido / compra</button><button type="button" class="btn" id="btnOrderClear">Limpiar</button></div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Pedidos registrados <span class="badge" id="ordersCountBadge">0</span></h3>
+              <select id="orderWorkFilter" title="Filtrar pedidos por obra u oficina"></select>
+            </div>
+            <div class="table-wrap"><table class="table" id="tblOrders"><thead><tr><th>N°</th><th>Fecha</th><th>Origen / Obra</th><th>Responsable</th><th>Ítems</th><th>Estado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-reports" class="view hidden">
+        <div class="card">
+          <div class="card-header"><h3>Kardex por ítem</h3>
+            <div class="row gap">
+              <select id="kardexItem"></select>
+              <select id="kardexWarehouse"></select>
+              <button class="btn" id="btnPrintKardex">Imprimir kardex</button>
+            </div>
+          </div>
+          <div id="kardexSummary" class="kardex-summary"></div>
+          <div class="table-wrap"><table class="table" id="tblKardex"><thead><tr><th>Fecha</th><th>Comprobante</th><th>Tipo</th><th>Origen</th><th>Destino</th><th>Entrada</th><th>Salida</th><th>Saldo</th><th>Responsable</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Resumen para decisión</h3></div>
+          <div class="grid-3 report-grid">
+            <div class="mini-card"><h4>Consumo / salidas por obra</h4><div id="reportByWork"></div></div>
+            <div class="mini-card"><h4>Ítems con stock bajo mínimo</h4><div id="reportLow"></div></div>
+            <div class="mini-card"><h4>Activos por estado</h4><div id="reportAssets"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3>Obras y almacenes</h3></div>
+            <form id="warehouseForm" class="form inline-form">
+              <input id="whName" placeholder="Nombre almacén / obra" required />
+              <select id="whType"><option value="GENERAL">Almacén general</option><option value="OBRA">Almacén de obra</option></select>
+              <input id="whProject" placeholder="Obra / proyecto (opcional)" />
+              <button class="btn primary" type="submit">Agregar</button>
+            </form>
+            <div class="table-wrap"><table class="table" id="tblWarehouses"><thead><tr><th>Nombre</th><th>Tipo</th><th>Obra/Proyecto</th><th></th></tr></thead><tbody></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Configuración de empresa / formatos</h3></div>
+            <form id="companyForm" class="form">
+              <label>Nombre empresa <input id="companyName" /></label>
+              <label>RUC / NIT <input id="companyId" /></label>
+              <label>Dirección / ciudad <input id="companyAddress" /></label>
+              <label>Prefijo comprobantes (opcional) <input id="companyPrefix" placeholder="ML" /></label>
+              <div class="form-actions"><button class="btn primary" type="submit">Guardar configuración</button></div>
+            </form>
+            <div class="subcard">
+              <div class="card-header"><h4>Almacenamiento en nube / base de datos</h4></div>
+              <div class="sync-status" id="syncStatus">Modo local (este navegador). Inicie <code>node server.js</code> para habilitar BD compartida y filtrado rápido.</div>
+              <div class="form" style="margin-top:10px">
+                <label>URL de la API (opcional, ej. https://almacenes.tuservidor.com)
+                  <input id="syncUrl" placeholder="Misma origen por defecto (/api)" />
+                </label>
+                <div class="form-actions">
+                  <button type="button" class="btn primary small" id="btnSyncNow">Sincronizar ahora</button>
+                  <button type="button" class="btn small" id="btnSaveSyncUrl">Guardar URL</button>
+                </div>
+              </div>
+              <p class="muted small-note" style="margin-top:8px">Los comprobantes se indexan por <strong>obra</strong> y <strong>periodo (YYYY-MM)</strong>; al conectarse al servidor se guardan en <code>data/almacenes-db.json</code> y se sincronizan entre usuarios/obra.</p>
+            </div>
+            <div class="note">
+              <strong>Formatos incluidos:</strong> FOR-ALM-01 Ingreso, FOR-ALM-02 Salida/Transferencia, FOR-ALM-03 Recepción en obra, FOR-ALM-04 Pedido, FOR-ALM-05 Devolución, FOR-ALM-06 Ficha de activo, FOR-ALM-07 Mantenimiento, FOR-ALM-08 Baja, FOR-ALM-09 Compra, FOR-ALM-10 Rendición, FOR-ALM-11 Kardex, FOR-ALM-12 Inventario físico/ajuste.
+              <p class="muted">Ver detalle en <code>README.md</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Item -->
+  <div class="modal hidden" id="itemModal">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="itemModalTitle">Nuevo ítem</h3><button class="icon-btn" data-close-modal="itemModal">✕</button></div>
+      <form id="itemForm" class="form">
+        <input type="hidden" id="itemId" />
+        <div class="form-grid">
+          <label>Código (generado automáticamente) <input id="itemCode" required readonly placeholder="Se genera según categoría" /></label>
+          <label>Categoría
+            <select id="itemCategory">
+              <option>Materiales de construcción</option>
+              <option>Herramientas y equipos</option>
+              <option>Maquinaria pesada</option>
+              <option>Vehículos livianos</option>
+              <option>EPPs</option>
+              <option>Material de escritorio</option>
+            </select>
+          </label>
+          <label>Nombre / descripción <input id="itemName" required /></label>
+          <label>Unidad <input id="itemUnit" required placeholder="PZA, KG, M3, GLB..." /></label>
+          <label>Stock mínimo <input id="itemMin" type="number" min="0" step="0.01" value="0" /></label>
+          <label>Ubicación <input id="itemLocation" placeholder="Estante/rack" /></label>
+        </div>
+        <label>Observaciones <textarea id="itemNotes" rows="2"></textarea></label>
+        <div class="form-actions"><button class="btn primary" type="submit">Guardar ítem</button><button type="button" class="btn" data-close-modal="itemModal">Cancelar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Receipt View / Print -->
+  <div class="modal hidden" id="receiptModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-header no-print"><h3>Comprobante</h3><div class="row gap"><button class="btn" id="btnPrintReceipt">Imprimir / PDF</button><button class="icon-btn" data-close-modal="receiptModal">✕</button></div></div>
+      <div id="receiptPrintArea" class="print-area"></div>
+    </div>
+  </div>
+
+  <!-- Modal Ficha de Activo expandible / imprimible -->
+  <div class="modal hidden" id="assetModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-header no-print"><h3>Ficha de Activo (FOR-ALM-06)</h3><div class="row gap"><button class="btn primary" id="btnPrintAssetFicha">Imprimir / PDF</button><button class="icon-btn" data-close-modal="assetModal">✕</button></div></div>
+      <div id="assetFichaArea" class="print-area"></div>
+    </div>
+  </div>
+
+  <!-- Modal Pedido / Compra / Recepción / Rendición -->
+  <div class="modal hidden" id="orderModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-header no-print"><h3>Pedido · Compra · Recepción · Rendición (FOR-ALM-04)</h3><div class="row gap"><button class="btn primary" id="btnPrintOrder">Imprimir / PDF</button><button class="icon-btn" data-close-modal="orderModal">✕</button></div></div>
+      <div id="orderPrintArea" class="print-area"></div>
+    </div>
+  </div>
+
+  <!-- Modal Registro de precios (referencia abril 2023 + precios vigentes manuales) -->
+  <div class="modal hidden" id="priceModal">
+    <div class="modal-card">
+      <div class="modal-header"><h3>Registro de precios del insumo</h3><button class="icon-btn" data-close-modal="priceModal">✕</button></div>
+      <div class="form" style="padding-bottom:0">
+        <div id="priceItemHeader" class="kpill"></div>
+        <div class="sub-section-title" style="margin-top:12px">Precio vigente (registro manual)</div>
+        <form id="manualPriceForm" class="form" style="padding:10px 0">
+          <input type="hidden" id="priceItemId" />
+          <input type="hidden" id="priceRefId" />
+          <div class="form-grid">
+            <label>Precio unitario vigente (Bs.) <input type="number" id="priceValue" step="0.01" min="0" required /></label>
+            <label>Proveedor <input id="priceSupplier" placeholder="Nombre del proveedor" /></label>
+            <label>Fecha del precio <input type="date" id="priceDate" /></label>
+            <label>Documento / cotización <input id="priceDoc" placeholder="Factura, cotización, lista..." /></label>
+          </div>
+          <label>Observaciones <input id="priceNotes" placeholder="Condiciones, IVA, volumen, vigencia..." /></label>
+          <div class="form-actions"><button type="submit" class="btn primary">Guardar precio vigente</button><button type="button" class="btn" data-close-modal="priceModal">Cerrar</button></div>
+        </form>
+        <div class="sub-section-title">Coincidencias en MATERIALES-ABRIL-2023 (referencial)</div>
+        <div id="priceCandidates" class="table-wrap" style="margin-top:8px"></div>
+        <div class="sub-section-title" style="margin-top:12px">Historial de precios vigentes registrados</div>
+        <div id="priceHistoryList" class="table-wrap" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pegar líneas desde Excel/CSV -->
+  <div class="modal hidden" id="pasteModal">
+    <div class="modal-card">
+      <div class="modal-header"><h3>Pegar líneas de pedido desde Excel / CSV</h3><button class="icon-btn" data-close-modal="pasteModal">✕</button></div>
+      <div class="form">
+        <p class="muted small-note" style="margin:0">Copie filas desde Excel o una tabla de proveedor. Columnas admitidas (en cualquier orden, separadas por <strong>Tab</strong>, <strong>;</strong> o <strong>,</strong>): <strong>Material / Código</strong>, <strong>Cantidad</strong>, <strong>Unidad</strong>, <strong>Características</strong>, <strong>Precio</strong>. Si el material no existe en Material Base ni en Almacenes, se marca como <strong>NUEVO</strong>.</p>
+        <textarea id="pasteText" rows="12" placeholder="Ejemplo (copiado desde Excel):&#10;Cemento Portland	20	BOLSA	Grado 42.5	68&#10;A1	5	m3		180"></textarea>
+        <div id="pastePreview" class="muted small-note"></div>
+        <div class="form-actions"><button type="button" class="btn primary" id="btnApplyPaste">Agregar líneas al pedido</button><button type="button" class="btn" data-close-modal="pasteModal">Cancelar</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="material-base-data.js"></script>
+  <script src="materiales-abril-2023-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

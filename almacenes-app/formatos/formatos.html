@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formatos de Control de Almacenes · MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</title>
+  <link rel="icon" href="../assets/Logo ML.jpg" />
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color: #2c1e1e; background: #f8f4f4; margin: 0; padding: 20px; font-size: 12px; }
+    .toc { max-width: 1040px; margin: 0 auto 24px; background: #fff; border: 1px solid #e8d5d5; border-radius: 10px; padding: 16px 20px; }
+    .toc h1 { margin: 0 0 10px; font-size: 18px; color: #7f1010; }
+    .toc a { display: inline-block; margin: 4px 8px 4px 0; color: #b71c1c; font-weight: 700; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc .btn { display: inline-block; background: #b71c1c; color: #fff; padding: 8px 14px; border-radius: 8px; margin-top: 10px; text-decoration: none; font-weight: 700; }
+    .sheet { max-width: 1040px; margin: 0 auto 26px; background: #fff; border: 1px solid #e8d5d5; border-radius: 10px; padding: 22px; page-break-after: always; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 2px solid #9c1616; padding: 12px; }
+    .head > div:first-child { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 62px; height: 62px; object-fit: contain; border: 1px solid #e7c6c6; border-radius: 6px; padding: 2px; flex-shrink: 0; }
+    .head h2 { font-size: 14px; margin: 0 0 4px; color: #7f1010; }
+    .head p { margin: 2px 0; color: #333; font-size: 11px; }
+    .box { border: 2px solid #9c1616; min-width: 220px; text-align: center; }
+    .box .t { background: #9c1616; color: #fff; padding: 6px; font-weight: 700; font-size: 11px; }
+    .box .n { padding: 10px; font-size: 17px; font-weight: 700; color: #b71c1c; }
+    .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 12px; border: 1px solid #c77d7d; padding: 10px; margin: 10px 0; }
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field .k { font-size: 10px; font-weight: 700; color: #6a4242; text-transform: uppercase; }
+    .field .line { border-bottom: 1px dotted #888; min-height: 16px; }
+    .sec-title { font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #7f1010; background: #fdeaea; border-left: 4px solid #b71c1c; padding: 6px 10px; margin: 12px 0 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th, td { border: 1px solid #c07a7a; padding: 6px 5px; font-size: 10px; height: 26px; }
+    th { background: #fdeaea; color: #6b1010; }
+    .notes { border: 1px solid #c77d7d; padding: 8px 10px; min-height: 45px; margin: 10px 0; }
+    .notes .k { font-size: 10px; font-weight: 700; color: #6b1010; }
+    .sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 22px; text-align: center; }
+    .sigs.four { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .sig-sp { height: 70px; }
+    .sig-ln { border-top: 1px solid #333; padding-top: 5px; font-weight: 700; font-size: 10px; }
+    .sig-sub { font-size: 10px; color: #444; }
+    .foot { margin-top: 14px; font-size: 10px; color: #555; border-top: 1px solid #e7c6c6; padding-top: 6px; display: flex; justify-content: space-between; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toc, .btn { display: none; }
+      .sheet { border: none; border-radius: 0; padding: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toc">
+    <h1>Formatos de Control de Almacenes — MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</h1>
+    <p>Formatos profesionales implementados en el software (impresión/PDF desde la aplicación). Esta página contiene las plantillas en blanco para uso administrativo y respaldo.</p>
+    <div>
+      <a href="#f01">FOR-ALM-01 Ingreso</a>
+      <a href="#f02">FOR-ALM-02 Salida/Transferencia</a>
+      <a href="#f03">FOR-ALM-03 Recepción en Obra</a>
+      <a href="#f04">FOR-ALM-04 Pedido / Compra / Recepción / Rendición</a>
+      <a href="#f05">FOR-ALM-05 Devolución</a>
+      <a href="#f06">FOR-ALM-06 Ficha de Activo (vida útil)</a>
+      <a href="#f07">FOR-ALM-07 Mantenimiento</a>
+      <a href="#f08">FOR-ALM-08 Baja</a>
+      <a href="#f09">FOR-ALM-09 Compra</a>
+      <a href="#f10">FOR-ALM-10 Rendición</a>
+      <a href="#f11">FOR-ALM-11 Kardex</a>
+      <a href="#f12">FOR-ALM-12 Inventario/Ajuste</a>
+    </div>
+    <a class="btn" href="javascript:window.print()">Imprimir todos los formatos / Guardar PDF</a>
+  </div>
+
+  <!-- FOR-ALM-01 -->
+  <div class="sheet" id="f01">
+    <div class="head">
+      <div>
+        <img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>COMPROBANTE DE INGRESO A ALMACÉN</h2>
+        <p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong> | RUC/NIT: ________________ | Dirección: ________________</p>
+        <p>Sistema de Control de Almacenes</p>
+      </div>
+      <div class="box"><div class="t">FOR-ALM-01</div><div class="n">ING-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Fecha / hora</span><span class="line"></span></div>
+      <div class="field"><span class="k">Almacén receptor</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra / Proyecto</span><span class="line"></span></div>
+      <div class="field"><span class="k">Documento respaldo (Factura / Guía / OC) · opcional</span><span class="line"></span></div>
+      <div class="field"><span class="k">Proveedor / Origen · opcional</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable entrega</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable recepción</span><span class="line"></span></div>
+      <div class="field"><span class="k">Estado / Condición</span><span class="line"></span></div>
+    </div>
+    <table>
+      <thead><tr><th>N°</th><th>Código</th><th>Material / Descripción</th><th>Categoría</th><th>Unidad</th><th>Cant. ingresada</th><th>Ubicación</th><th>Observación / Estado</th></tr></thead>
+      <tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="notes"><span class="k">MOTIVO / ÁREA DE TRABAJO / REFERENCIA · OPCIONAL: ________________________________________________</span><br><br><span class="k">OBSERVACIONES / COMENTARIOS · OPCIONAL (defectos, menor o mayor cantidad a lo establecido, etc.)</span><br><br></div>
+    <div class="sigs">
+      <div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE DE ENTREGA</div><div class="sig-sub">Nombre / Cargo / Firma / Fecha</div></div>
+      <div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE DE RECEPCIÓN (ALMACÉN)</div><div class="sig-sub">Nombre / Cargo / Firma / Fecha</div></div>
+    </div>
+    <div class="foot"><span>Elaborado por: ____________ | Estado: Emitido / Anulado</span><span>FOR-ALM-01</span></div>
+  </div>
+
+  <!-- FOR-ALM-02 -->
+  <div class="sheet" id="f02">
+    <div class="head">
+      <div>
+        <img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>COMPROBANTE DE SALIDA / TRANSFERENCIA DE MATERIALES</h2>
+        <p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong> | RUC/NIT: ________________ | Dirección: ________________</p>
+      </div>
+      <div class="box"><div class="t">FOR-ALM-02</div><div class="n">SAL-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Fecha / hora</span><span class="line"></span></div>
+      <div class="field"><span class="k">Almacén de origen</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra / Almacén destino</span><span class="line"></span></div>
+      <div class="field"><span class="k">Área / Uso destino</span><span class="line"></span></div>
+      <div class="field"><span class="k">Solicitante</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable entrega</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable recepción (obra)</span><span class="line"></span></div>
+      <div class="field"><span class="k">Transporte / Placa</span><span class="line"></span></div>
+    </div>
+    <table>
+      <thead><tr><th>N°</th><th>Código</th><th>Material / Descripción</th><th>Unidad</th><th>Cant. solicitada</th><th>Cant. despachada</th><th>Observación / Estado</th></tr></thead>
+      <tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="notes"><span class="k">MOTIVO / ÁREA DE TRABAJO / REFERENCIA · OPCIONAL: ________________________________________________</span><br><br><span class="k">OBSERVACIONES / COMENTARIOS · OPCIONAL</span><br><br></div>
+    <div class="sigs">
+      <div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE DE ENTREGA (ORIGEN)</div><div class="sig-sub">Nombre / Cargo / Firma / Fecha</div></div>
+      <div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE DE RECEPCIÓN (DESTINO)</div><div class="sig-sub">Nombre / Cargo / Firma / Fecha</div></div>
+    </div>
+    <div class="foot"><span>Estado: Emitido / En tránsito / Recibido conforme / Observado / Anulado</span><span>FOR-ALM-02</span></div>
+  </div>
+
+  <!-- FOR-ALM-03 -->
+  <div class="sheet" id="f03">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>ACTA DE RECEPCIÓN EN OBRA / DESTINO</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p><p>Conformidad de recepción de materiales transferidos</p></div>
+      <div class="box"><div class="t">FOR-ALM-03</div><div class="n">ACT-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Fecha / hora recepción</span><span class="line"></span></div>
+      <div class="field"><span class="k">Comprobante de salida ref.</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra / Destino</span><span class="line"></span></div>
+      <div class="field"><span class="k">Almacén origen</span><span class="line"></span></div>
+    </div>
+    <table>
+      <thead><tr><th>N°</th><th>Código</th><th>Material</th><th>Unidad</th><th>Cant. despachada</th><th>Cant. recibida</th><th>Conforme / Faltante / Sobrante / Daño</th></tr></thead>
+      <tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="notes"><span class="k">OBSERVACIONES</span><br><br></div>
+    <div class="sigs">
+      <div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE RECEPCIÓN (OBRA)</div></div>
+      <div><div class="sig-sp"></div><div class="sig-ln">ENTREGA / TRANSPORTE</div></div>
+    </div>
+    <div class="foot"><span>Acta de conformidad para actualización de stock de obra</span><span>FOR-ALM-03</span></div>
+  </div>
+
+  <!-- FOR-ALM-04 -->
+  <div class="sheet" id="f04">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>PEDIDO · COMPRA · RECEPCIÓN · RENDICIÓN DE CUENTAS</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p><p>Enlazado a Material Base (688 insumos) y Base de Datos de Almacenes</p></div>
+      <div class="box"><div class="t">FOR-ALM-04</div><div class="n">PED-________</div></div>
+    </div>
+    <div class="sec-title">1. PEDIDO DE MATERIAL</div>
+    <div class="meta">
+      <div class="field"><span class="k">Fecha pedido</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra solicitante</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable pedido</span><span class="line"></span></div>
+      <div class="field"><span class="k">Área / Prioridad</span><span class="line"></span></div>
+      <div class="field"><span class="k">Nro. pedido</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable aprobación</span><span class="line"></span></div>
+    </div>
+    <div class="sec-title">2. COMPRAS Y RENDICIÓN DE CUENTAS</div>
+    <div class="meta">
+      <div class="field"><span class="k">Responsable de compra</span><span class="line"></span></div>
+      <div class="field"><span class="k">C.I. responsable compra</span><span class="line"></span></div>
+      <div class="field"><span class="k">Representante empresa</span><span class="line"></span></div>
+      <div class="field"><span class="k">C.I. representante</span><span class="line"></span></div>
+      <div class="field"><span class="k">Fecha entrega dinero</span><span class="line"></span></div>
+      <div class="field"><span class="k">Monto para compra (Bs.)</span><span class="line"></span></div>
+      <div class="field"><span class="k">Forma de pago</span><span class="line"></span></div>
+      <div class="field"><span class="k">Proveedor</span><span class="line"></span></div>
+    </div>
+    <table>
+      <thead><tr><th>N°</th><th>Código</th><th>Material / Características</th><th>Und.</th><th>Stock</th><th>Solic.</th><th>Comprar</th><th>Autoriz.</th><th>Recib.</th><th>P. Unit.</th><th>Pagado</th><th>Obs.</th></tr></thead>
+      <tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="notes"><span class="k">RESUMEN DE RENDICIÓN: MONTO ENTREGADO __________ | TOTAL PAGADO __________ | SALDO / REINTEGRO __________ | COMPROBANTE DE INGRESO GENERADO __________</span><br><br></div>
+    <div class="notes"><span class="k">OBSERVACIONES / JUSTIFICACIÓN (incluir si el material es NUEVO y requiere codificación automática)</span><br><br></div>
+    <div class="sigs four">
+      <div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE DE PEDIDO</div></div>
+      <div><div class="sig-sp"></div><div class="sig-ln">APROBACIÓN</div></div>
+      <div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE COMPRA / RENDICIÓN</div></div>
+      <div><div class="sig-sp"></div><div class="sig-ln">RECEPCIÓN ALMACÉN / OBRA</div></div>
+    </div>
+    <div class="foot"><span>Regla: validar stock en almacén general y obras antes de autorizar compra; marcar NUEVO si no existe en Material Base ni en Almacenes</span><span>FOR-ALM-04</span></div>
+  </div>
+
+  <!-- FOR-ALM-05 -->
+  <div class="sheet" id="f05">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>NOTA DE DEVOLUCIÓN DE MATERIALES</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p><p>Obra → Almacén General</p></div>
+      <div class="box"><div class="t">FOR-ALM-05</div><div class="n">DEV-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Fecha</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra origen</span><span class="line"></span></div>
+      <div class="field"><span class="k">Almacén receptor</span><span class="line"></span></div>
+      <div class="field"><span class="k">Motivo</span><span class="line"></span></div>
+    </div>
+    <table>
+      <thead><tr><th>N°</th><th>Código</th><th>Material</th><th>Unidad</th><th>Cantidad</th><th>Estado</th><th>Obs.</th></tr></thead>
+      <tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+    <div class="sigs">
+      <div><div class="sig-sp"></div><div class="sig-ln">ENTREGA (OBRA)</div></div>
+      <div><div class="sig-sp"></div><div class="sig-ln">RECEPCIÓN (ALMACÉN GENERAL)</div></div>
+    </div>
+    <div class="foot"><span>Actualiza stock en origen y destino</span><span>FOR-ALM-05</span></div>
+  </div>
+
+  <!-- FOR-ALM-06 -->
+  <div class="sheet" id="f06">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>FICHA DE ACTIVO / HOJA DE VIDA</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p><p>Herramientas, equipos, maquinaria pesada y vehículos livianos</p></div>
+      <div class="box"><div class="t">FOR-ALM-06</div><div class="n">ACTIVO</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Código activo</span><span class="line"></span></div>
+      <div class="field"><span class="k">Categoría</span><span class="line"></span></div>
+      <div class="field"><span class="k">Nombre / descripción</span><span class="line"></span></div>
+      <div class="field"><span class="k">Marca / Modelo</span><span class="line"></span></div>
+      <div class="field"><span class="k">Serie / Placa</span><span class="line"></span></div>
+      <div class="field"><span class="k">Destino asignado (OBRA / OFICINA / ALMACÉN)</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra / Almacén / Oficina</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable / Custodio</span><span class="line"></span></div>
+      <div class="field"><span class="k">Estado actual</span><span class="line"></span></div>
+      <div class="field"><span class="k">Fecha adquisición</span><span class="line"></span></div>
+      <div class="field"><span class="k">Vida útil estimada (años)</span><span class="line"></span></div>
+      <div class="field"><span class="k">Tiempo transcurrido / restante</span><span class="line"></span></div>
+      <div class="field"><span class="k">Horómetro / Km actuales</span><span class="line"></span></div>
+      <div class="field"><span class="k">Vida útil (horas / km)</span><span class="line"></span></div>
+      <div class="field"><span class="k">Próximo mantenimiento</span><span class="line"></span></div>
+      <div class="field"><span class="k">Valor referencial</span><span class="line"></span></div>
+    </div>
+    <div class="notes"><span class="k">EXPLICACIÓN DEL ESTADO ACTUAL (físico / funcional / motivo de parada)</span><br><br></div>
+    <div class="notes"><span class="k">RECOMENDACIONES / OBSERVACIONES</span><br><br></div>
+    <div class="notes"><span class="k">PROGRAMACIÓN DE MANTENIMIENTO (próximo mantenimiento y tiempo restante)</span><br><br></div>
+    <table><thead><tr><th>Fecha</th><th>Movimiento / Ubicación</th><th>Responsable</th><th>Estado</th><th>Mantenimiento / Incidente</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <div class="foot"><span>Registro individual obligatorio por activo</span><span>FOR-ALM-06</span></div>
+  </div>
+
+  <!-- FOR-ALM-07 -->
+  <div class="sheet" id="f07">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>ORDEN / REGISTRO DE MANTENIMIENTO</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p><p>Preventivo / Correctivo</p></div>
+      <div class="box"><div class="t">FOR-ALM-07</div><div class="n">MNT-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Activo / Código</span><span class="line"></span></div>
+      <div class="field"><span class="k">Tipo</span><span class="line"></span></div>
+      <div class="field"><span class="k">Fecha programada</span><span class="line"></span></div>
+      <div class="field"><span class="k">Fecha ejecución</span><span class="line"></span></div>
+      <div class="field"><span class="k">Horómetro / Km</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable</span><span class="line"></span></div>
+      <div class="field"><span class="k">Costo</span><span class="line"></span></div>
+      <div class="field"><span class="k">Próximo mantenimiento</span><span class="line"></span></div>
+    </div>
+    <div class="notes"><span class="k">TRABAJO REALIZADO / REPUESTOS / RECOMENDACIONES</span><br><br></div>
+    <div class="sigs"><div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE MANTENIMIENTO</div></div><div><div class="sig-sp"></div><div class="sig-ln">CONFORMIDAD ALMACÉN / CUSTODIO</div></div></div>
+  </div>
+
+  <!-- FOR-ALM-08 -->
+  <div class="sheet" id="f08">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>ACTA DE BAJA DE ACTIVO</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p></div>
+      <div class="box"><div class="t">FOR-ALM-08</div><div class="n">BAJ-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Activo / Código</span><span class="line"></span></div>
+      <div class="field"><span class="k">Serie / Placa</span><span class="line"></span></div>
+      <div class="field"><span class="k">Fecha</span><span class="line"></span></div>
+      <div class="field"><span class="k">Motivo</span><span class="line"></span></div>
+      <div class="field"><span class="k">Ubicación</span><span class="line"></span></div>
+      <div class="field"><span class="k">Custodio</span><span class="line"></span></div>
+    </div>
+    <div class="notes"><span class="k">DIAGNÓSTICO / EVIDENCIA</span><br><br></div>
+    <div class="sigs"><div><div class="sig-sp"></div><div class="sig-ln">SOLICITANTE / CUSTODIO</div></div><div><div class="sig-sp"></div><div class="sig-ln">AUTORIZACIÓN GERENCIA / LOGÍSTICA</div></div></div>
+  </div>
+
+  <!-- FOR-ALM-09 -->
+  <div class="sheet" id="f09">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>ORDEN DE COMPRA / SOLICITUD DE COMPRA</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p></div>
+      <div class="box"><div class="t">FOR-ALM-09</div><div class="n">OC-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Fecha</span><span class="line"></span></div>
+      <div class="field"><span class="k">Proveedor</span><span class="line"></span></div>
+      <div class="field"><span class="k">Cotización / Ref.</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra destino</span><span class="line"></span></div>
+      <div class="field"><span class="k">Plazo entrega</span><span class="line"></span></div>
+      <div class="field"><span class="k">Aprobación</span><span class="line"></span></div>
+    </div>
+    <table><thead><tr><th>N°</th><th>Código</th><th>Ítem</th><th>Unidad</th><th>Cantidad</th><th>P. Unitario</th><th>Total</th></tr></thead>
+      <tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <div class="notes"><span class="k">CONDICIONES / OBSERVACIONES (validación de stock adjunta)</span><br><br></div>
+  </div>
+
+  <!-- FOR-ALM-10 -->
+  <div class="sheet" id="f10">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>RENDICIÓN DE CUENTAS</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p></div>
+      <div class="box"><div class="t">FOR-ALM-10</div><div class="n">RDC-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Responsable</span><span class="line"></span></div>
+      <div class="field"><span class="k">Periodo</span><span class="line"></span></div>
+      <div class="field"><span class="k">Obra / Proyecto</span><span class="line"></span></div>
+      <div class="field"><span class="k">Fondos recibidos</span><span class="line"></span></div>
+    </div>
+    <table><thead><tr><th>Fecha</th><th>Comprobante N°</th><th>Detalle / Proveedor</th><th>Ítem / Ítems</th><th>Monto</th><th>Adjunto</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <div class="notes"><span class="k">TOTAL RENDIDO: ____________ | SALDO / REINTEGRO: ____________ | OBSERVACIONES</span><br><br></div>
+    <div class="sigs"><div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLE RENDICIÓN</div></div><div><div class="sig-sp"></div><div class="sig-ln">APROBACIÓN / REVISIÓN</div></div></div>
+  </div>
+
+  <!-- FOR-ALM-11 -->
+  <div class="sheet" id="f11">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>KARDEX POR ÍTEM</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p><p>Trazabilidad de entradas, salidas y saldos</p></div>
+      <div class="box"><div class="t">FOR-ALM-11</div><div class="n">KARDEX</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Código</span><span class="line"></span></div>
+      <div class="field"><span class="k">Ítem</span><span class="line"></span></div>
+      <div class="field"><span class="k">Unidad</span><span class="line"></span></div>
+      <div class="field"><span class="k">Almacén</span><span class="line"></span></div>
+      <div class="field"><span class="k">Periodo</span><span class="line"></span></div>
+      <div class="field"><span class="k">Saldo inicial</span><span class="line"></span></div>
+    </div>
+    <table><thead><tr><th>Fecha</th><th>Comprobante</th><th>Tipo</th><th>Origen</th><th>Destino</th><th>Entrada</th><th>Salida</th><th>Saldo</th><th>Responsable</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <div class="notes"><span class="k">SALDO FINAL: ____________</span></div>
+  </div>
+
+  <!-- FOR-ALM-12 -->
+  <div class="sheet" id="f12">
+    <div class="head">
+      <div><img src="../assets/Logo ML.jpg" alt="Logo ML" class="logo" /><h2>ACTA DE INVENTARIO FÍSICO Y AJUSTE</h2><p><strong>MORALES LARRAZABAL M.L. CONSULTORÍA Y CONSTRUCCIONES S.R.L.</strong></p></div>
+      <div class="box"><div class="t">FOR-ALM-12</div><div class="n">INV-________</div></div>
+    </div>
+    <div class="meta">
+      <div class="field"><span class="k">Fecha</span><span class="line"></span></div>
+      <div class="field"><span class="k">Almacén</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable conteo 1</span><span class="line"></span></div>
+      <div class="field"><span class="k">Responsable conteo 2</span><span class="line"></span></div>
+    </div>
+    <table><thead><tr><th>Código</th><th>Ítem</th><th>Unidad</th><th>Stock sistema</th><th>Stock físico</th><th>Diferencia</th><th>Causa</th><th>Ajuste aprobado</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <div class="sigs"><div><div class="sig-sp"></div><div class="sig-ln">RESPONSABLES DE CONTEO</div></div><div><div class="sig-sp"></div><div class="sig-ln">APROBACIÓN DE AJUSTE</div></div></div>
+  </div>
+</body>
+</html>

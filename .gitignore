@@ -1,0 +1,11 @@
+# Datos de ejecución / demostración (se generan al arrancar server.js)
+almacenes-app/data/almacenes-db.json
+almacenes-app/data/indices-comprobantes.json
+almacenes-app/data/obras/
+
+# Temporales de Windows / editores
+*.tmp
+~$*
+Thumbs.db
+.DS_Store
+.vscode/

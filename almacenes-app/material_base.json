@@ -1,0 +1,4818 @@
+[
+    {
+        "code":  "A1",
+        "name":  "ABONO VEGETAL (TURBA)",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A2",
+        "name":  "ABRAZADERA",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A3",
+        "name":  "ABRAZADERA 2\" CON RAMPLUG Y TORNILLOS",
+        "unit":  "pza",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "A4",
+        "name":  "ABRAZADERA 3/4\" CON RAMPLUG Y TORNILLOS",
+        "unit":  "pza",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "A5",
+        "name":  "ACEITE DE LINAZA",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A6",
+        "name":  "ACERO CORRUGADO 10 mm (3/8\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A7",
+        "name":  "ACERO CORRUGADO 12 mm (1/2\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A8",
+        "name":  "ACERO CORRUGADO 16 mm (5/8\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A9",
+        "name":  "ACERO CORRUGADO 25 mm (1\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A10",
+        "name":  "ACERO CORRUGADO 6 mm (1/4\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A11",
+        "name":  "ACERO CORRUGADO 8 mm (1/4\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A12",
+        "name":  "ACERO LISO 10 mm (3/8\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A13",
+        "name":  "ACERO LISO 12 mm (1/2\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A14",
+        "name":  "ACERO LISO 16 mm (5/8\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A15",
+        "name":  "ACERO LISO 6 mm (1/4\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A16",
+        "name":  "ACERO LISO 8 mm (5/16\")",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A17",
+        "name":  "ACERRIN",
+        "unit":  "KG",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "A18",
+        "name":  "ACIDO MURIATICO (PARA LIMPIEZA DE BRONCE)",
+        "unit":  "Lt",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A19",
+        "name":  "ADHESIVO DE POLIURETANO BICOMPONENTE (PARA BALDOSA AMORTIGUANTE)",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A20",
+        "name":  "ADHESIVO EPOXICO PARA PUENTE DE ADHERENCIA",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A21",
+        "name":  "ADITIVO IMPERMEABILIZANTE DE FRAGUADO NORMAL",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A22",
+        "name":  "AGLOMERADO MELAMINA BLANCO AMBAS CARAS 15 mm",
+        "unit":  "m²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "A23",
+        "name":  "AGUA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A24",
+        "name":  "AGUARRAS",
+        "unit":  "Lt",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A25",
+        "name":  "ALAMBRE DE AMARRE",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A26",
+        "name":  "ALAMBRE DE AMARRE",
+        "unit":  "qq",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A27",
+        "name":  "ALAMBRE DE AMARRE NRO. 12",
+        "unit":  "QQ",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A28",
+        "name":  "ALAMBRE DE AMARRE NRO. 12",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A29",
+        "name":  "ALAMBRE DE AMARRE NRO. 16",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A30",
+        "name":  "ALAMBRE DE AMARRE NRO. 16",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A31",
+        "name":  "ALAMBRE GALVANIZADO Nº 10",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A32",
+        "name":  "ALAMBRE GALVANIZADO Nº 10",
+        "unit":  "QQ",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A33",
+        "name":  "ALAMBRE GALVANIZADO Nº 12",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A34",
+        "name":  "ALAMBRE GALVANIZADO Nº 12",
+        "unit":  "QQ",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A35",
+        "name":  "ALAMBRE GALVANIZADO Nº 16",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A36",
+        "name":  "ALAMBRE GALVANIZADO Nº 16",
+        "unit":  "QQ",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A37",
+        "name":  "ALAMBRE GALVANIZADO Nº 18",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A38",
+        "name":  "ALAMBRE GALVANIZADO Nº 18",
+        "unit":  "QQ",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A39",
+        "name":  "ALAMBRE TEJIDO",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A40",
+        "name":  "ALAMBRE TEJIDO",
+        "unit":  "ROLLO",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A41",
+        "name":  "ALARMA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "A42",
+        "name":  "ALCOHOL EN GEL",
+        "unit":  "l",
+        "group":  "MATERIAL DE BIOSEGURIDAD",
+        "groupId":  "16"
+    },
+    {
+        "code":  "A43",
+        "name":  "ALERO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "A44",
+        "name":  "ALQUITRAN",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A45",
+        "name":  "ALUMINIO  COMPUESTO",
+        "unit":  "m2",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "A46",
+        "name":  "ALUMINIO SERIE  20",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "A47",
+        "name":  "ALUMINIO SERIE  25",
+        "unit":  "barra",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "A48",
+        "name":  "AMORTIGUADORES",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A49",
+        "name":  "ANCLAJES EN \"J\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A50",
+        "name":  "ANDAMIOS",
+        "unit":  "MODULO",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "A51",
+        "name":  "ANGULAR",
+        "unit":  "barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A52",
+        "name":  "ANGULAR 1\" x 1/8\"",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A53",
+        "name":  "ANGULAR 1½\" x 1/8\"",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A54",
+        "name":  "ANGULAR 2 1/2\" x 1/4\"",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A55",
+        "name":  "ANGULAR 2\" x 1/4\"",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A56",
+        "name":  "ANGULAR 3\" X 1/4\"",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A57",
+        "name":  "ANGULAR 3/4\" x 1/8\"",
+        "unit":  "Barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A58",
+        "name":  "ANILLO DE CERA P/CONEXION DE INODORO",
+        "unit":  "pza",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A59",
+        "name":  "ANTIPARRAS",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "A60",
+        "name":  "ARCHIVADOR AMARILLO",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "A61",
+        "name":  "ARCHIVADOR DE PALANCA",
+        "unit":  "pza",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "A62",
+        "name":  "ARCILLA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A63",
+        "name":  "ARENA CORRIENTE",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A64",
+        "name":  "ARENA FINA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A65",
+        "name":  "ARENA N° 4",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A66",
+        "name":  "ARENA ROJA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "A67",
+        "name":  "ARNEZ",
+        "unit":  "pza",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "A68",
+        "name":  "ARNEZ",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "A69",
+        "name":  "ARO DE BALONCESTO",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "A70",
+        "name":  "ASCENDER",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "A71",
+        "name":  "ASFALTEX",
+        "unit":  "GALON",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "A72",
+        "name":  "BALDE",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "B1",
+        "name":  "BALDOSA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "B2",
+        "name":  "BALDOSA AMORTIGUANTE",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "B3",
+        "name":  "BANNER 2 X 1M INCLUYE BASTIDOR",
+        "unit":  "pza",
+        "group":  "ARTES GRAFICAS",
+        "groupId":  "6"
+    },
+    {
+        "code":  "B4",
+        "name":  "BARBIJO",
+        "unit":  "pza",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "B5",
+        "name":  "BARBIJO",
+        "unit":  "PZA",
+        "group":  "MATERIAL DE BIOSEGURIDAD",
+        "groupId":  "16"
+    },
+    {
+        "code":  "B6",
+        "name":  "BARNIZ",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "B7",
+        "name":  "BARNIZ",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "B8",
+        "name":  "BARNIZ",
+        "unit":  "BALDE",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "B9",
+        "name":  "BARRA DE SEGURIDAD PARA BAÑO DE DISCAPACITADOS",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B10",
+        "name":  "BARRA NEUTRO DE 12cm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B11",
+        "name":  "BARRA REBATIBLE DE 80cm, PARA BAÑO DE DISCAPACITADOS",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B12",
+        "name":  "BARRA TIERRA DE 12cm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B13",
+        "name":  "BARRA TRIFASICA TIPO PEINETA",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B14",
+        "name":  "BASE DE DUCHA DE FIBRA DE VIDRIO",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "B15",
+        "name":  "BASURERO",
+        "unit":  "PZA",
+        "group":  "MATRIAL DE LIMPIEZA",
+        "groupId":  "15"
+    },
+    {
+        "code":  "B16",
+        "name":  "BENTONITA",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "B17",
+        "name":  "BISAGRA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B18",
+        "name":  "BISAGRA 2\"x 1/2\"",
+        "unit":  "par",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B19",
+        "name":  "BISAGRA DE 1/2\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B20",
+        "name":  "BISAGRA DE 4\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B21",
+        "name":  "BISAGRA PARA SOLDAR DE 1\" X 10 CM",
+        "unit":  "par",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B22",
+        "name":  "BLOQUE DE HORMIGON 2H (40 x 20 x 15 cm)",
+        "unit":  "pza",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "B23",
+        "name":  "BLOQUE DE VIDRIO INCOLORO",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "B24",
+        "name":  "BOLIGRAFO",
+        "unit":  "pza",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "B25",
+        "name":  "BOLSA DE YUTE",
+        "unit":  "PZA",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "B26",
+        "name":  "BOLSA NEGRA",
+        "unit":  "PAQUETE",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "B27",
+        "name":  "BOMBA",
+        "unit":  "pza",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "B28",
+        "name":  "BOTAS",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "B29",
+        "name":  "BOTAS CON PUNTA DE ACERO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "B30",
+        "name":  "BOTAS DE AGUA",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "B31",
+        "name":  "BOTAS DIELECTRICAS",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "B32",
+        "name":  "BOTAS TIPO PESCADERAS",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "B33",
+        "name":  "BOTIQUIN",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "B34",
+        "name":  "BROCA",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B35",
+        "name":  "BROCHA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "B36",
+        "name":  "BUJE METALICO P/VIDRIO TEMPLADO",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "B37",
+        "name":  "BURLETE",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C1",
+        "name":  "CABLE",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C2",
+        "name":  "CABLE CU MONOPOLAR 6,00 mm2 MULTIHEB C/RECUB PVC RESIST  CALOR Y HUMED",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C3",
+        "name":  "CABLE DE ACERO 3/8\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C4",
+        "name":  "CABLE DE COBRE DESNUDO 2/0 AWG",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C5",
+        "name":  "CABLE DE COBRE DESNUDO Nº 2 - AWG 6",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C6",
+        "name":  "CABLE DE Cu DESNUDO Nº 4",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C7",
+        "name":  "CABLE DE CU DESNUDO Nº 6 - AWG 6 HILOS",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C8",
+        "name":  "CABLE DE CU MONOP 2,50 mm2 MULTIHEB RECUB PVC RESIST AL CALOR",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C9",
+        "name":  "CABLE DE CU MONOP 4,00 mm2 MULTIHEB RECUB PVC RESIST AL CALOR Y HUMEDA",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C10",
+        "name":  "CABLE DE CU MONOPOLAR Nº 10 AWG TW",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C11",
+        "name":  "CABLE DE Cu MONOPOLAR Nº 12 AWG THW 7 HILOS",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C12",
+        "name":  "CABLE DE CU MONOPOLAR Nº 14 AWG, 7 HILOS",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C13",
+        "name":  "CABLE DE Cu MONOPOLAR Nº 6 AWG 7 HILOS",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C14",
+        "name":  "CADENA",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C15",
+        "name":  "CAJA DE CEMENTO",
+        "unit":  "PZA",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C16",
+        "name":  "CAJA DE PVC 100x100x50mm IP67",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C17",
+        "name":  "CAJA INTERCEPTORA PVC 6\" x 30 cm",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C18",
+        "name":  "CAJA INTERCEPTORA PVC DE 6”x50cm CON CONEXION",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C19",
+        "name":  "CAJA MODULAR DE MEDIDOR TRIFASICO B/T",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C20",
+        "name":  "CAJA OCTOGONAL PVC",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C21",
+        "name":  "CAJA PLASTICA CON TAPA PARA ACCIONAMIENTO DE DUCHA",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C22",
+        "name":  "CAJA PLASTICA PARA CONEX DOM. DE 400X200X175",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C23",
+        "name":  "CAJA RECTANGULAR PLASTICA",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C24",
+        "name":  "CAJA RECTANGULAR PVC",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C25",
+        "name":  "CAJA REDONDA",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C26",
+        "name":  "CAJA REGISTRO PVC C-9 (ESTRUCTURADO NO FAB P/INYEC)8\"SALIDA DE 3\"H=55",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C27",
+        "name":  "CAJA SIFONADA PVC 150x185x75 CON REJILLA",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C28",
+        "name":  "CAL",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C29",
+        "name":  "CALAMINA ONDULADA Nº 28 (3X0.80)",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C30",
+        "name":  "CALAMINA ONDULADA Nº 33 (1,8X0,80)",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C31",
+        "name":  "CALAMINA ONDULADA Nº28 (3X0.8)",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C32",
+        "name":  "CALAMINA PLANA Nº 28 (1X0.9)",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C33",
+        "name":  "CALLAPOS 4\"",
+        "unit":  "m",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "C34",
+        "name":  "CAMILLA",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C35",
+        "name":  "CANDADO",
+        "unit":  "PZA",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "C36",
+        "name":  "CANDADO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C37",
+        "name":  "CAÑERIA",
+        "unit":  "BARRA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C38",
+        "name":  "CAPA BASE",
+        "unit":  "m³",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C39",
+        "name":  "CARPICOLA",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C40",
+        "name":  "CARPICOLA L",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C41",
+        "name":  "CARRETILLA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "C42",
+        "name":  "CARRILERA O BARBIQUEJO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C43",
+        "name":  "CARTON ASFALTICO",
+        "unit":  "M2",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C44",
+        "name":  "CASCO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C45",
+        "name":  "CASCO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C46",
+        "name":  "CASETON",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C47",
+        "name":  "CATALIZADOR PARA WASH PRIMER (COMPONENTE B)",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C48",
+        "name":  "CD",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "C49",
+        "name":  "CEMENTO",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C50",
+        "name":  "CEMENTO ADHESIVO PARA CERAMICA",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C51",
+        "name":  "CEMENTO BLANCO",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C52",
+        "name":  "CEMENTO COLA",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C53",
+        "name":  "CEMENTO COLA",
+        "unit":  "BOLSA",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C54",
+        "name":  "CEPILLO DE ACERO",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "C55",
+        "name":  "CEPILLO DE BAÑO",
+        "unit":  "PZA",
+        "group":  "MATRIAL DE LIMPIEZA",
+        "groupId":  "15"
+    },
+    {
+        "code":  "C56",
+        "name":  "CERA",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C57",
+        "name":  "CERA",
+        "unit":  "BIDON",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C58",
+        "name":  "CERAMICA DE ALTO TRAFICO (PEI IV)",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C59",
+        "name":  "CERAMICA PEI II",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C60",
+        "name":  "CERAMICA PEI III",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "C61",
+        "name":  "CHALECOS",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C62",
+        "name":  "CHAPA EXTERIOR DOS GOLPES",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C63",
+        "name":  "CHAPA INTERIOR CROMADA DE 2 GOLPES",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C64",
+        "name":  "CHAPA PARA PUERTA DE ALUMINIO (2 JALADORES)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C65",
+        "name":  "CHAPA Y CONTRACHAPA PUERTA DE VIDRIO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C66",
+        "name":  "CHICOTILLO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C67",
+        "name":  "CHUPADOR",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C68",
+        "name":  "CIELO RASO PLACA YESO(ANTIHUMEDAD)e=12,5mm en PERFILES ACERO GALVANIZA",
+        "unit":  "m²",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C69",
+        "name":  "CIERRE LATERAL UP E=10mm",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C70",
+        "name":  "CINTA AISLANTE 20 Yd",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C71",
+        "name":  "CINTA DE EMBALAJE",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "C72",
+        "name":  "CINTA DE SEGURIDAD",
+        "unit":  "ROLLO",
+        "group":  "SEÑALIZACIÓN",
+        "groupId":  "17"
+    },
+    {
+        "code":  "C73",
+        "name":  "CINTA MASQUIN",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "C74",
+        "name":  "CINTA REFLECTIVA",
+        "unit":  "ROLLO",
+        "group":  "SEÑALIZACIÓN",
+        "groupId":  "17"
+    },
+    {
+        "code":  "C75",
+        "name":  "CLAVIJA",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "C76",
+        "name":  "CLAVO DE 1\"",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C77",
+        "name":  "CLAVOS",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C78",
+        "name":  "CLAVOS 4\"",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C79",
+        "name":  "CLAVOS DE 2½\"",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C80",
+        "name":  "CLAVOS DE CALAMINA C/ARANDELA DE GOMA",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C81",
+        "name":  "CLEFA",
+        "unit":  "Lt",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C82",
+        "name":  "CODO",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C83",
+        "name":  "CODO 90º PVC 2” DESAGUE",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C84",
+        "name":  "CODO 90º PVC E-40 D=1 1/2\"",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C85",
+        "name":  "CODO CONDUIT METALICO GALVANIZADO 1\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C86",
+        "name":  "CODO FG 1\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C87",
+        "name":  "CODO FG 1/2\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C88",
+        "name":  "CODO FG 3/4\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C89",
+        "name":  "CODO PVC 4\" E40 90° (ESTRUCTURADO UNION ANILLO DE GOMA)",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C90",
+        "name":  "CODO PVC 4\" SDR 35 90° (ESTRUCTURADO UNION SOLDABLE)",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C91",
+        "name":  "COLA DE MONO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C92",
+        "name":  "COLCHON",
+        "unit":  "PZA",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "C93",
+        "name":  "COLCHONETA 4 x 2 x 0,30 m",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C94",
+        "name":  "COLLARIN",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "C95",
+        "name":  "COMPONENTE A (WASH PRIMER) IMPRIMANTE TRANSPARENTE",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C96",
+        "name":  "CONDUCTO DE EVACUACION DE HUMOS",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C97",
+        "name":  "CONDUIT METALICO GALVANIZADO 1\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C98",
+        "name":  "CONECTOR OJAL Nº 2",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "C99",
+        "name":  "CONO",
+        "unit":  "PZA",
+        "group":  "SEÑALIZACIÓN",
+        "groupId":  "17"
+    },
+    {
+        "code":  "C100",
+        "name":  "CORREA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "C101",
+        "name":  "CORRECTOR EN CINTA",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "C102",
+        "name":  "CORTADORA DE PISO",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "C103",
+        "name":  "COSTANERA",
+        "unit":  "BARRA",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "C104",
+        "name":  "COSTANERA 100 x 50 x 15 x 3mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C105",
+        "name":  "COSTANERA 150 x 50 x 15 x 3 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C106",
+        "name":  "COSTANERA 80 x 40 x 15 x 2 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "C107",
+        "name":  "CUELLOS DE CERA",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "C108",
+        "name":  "CUPLA",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "D1",
+        "name":  "DEPOSITO DE MATERIALES (ALQUILER)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "D2",
+        "name":  "DESAGUE LADRILLO 4cmx5cmx3.5cm(INC ADHES MANTA GEOMEMB HDP1.5mm*30*20C",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "D3",
+        "name":  "DESCENDER",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "D4",
+        "name":  "DESINCRUSTANTE",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "D5",
+        "name":  "DESTORNILLADOR",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "D6",
+        "name":  "DIESEL",
+        "unit":  "l",
+        "group":  "COMBUSTIBLE Y DERIVADOS",
+        "groupId":  "10"
+    },
+    {
+        "code":  "D7",
+        "name":  "DISCO DE CORTE",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "D8",
+        "name":  "DUCHA",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "E1",
+        "name":  "ELECTRODO",
+        "unit":  "CAJA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "E2",
+        "name":  "ELECTRODO",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "E3",
+        "name":  "ELECTRODO 6010 2.5",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "E4",
+        "name":  "ELECTRODO 6013",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "E5",
+        "name":  "ELECTRODO 6013 2.5",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "E6",
+        "name":  "ELECTRODOS 6013 1/8\"",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "E7",
+        "name":  "EMULSION ACUOSA DE ASFALTOS",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "E8",
+        "name":  "ENCHAPE",
+        "unit":  "M2",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "E9",
+        "name":  "ENCHUFE",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "E10",
+        "name":  "ENSAYO DE CAPACIDAD PORTANTE DEL SUELO (SPT)",
+        "unit":  "Ensay",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "E11",
+        "name":  "ENSAYO DE CLASIFICACION DE SUELOS, SISTEMA UNIFICADO",
+        "unit":  "ensay",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "E12",
+        "name":  "ENSAYO DE CORTE DIRECTO PARA SUELOS (INCLUYEDENSIDAD Y PESO ESPECIFICO",
+        "unit":  "ensay",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "E13",
+        "name":  "ENTABLONADO",
+        "unit":  "pie²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "E14",
+        "name":  "ESCALERA",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "E15",
+        "name":  "ESCOBA",
+        "unit":  "PZA",
+        "group":  "MATRIAL DE LIMPIEZA",
+        "groupId":  "15"
+    },
+    {
+        "code":  "E16",
+        "name":  "ESMALTE SINTETICO EXTRA INTEMPERIE",
+        "unit":  "galon",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "E17",
+        "name":  "ESPEJO E= 4MM",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "E18",
+        "name":  "ESTACAS DE MADERA",
+        "unit":  "pza",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "E19",
+        "name":  "ESTIERCOL DE OVINO",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "E20",
+        "name":  "ESTUCO",
+        "unit":  "kg",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "E21",
+        "name":  "EXTINTOR",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "E22",
+        "name":  "EXTRACTOR",
+        "unit":  "PZA",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "F1",
+        "name":  "FASTENER",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "F2",
+        "name":  "FELPAS DE PROTECCIÓN",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "F3",
+        "name":  "FLOTADOR",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "F4",
+        "name":  "FOCO",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "F5",
+        "name":  "FOLDER",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "F6",
+        "name":  "FORMON",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "F7",
+        "name":  "FRENO HIDRAULICO (PUERTAS)",
+        "unit":  "pza",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "F8",
+        "name":  "FUNDA DE CD",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "G1",
+        "name":  "GAFAS PROTECTORAS OSCURAS",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "G2",
+        "name":  "GAFAS PROTECTORAS TRANSPARENTES",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "G3",
+        "name":  "GANCHO",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "G4",
+        "name":  "GANCHO DE ACOMETIDA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "G5",
+        "name":  "GANCHOS DE ANCLAJE FE 1/2\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "G6",
+        "name":  "GANCHOS J DE 4\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "G7",
+        "name":  "GASOLINA",
+        "unit":  "l",
+        "group":  "COMBUSTIBLE Y DERIVADOS",
+        "groupId":  "10"
+    },
+    {
+        "code":  "G8",
+        "name":  "GEOTEXTIL",
+        "unit":  "m",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "G9",
+        "name":  "GEOTEXTIL",
+        "unit":  "ROLLO",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "G10",
+        "name":  "GOMA PARA INODORO",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "G11",
+        "name":  "GRAMPAS 3/8\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "G12",
+        "name":  "GRAVA 3/4\"",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "G13",
+        "name":  "GRAVA CHANCADA 3/4\"",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "G14",
+        "name":  "GRAVA CLASIFICADA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "G15",
+        "name":  "GRAVA COMUN",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "G16",
+        "name":  "GRAVA DE 1\"",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "G17",
+        "name":  "GRIFO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "G18",
+        "name":  "GRIFO CROMADO AUTOMATICO PARA LAVAMANOS",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "G19",
+        "name":  "GRIFO DE 1/2\" CROMADO LAVANDERIA",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "G20",
+        "name":  "GRIFO DE 3/4\" CROMADO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "G21",
+        "name":  "GRIFO PARA LAVAPLATOS CROMADO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "G22",
+        "name":  "GUANTES DE CUERO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "G23",
+        "name":  "GUANTES DE CUERO DE CABRA",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "G24",
+        "name":  "GUANTES DE GOMA",
+        "unit":  "DOCENA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "G25",
+        "name":  "GUANTES DE LANA, PALMA DE GOMA",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "G26",
+        "name":  "GUANTES DE NITRILO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "H1",
+        "name":  "HALOGENOS",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "H2",
+        "name":  "HERRAJE INFERIOR CROMADO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "H3",
+        "name":  "HERRAJE SUPERIOR CROMADO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "H4",
+        "name":  "HERRAJES DE BRONCE (SUP E INF)",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "H5",
+        "name":  "HORMIGON PREMEZCLADO",
+        "unit":  "M3",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "I1",
+        "name":  "IMPERMEABILIZANTE",
+        "unit":  "BALDE",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "I2",
+        "name":  "IMPLEMENTOS PARA BOTIQUIN",
+        "unit":  "PZA",
+        "group":  "ATENCION DE PRIMEROS AUXILIOS",
+        "groupId":  "18"
+    },
+    {
+        "code":  "I3",
+        "name":  "IMPRIMANTE ASFALTICO",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "I4",
+        "name":  "INODORO CON VALVULA DE DESCARGA",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "I5",
+        "name":  "INODORO PARA DISCAPACITADOS H=485 mm, INCLUYE TAPA ESPECIAL Y VÁLVULA",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "I6",
+        "name":  "INODORO TANQUE BAJO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "I7",
+        "name":  "INODORO TANUQE ALTO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "I8",
+        "name":  "INTERRUPTOR DOBLE",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "I9",
+        "name":  "INTERRUPTOR SIMPLE",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "I10",
+        "name":  "INTERRUPTOR TERMOMAGNETICO BIPOLAR 16 A",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "I11",
+        "name":  "INTERRUPTOR TERMOMAGNETICO BIPOLAR DE 20 A",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "I12",
+        "name":  "INTERRUPTOR TERMOMAGNETICO BIPOLAR DE 50 A",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "I13",
+        "name":  "INTERRUPTOR TERMOMAGNETICO TRIPOLAR 63 A",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "J1",
+        "name":  "JABALINA 5/8 x 1.5 m",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "J2",
+        "name":  "JABALINA COPERWELD 5/8 x 2.4",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "J3",
+        "name":  "JABON",
+        "unit":  "PZA",
+        "group":  "MATRIAL DE LIMPIEZA",
+        "groupId":  "15"
+    },
+    {
+        "code":  "J4",
+        "name":  "JABON",
+        "unit":  "l",
+        "group":  "MATRIAL DE LIMPIEZA",
+        "groupId":  "15"
+    },
+    {
+        "code":  "J5",
+        "name":  "JALADOR",
+        "unit":  "PZA",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "J6",
+        "name":  "JALADOR DE VIDRIO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "J7",
+        "name":  "JAMBA DE MADERA CEDRO 4\" x 1/2\"",
+        "unit":  "m",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "K1",
+        "name":  "KIT COMPLETO PARA MAGUERA DE 30MTS",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "L1",
+        "name":  "LADRILLO",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L2",
+        "name":  "LADRILLO 6H",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L3",
+        "name":  "LADRILLO 6H 24 x 18 x 12 cm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L4",
+        "name":  "LADRILLO CERAMICO A DOS AGUAS",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L5",
+        "name":  "LADRILLO GAMBOTE 18H 25 x 12 x 6,5 cm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L6",
+        "name":  "LAMINA ASFALTICA e = 4 mm REV. ALUMINIO",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L7",
+        "name":  "LAVAMANOS",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L8",
+        "name":  "LAVAMANOS BLANCO DE PEDESTAL",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L9",
+        "name":  "LAVANDERIA DE HORMIGON ARMADO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L10",
+        "name":  "LAVAPLATO",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L11",
+        "name":  "LAVAPLATOS C/1 DEPOSITO Y 1 FREGADERO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L12",
+        "name":  "LAVAPLATOS DE 2 DEPOSITOS Y 2 FREGADEROS",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L13",
+        "name":  "LENTES",
+        "unit":  "PZA",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "L14",
+        "name":  "LETRERO",
+        "unit":  "PZA",
+        "group":  "SEÑALIZACIÓN",
+        "groupId":  "17"
+    },
+    {
+        "code":  "L15",
+        "name":  "LIJA",
+        "unit":  "ROLLO",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L16",
+        "name":  "LIJA",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L17",
+        "name":  "LIJA DE AGUA NRO. 200",
+        "unit":  "HOJA",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L18",
+        "name":  "LIJA DE AGUA NRO. 220",
+        "unit":  "HOJA",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L19",
+        "name":  "LIJA DE MADERA NRO. 100",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L20",
+        "name":  "LIJA DE MADERA NRO. 120",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L21",
+        "name":  "LIJA DE MADERA NRO. 80",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L22",
+        "name":  "LIMA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "L23",
+        "name":  "LIMPIADOR",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "L24",
+        "name":  "LIMPIADOR PARA PVC",
+        "unit":  "lt",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "L25",
+        "name":  "LINTERNA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "L26",
+        "name":  "LINTERNA PARA CASCO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "L27",
+        "name":  "LISTON DE 2\" X 2\"",
+        "unit":  "m",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "L28",
+        "name":  "LISTONES 2\" x 2\"",
+        "unit":  "M",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "L29",
+        "name":  "LISTONES 2\" x 3\"",
+        "unit":  "M",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "L30",
+        "name":  "LLANTA",
+        "unit":  "PZA",
+        "group":  "LLANTAS Y NEUMATICOS",
+        "groupId":  "13"
+    },
+    {
+        "code":  "L31",
+        "name":  "LLANTA DE CARRETILLA",
+        "unit":  "PZA",
+        "group":  "LLANTAS Y NEUMATICOS",
+        "groupId":  "13"
+    },
+    {
+        "code":  "L32",
+        "name":  "LLAVE DE PASO CORTINA FG 1\"",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L33",
+        "name":  "LLAVE DE PASO CORTINA FG 1/2\"",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L34",
+        "name":  "LLAVE DE PASO CORTINA FG 3/4\"",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L35",
+        "name":  "LLAVE DE PASO DE BRONCE PN20 TIPO CORTINA 1 1/2\"",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "L36",
+        "name":  "LONA PVCBACKLIGHT INCLUYE IMPRESION 1440 DPI",
+        "unit":  "m²",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "L37",
+        "name":  "LOSETA ONDULADA DE 24cm x 12cm x 10cm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "L38",
+        "name":  "LUBRICANTE",
+        "unit":  "L",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "L39",
+        "name":  "LUBRICANTE PVC (UNION JUNTA FLEXIBLE",
+        "unit":  "KG",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "L40",
+        "name":  "LUMINARIA INCANDESCENTE DE 100 W",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "L41",
+        "name":  "LUMINARIA LED",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "M1",
+        "name":  "MACHIMBRE",
+        "unit":  "pie²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "M2",
+        "name":  "MADERA ROBLE",
+        "unit":  "pie²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "M3",
+        "name":  "MADERA VERDOLAGO",
+        "unit":  "pie²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "M4",
+        "name":  "MALLA DE GAVION 2 x 1 x 0.5 m S/DIAFRAGMA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M5",
+        "name":  "MALLA DE GAVION 2 x 1 x 1 m C/DIAFRAGMA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M6",
+        "name":  "MALLA HEXAGONAL DE ALAMBRE TEJIDO",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M7",
+        "name":  "MALLA MILIMETRICA",
+        "unit":  "ROLLO",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M8",
+        "name":  "MALLA OLIMPICA",
+        "unit":  "M2",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M9",
+        "name":  "MALLA OLIMPICA ALAMBRE, ABERTURA 4 x 4 cm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M10",
+        "name":  "MALLA OLIMPICA ALAMBRE, ABERTURA 5 x 5 cm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M11",
+        "name":  "MALLA OLIMPICA ALAMBRE, ABERTURA 80x80mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "M12",
+        "name":  "MALLA SOMBRA",
+        "unit":  "M2",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "M13",
+        "name":  "MALLA TIPO SALMON",
+        "unit":  "ROLLO",
+        "group":  "SEÑALIZACIÓN",
+        "groupId":  "17"
+    },
+    {
+        "code":  "M14",
+        "name":  "MANGUERA",
+        "unit":  "m",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "M15",
+        "name":  "MANGUERA",
+        "unit":  "ROLLO",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "M16",
+        "name":  "MANTA DE PVC",
+        "unit":  "m²",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M17",
+        "name":  "MARCADORES",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "M18",
+        "name":  "MARCO DE ALUMINIO, ACCESORIOS",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "M19",
+        "name":  "MARCO DE PUERTA",
+        "unit":  "PZA",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "M20",
+        "name":  "MASA ACRILICA",
+        "unit":  "galon",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M21",
+        "name":  "MASA ACRILICA",
+        "unit":  "BALDE",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M22",
+        "name":  "MASA CORRIDA",
+        "unit":  "BALDE",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M23",
+        "name":  "MASA CORRIDA",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M24",
+        "name":  "MASCARA CON VALVULA",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "M25",
+        "name":  "MASCARILLA",
+        "unit":  "PZA",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "M26",
+        "name":  "MASILLA",
+        "unit":  "BALDE",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M27",
+        "name":  "MASILLA",
+        "unit":  "GALON",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M28",
+        "name":  "MASILLA PARA MADERA",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M29",
+        "name":  "MEDIDOR DE AGUA 3/4\" (DN 20)",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "M30",
+        "name":  "MEDIDOR DE AGUA DE 1 1/2\" (DN 40)",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "M31",
+        "name":  "MEGAFONO",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "M32",
+        "name":  "MEMBRANA GEOTEXTIL 200 mm",
+        "unit":  "m²",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "M33",
+        "name":  "MEZCLADOR",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "M34",
+        "name":  "MEZCLADORA P/LAVAPLATOS",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "M35",
+        "name":  "MÓDULOS INTERRUPTOR 16A 250V BLANCO",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "M36",
+        "name":  "MONITORIEO",
+        "unit":  "ENSAYO",
+        "group":  "OTROS SERVICIOS PROFESIONALES Y COMERCIALES",
+        "groupId":  "20"
+    },
+    {
+        "code":  "M37",
+        "name":  "MORTERO PARA LADRILLO",
+        "unit":  "PZA",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "M38",
+        "name":  "MOSQUETON",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "N1",
+        "name":  "NAILON",
+        "unit":  "ROLLO",
+        "group":  "OTROS GASTOS",
+        "groupId":  "11"
+    },
+    {
+        "code":  "N2",
+        "name":  "NEOPRENO EN LAMINA DE 3 x 20 cm (6 Dm³/ m)",
+        "unit":  "dm3",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "N3",
+        "name":  "NIPLE",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "N4",
+        "name":  "NIPLE HEXAGONAL 1/2\" PVC, UNION ROSCA",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "O1",
+        "name":  "OCHO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "O2",
+        "name":  "OCRE NACIONAL",
+        "unit":  "kg",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "O3",
+        "name":  "OFICINA EN OBRA (ALQUILER)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "O4",
+        "name":  "OTROS GASTOS",
+        "unit":  "UND",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "O5",
+        "name":  "OVEROL",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "P1",
+        "name":  "PAGO DE AGUA",
+        "unit":  "PZA",
+        "group":  "SERVICIOS BASICOS",
+        "groupId":  "21"
+    },
+    {
+        "code":  "P2",
+        "name":  "PAGO DE INTERNET",
+        "unit":  "PZA",
+        "group":  "SERVICIOS BASICOS",
+        "groupId":  "21"
+    },
+    {
+        "code":  "P3",
+        "name":  "PAGO DE LUZ",
+        "unit":  "PZA",
+        "group":  "SERVICIOS BASICOS",
+        "groupId":  "21"
+    },
+    {
+        "code":  "P4",
+        "name":  "PAGO DE TELEFONO",
+        "unit":  "PZA",
+        "group":  "SERVICIOS BASICOS",
+        "groupId":  "21"
+    },
+    {
+        "code":  "P5",
+        "name":  "PAJA",
+        "unit":  "kg",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P6",
+        "name":  "PALA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "P7",
+        "name":  "PANEL CIRCULAR DE EMPOTRAR LED 18 W, 1400 LUMEN (LUZ CÁLIDA)",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P8",
+        "name":  "PANEL CIRCULAR LED 15 W, 1250 LUMEN",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P9",
+        "name":  "PANEL CIRCULAR LED DE ADOSAR 18 W, 1400 LUMEN",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P10",
+        "name":  "PANEL CIRCULAR LED DE EMPOTRAR DE 24 W, 1920 lumen",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P11",
+        "name":  "PANEL LED 30X120cm, 48W, 3920 LUMEN (CON CAJA)",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P12",
+        "name":  "PANEL LED DE ADOSAR 60X60cm (CON CAJA) 40 W, 3250 LUMEN",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P13",
+        "name":  "PANTALLA",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P14",
+        "name":  "PAPEL",
+        "unit":  "RESMA",
+        "group":  "MATERIAL DE ESCRITORIO",
+        "groupId":  "14"
+    },
+    {
+        "code":  "P15",
+        "name":  "PAPEL",
+        "unit":  "CAJA",
+        "group":  "MATERIAL DE ESCRITORIO",
+        "groupId":  "14"
+    },
+    {
+        "code":  "P16",
+        "name":  "PAPEL",
+        "unit":  "ROLLO",
+        "group":  "MATERIAL DE ESCRITORIO",
+        "groupId":  "14"
+    },
+    {
+        "code":  "P17",
+        "name":  "PASADOR DE VIDRIO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P18",
+        "name":  "PAVIMENTO CERAMICO DE ALTO TRAFICO 10x20x6.5cm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P19",
+        "name":  "PAVIMENTO CERAMICO PEATONAL 10x20X4cm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P20",
+        "name":  "PEDESTAL",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "P21",
+        "name":  "PEGAMENTO",
+        "unit":  "PZA",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P22",
+        "name":  "PEGAMENTO",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P23",
+        "name":  "PEGAMENTO PARA PARQUET",
+        "unit":  "BALDE",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P24",
+        "name":  "PEGAMENTO PARA PVC",
+        "unit":  "lt",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P25",
+        "name":  "PEGATODO",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P26",
+        "name":  "PERFIL \"H\" DE POLICARBONATO DE 6MM",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P27",
+        "name":  "PERFIL 3\" x 3\" X 3 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P28",
+        "name":  "PERFIL COSTANERA",
+        "unit":  "kg",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P29",
+        "name":  "PERNO 2½\" x 3/8\" CABEZA PLANA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P30",
+        "name":  "PERNO 4\" X 1/2\" CABEZA PLANA C/TUERCA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P31",
+        "name":  "PERNO 5 1/2\" X 1/4\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P32",
+        "name":  "PERNO 5/8\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P33",
+        "name":  "PERNO ANCLAJE CON VOLANDA DE GOMA (PARA CUBIERTA DE POLICARBONATO e=10",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P34",
+        "name":  "PERNO CARROCERO CABEZA PLANA 2 1/2\" X 3/8\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P35",
+        "name":  "PERNO DE ANCLAJE",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P36",
+        "name":  "PERNO DE EXPANSION",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P37",
+        "name":  "PERNO DE SUJECION",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P38",
+        "name":  "PERNO M10 L=80MM (3/8) SIN TUERCA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P39",
+        "name":  "PERNOS",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P40",
+        "name":  "PERNOS DE SUJECION PLETINA 1\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P41",
+        "name":  "PICAPORTE",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P42",
+        "name":  "PICAPORTE Y BUJE P/PUERTA DE VIDRIO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P43",
+        "name":  "PICOTA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "P44",
+        "name":  "PIEDRA  CORTADA",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P45",
+        "name":  "PIEDRA BOLON",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P46",
+        "name":  "PIEDRA BRUTA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P47",
+        "name":  "PIEDRA MANZANA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P48",
+        "name":  "PIEZAS ESPECIALES",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P49",
+        "name":  "PINTURA AL OLEO",
+        "unit":  "galon",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P50",
+        "name":  "PINTURA AL OLEO DIFERENTES COLORES",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P51",
+        "name":  "PINTURA AL OLEO MATE",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P52",
+        "name":  "PINTURA ANTICORROSIVA",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P53",
+        "name":  "PINTURA ANTICORROSIVA (FOSFATO DE ZINC)",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P54",
+        "name":  "PINTURA ANTICORROSIVA EXTERIOR",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P55",
+        "name":  "PINTURA ANTICORROSIVA VERDE JUAN",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P56",
+        "name":  "PINTURA DEPORTIVA",
+        "unit":  "galon",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P57",
+        "name":  "PINTURA EXELLO ACEITE BRILLO",
+        "unit":  "galon",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P58",
+        "name":  "PINTURA FIJADOR",
+        "unit":  "galon",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P59",
+        "name":  "PINTURA LATEX",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P60",
+        "name":  "PINTURA LATEX SATINADO",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P61",
+        "name":  "PINTURA SINTETICA BRILLO",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P62",
+        "name":  "PINTURA SINTETICA BRILLO g",
+        "unit":  "galon",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P63",
+        "name":  "PINTURA SINTETICA MATE",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P64",
+        "name":  "PINTURA SUPERLATEX ACRILICO",
+        "unit":  "galón",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P65",
+        "name":  "PINZA DE RETENCION",
+        "unit":  "pza",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "P66",
+        "name":  "PISO DE PORCELANATO PULIDO",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P67",
+        "name":  "PISO FLOTANTE DE ALTO TRAFICO -AC5-ESPESOR min=8 mm (INCLUYE MANTA AIS",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P68",
+        "name":  "PIVOTE SUPERIOR",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P69",
+        "name":  "PLACA",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P70",
+        "name":  "PLACA + BASTIDOR 3M BLANCO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P71",
+        "name":  "PLACA CON TOMACORRIENTE DOBLE CON TOMA DE TIERRA",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P72",
+        "name":  "PLACA DE INTERRUPTORES DOBLE",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P73",
+        "name":  "PLACA DE INTERRUPTORES SIMPLE",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P74",
+        "name":  "PLACA P/ CONMUTADOR SIMPLE P/3 LINEAS",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "P75",
+        "name":  "PLANCHA",
+        "unit":  "M2",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P76",
+        "name":  "PLANCHA DE ACERO 1/16\" e = 1.50 mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P77",
+        "name":  "PLANCHA DE ACERO 1/4\" e = 6 mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P78",
+        "name":  "PLANCHA DE ACERO 2 mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P79",
+        "name":  "PLANCHA DE ACERO 3/16\" E = 5 mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P80",
+        "name":  "PLANCHA INOXIDABLE AISI 304L 1.50x3.00x3mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P81",
+        "name":  "PLANTA ARBUSTIVA MEDIANA",
+        "unit":  "PZA",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P82",
+        "name":  "PLANTA DE ESPECIE FLORAL PORTE ALTO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P83",
+        "name":  "PLANTA DE ESPECIE FLORAL PORTE INTERMEDIO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P84",
+        "name":  "PLAQUETA DE ALUMINIO FUNDIDO DE 60 X 40 CM",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P85",
+        "name":  "PLASTOFORM",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P86",
+        "name":  "PLASTOFORMO (100 x 43 x 15 cm) Densidad = 10kg/m3",
+        "unit":  "pza",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P87",
+        "name":  "PLASTOFORMO e = 0.5 cm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P88",
+        "name":  "PLASTOFORMO e = 1 cm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P89",
+        "name":  "PLATINO",
+        "unit":  "BARRA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P90",
+        "name":  "PLATINO DE 1/2\"x1/8\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P91",
+        "name":  "PLATINO DE 2 1/2\" x 1/2\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P92",
+        "name":  "PLETINA 1 1/2\" X 1/4\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P93",
+        "name":  "PLETINA 1 1/2\" X 1/8\" 6m",
+        "unit":  "barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P94",
+        "name":  "PLETINA 1\" x 1/8\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P95",
+        "name":  "PLETINA 1\" x 1/8\" (25 x 3 mm) L=6m",
+        "unit":  "barra",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P96",
+        "name":  "PLETINA 1\"x3/16\"",
+        "unit":  "M",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P97",
+        "name":  "PLETINA 2\" X 1/4\"",
+        "unit":  "M",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P98",
+        "name":  "PLETINA 2\" X 1/8\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P99",
+        "name":  "PLETINA 3\" X 3/8\"",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "P100",
+        "name":  "POLEA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "P101",
+        "name":  "POLICARBONATO 8 mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P102",
+        "name":  "POLICARBONATO DE 10mm DE 2.1x 6m CON COLOR",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P103",
+        "name":  "POLICARBONATO INCOLORO e = 6 mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P104",
+        "name":  "POLIETILENO 200 MICRONES",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "P105",
+        "name":  "PROTECTORES AUDITIVOS DE COPA",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "P106",
+        "name":  "PROTECTORES AUDITIVOS DE INSERCIÓN",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "P107",
+        "name":  "PROVISON Y COLOCADO DE TERMICOS 2 X32 AMP",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "P108",
+        "name":  "PUERTA",
+        "unit":  "PZA",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "P109",
+        "name":  "PUNTAL",
+        "unit":  "pza",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "P110",
+        "name":  "PUNTAL ROLLIZO DE 2,5\"",
+        "unit":  "pza",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "P111",
+        "name":  "PUNTALES DE MADERA",
+        "unit":  "pie²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "Q1",
+        "name":  "QUEÑUA (ALTURA 50-70 CM)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R1",
+        "name":  "RADIO",
+        "unit":  "PZA",
+        "group":  "EQUIPO Y ROPA DE TRABAJO",
+        "groupId":  "12"
+    },
+    {
+        "code":  "R2",
+        "name":  "RAMPLUG",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R3",
+        "name":  "RECOGEDOR DE BASURA",
+        "unit":  "PZA",
+        "group":  "MATRIAL DE LIMPIEZA",
+        "groupId":  "15"
+    },
+    {
+        "code":  "R4",
+        "name":  "REDUCCION",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "R5",
+        "name":  "REDUCCION FG 1 - 1/2\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R6",
+        "name":  "REDUCCION FG 3/4\" - 1/2\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R7",
+        "name":  "REFLECTOR",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "R8",
+        "name":  "REJA METALICA C/PERFIL TUBULAR 20 x 60",
+        "unit":  "m²",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R9",
+        "name":  "REJILLA CUADRADA DE PISO DE ACERO INOXIDABLE DE 15 X 15 CM",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R10",
+        "name":  "REJILLA DE PISO DE ALUMINIO 10 x 10 cm",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R11",
+        "name":  "REJILLA DE PISO DE BRONCE 15 CM",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R12",
+        "name":  "RESBALIN METALICO PEQUEÑO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R13",
+        "name":  "RESORTE ESPIRAL TIPO DOSCH",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R14",
+        "name":  "RODAMIENTO DE BOLA (6312-2RS-NKS RIGIDO)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R15",
+        "name":  "RODAMIENTO DE RODILLO (30224-KOYO CONICO)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "R16",
+        "name":  "RODILLO",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "R17",
+        "name":  "ROLDANA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "R18",
+        "name":  "RUEDAS",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S1",
+        "name":  "SEGURO DE VENTANA",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S2",
+        "name":  "SELLADOR",
+        "unit":  "BALDE",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S3",
+        "name":  "SELLADOR",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S4",
+        "name":  "SELLADOR DE PAREDES BLANCO",
+        "unit":  "galón",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S5",
+        "name":  "SEMICODO",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "S6",
+        "name":  "SEMILLA RAY GRASS",
+        "unit":  "kg",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S7",
+        "name":  "SENSOR DE MOVIMIENTO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S8",
+        "name":  "SERVICIO CONTRA PLAGAS",
+        "unit":  "UND",
+        "group":  "OTROS SERVICIOS PROFESIONALES Y COMERCIALES",
+        "groupId":  "20"
+    },
+    {
+        "code":  "S9",
+        "name":  "SERVICIO DE RELLENO DE EXTINTOR",
+        "unit":  "lb",
+        "group":  "OTROS SERVICIOS PROFESIONALES Y COMERCIALES",
+        "groupId":  "20"
+    },
+    {
+        "code":  "S10",
+        "name":  "SERVICIO DE RELLENO DE EXTINTOR",
+        "unit":  "KG",
+        "group":  "OTROS SERVICIOS PROFESIONALES Y COMERCIALES",
+        "groupId":  "20"
+    },
+    {
+        "code":  "S11",
+        "name":  "SHUKO",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "S12",
+        "name":  "SIFON",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "S13",
+        "name":  "SIFON PARA LAVAMANOS",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "S14",
+        "name":  "SIFON PVC PARA LAVANDERIA",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "S15",
+        "name":  "SIFON U PVC 3\"",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "S16",
+        "name":  "SIKA",
+        "unit":  "KG",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S17",
+        "name":  "SIKA ACELERANTE",
+        "unit":  "TURRIL",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S18",
+        "name":  "SIKA DUR 32",
+        "unit":  "KG",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S19",
+        "name":  "SIKA GRAUT",
+        "unit":  "KG",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S20",
+        "name":  "SIKA IMPERMEABILIZANTE",
+        "unit":  "BALDE",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S21",
+        "name":  "SIKA IMPERMEABILIZANTE",
+        "unit":  "TURRIL",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S22",
+        "name":  "SIKAMENT",
+        "unit":  "TURRIL",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S23",
+        "name":  "SILICONA",
+        "unit":  "TUBO",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S24",
+        "name":  "SILICONA ESTRUCTURAL",
+        "unit":  "tubo",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "S25",
+        "name":  "SILLAR TIPO A 30 x 40 x 60",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S26",
+        "name":  "SILLAS",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "S27",
+        "name":  "SOCKET PORCELANA e-27",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S28",
+        "name":  "SOGA",
+        "unit":  "m",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "S29",
+        "name":  "SOGA",
+        "unit":  "ROLLO",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "S30",
+        "name":  "SOGA DE 10MM",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "S31",
+        "name":  "SOGA DE 12MM",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "S32",
+        "name":  "SOLDADURA CADWEL Nº 115",
+        "unit":  "tubo",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S33",
+        "name":  "SOLDADURA CADWEL Nº 32",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S34",
+        "name":  "SOLDADURA DE ESTAÑO",
+        "unit":  "lb",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "S35",
+        "name":  "SOPAPA",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "S36",
+        "name":  "SOQUET",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "S37",
+        "name":  "SUMIDERO",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "S38",
+        "name":  "SURFACER",
+        "unit":  "Lt",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T1",
+        "name":  "TABLAS DE MADERA",
+        "unit":  "pie²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "T2",
+        "name":  "TABLERO",
+        "unit":  "PZA",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "T3",
+        "name":  "TABLERO DE DIBUJO",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "T4",
+        "name":  "TABLERO DE DISTRIBUCIO 12 POSICIONES (BIPOLARES)",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T5",
+        "name":  "TABLERO DE DISTRIBUCION 20 x 20 cm",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T6",
+        "name":  "TABLERO DE DISTRIBUCION 20 x 35 cm",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T7",
+        "name":  "TABLERO DE MEDICION MONOFASICO CON ELEMENTOS D/CORTE(FUSIBLE DE 100 A)",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T8",
+        "name":  "TABLERO DIST,PROTEC Y CONTROL P/TRES INT. TERMOMAG BIPOLAR EMPOT/PARED",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T9",
+        "name":  "TABLERO METALICO 52x40x16 cm CON CHAPA DE ACERO e=1.5mm",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T10",
+        "name":  "TACOS DE MADERA",
+        "unit":  "pza",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "T11",
+        "name":  "TANQUE",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "T12",
+        "name":  "TANQUE DE AGUA 2000 Lt",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T13",
+        "name":  "TANQUE DE AGUA DE 500 Lt",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T14",
+        "name":  "TANQUE DE AGUA DE 5000 LITROS INCLUYE ACCESORIOS",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T15",
+        "name":  "TAPON",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "T16",
+        "name":  "TARRAJA",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "T17",
+        "name":  "TEE",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "T18",
+        "name":  "TEE FG 1\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T19",
+        "name":  "TEE FG 1/2\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T20",
+        "name":  "TEE FG 3/4\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T21",
+        "name":  "TEE PVC 1 1/2\" ROSCA",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T22",
+        "name":  "TEE PVC 3\" C-6 (ESTRUCTURADO UNION SOLDABLE)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T23",
+        "name":  "TEE PVC 4\" C-6 (ESTRUCTURADO UNION SOLDABLE)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T24",
+        "name":  "TEFLON 3/4",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T25",
+        "name":  "TEMPORIZADOR",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T26",
+        "name":  "TERMICO",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T27",
+        "name":  "TERMINAL \"U\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T28",
+        "name":  "TERMOMAGNETICO 2P 16A",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T29",
+        "name":  "TERMOMAGNETICO 2P 32A",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T30",
+        "name":  "TERMOTANQUE DE ALTA RECUPERACION DE 50 GALONES DE GAS NATURAL",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T31",
+        "name":  "THINNER",
+        "unit":  "Lt",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "T32",
+        "name":  "THINNER PARA WASH PRIMER",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "T33",
+        "name":  "TIERRA CERNIDA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T34",
+        "name":  "TIERRA COMUN",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T35",
+        "name":  "TIERRA NEGRA",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T36",
+        "name":  "TIERRA SELECCIONADA",
+        "unit":  "M3",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T37",
+        "name":  "TIERRA VEGETAL",
+        "unit":  "m³",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T38",
+        "name":  "TIMBRE",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T39",
+        "name":  "TINTE",
+        "unit":  "l",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "T40",
+        "name":  "TIRAFONDO",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T41",
+        "name":  "TIRAFONDO DE SUJECIÓN DE INODORO C/RAMPLUG",
+        "unit":  "PAR",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T42",
+        "name":  "TIZANOL",
+        "unit":  "BOLSA",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T43",
+        "name":  "TOALLA",
+        "unit":  "PZA",
+        "group":  "MATRIAL DE LIMPIEZA",
+        "groupId":  "15"
+    },
+    {
+        "code":  "T44",
+        "name":  "TOMA CORRIENTE TIPO SCHUKO 30A",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T45",
+        "name":  "TOMACORRIENTE SIMPLE",
+        "unit":  "pza",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T46",
+        "name":  "TONNER",
+        "unit":  "PZA",
+        "group":  "GASTOS DE OFICINA",
+        "groupId":  "9"
+    },
+    {
+        "code":  "T47",
+        "name":  "TORNILLO",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T48",
+        "name":  "TORNILLO 5 X 100 MM",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T49",
+        "name":  "TORNILLO DE ENCARNE (PARA CARPINTERIA)",
+        "unit":  "DOC",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T50",
+        "name":  "TORNILLO DE ENCARNE PARA MADERA 1\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T51",
+        "name":  "TORNILLO PARA MADERA",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T52",
+        "name":  "TORNILLO PARA MADERA 1 1/2 x 8 MM",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T53",
+        "name":  "TORNILLO Y RAMPLUG DE 2\" x 6 mm",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T54",
+        "name":  "TUBERIA FG 1\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T55",
+        "name":  "TUBERIA FG 1/2\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T56",
+        "name":  "TUBERIA FG 1½\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T57",
+        "name":  "TUBERIA FG 2\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T58",
+        "name":  "TUBERIA FG 2½\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T59",
+        "name":  "TUBERIA FG 3\" m",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T60",
+        "name":  "TUBERIA FG 3/4\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T61",
+        "name":  "TUBERIA FG 4\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T62",
+        "name":  "TUBERIA FG 6\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T63",
+        "name":  "TUBERIA PVC 1 1/2\" E-40",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T64",
+        "name":  "TUBERIA PVC 1\" E-40",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T65",
+        "name":  "TUBERIA PVC 1/2\" E-40",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T66",
+        "name":  "TUBERIA PVC 10\" SDR-41",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T67",
+        "name":  "TUBERIA PVC 2\" C-9",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T68",
+        "name":  "TUBERIA PVC 2\" DESAGUE",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T69",
+        "name":  "TUBERIA PVC 2\" E-40",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T70",
+        "name":  "TUBERIA PVC 3\" C-9",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T71",
+        "name":  "TUBERIA PVC 3\" E-40",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T72",
+        "name":  "TUBERIA PVC 3/4\" E-40",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T73",
+        "name":  "TUBERIA PVC 4\" C-9",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T74",
+        "name":  "TUBERIA PVC 4\" DESAGUE",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T75",
+        "name":  "TUBERIA PVC 4\" E-40",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T76",
+        "name":  "TUBERIA PVC 4\" SDR-35",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T77",
+        "name":  "TUBERIA PVC 6\" SDR-35",
+        "unit":  "M",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T78",
+        "name":  "TUBERIA PVC 6\" SDR-41",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T79",
+        "name":  "TUBERIA PVC 8\" C-9",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T80",
+        "name":  "TUBERIA PVC 8\" SDR-41",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T81",
+        "name":  "TUBERIA PVC C-6 D=4\" PERFORADA",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T82",
+        "name":  "TUBERIA PVC SDR 41 4\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T83",
+        "name":  "TUBO",
+        "unit":  "PZA",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T84",
+        "name":  "TUBO CONDUIT DE PVC 1\" PARA INSTALACION ELÉCTRICA",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T85",
+        "name":  "TUBO CONDUIT DE PVC 3/4\" PARA INSTALACION ELECTRICA",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T86",
+        "name":  "TUBO CONDUIT DE PVC 5/8\" PARA INSTALACION ELECTRICA",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "T87",
+        "name":  "TUBO CUADRADO 100 X 2 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T88",
+        "name":  "TUBO CUADRADO 20 x 1 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T89",
+        "name":  "TUBO CUADRADO 25 X 1.5mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T90",
+        "name":  "TUBO CUADRADO 40 X 2 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T91",
+        "name":  "TUBO LED",
+        "unit":  "PZA",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T92",
+        "name":  "TUBO PARA INSTALACION ELECTRICA 1/2\"",
+        "unit":  "m",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T93",
+        "name":  "TUBO PARA INSTALACION ELECTRICA 1½\"",
+        "unit":  "m",
+        "group":  "MATERIAL ELECTRICO",
+        "groupId":  "7"
+    },
+    {
+        "code":  "T94",
+        "name":  "TUBO RECTANGULAR 40 X 20 X 1.5 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T95",
+        "name":  "TUBO RECTANGULAR 40 X 20 X 2 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T96",
+        "name":  "TUBO RECTANGULAR 50 X 30 X 2 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T97",
+        "name":  "TUBO RECTANGULAR 60 X 40 X 2 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T98",
+        "name":  "TUBO RECTANGULAR 80 x 40 x 2 mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T99",
+        "name":  "TUERCA  3/8\"",
+        "unit":  "pza",
+        "group":  "PRODUCTOS METALICOS",
+        "groupId":  "3"
+    },
+    {
+        "code":  "T100",
+        "name":  "TURRIL",
+        "unit":  "PZA",
+        "group":  "HERRAMIENTAS MENORES",
+        "groupId":  "1"
+    },
+    {
+        "code":  "U1",
+        "name":  "UNION \"H\"",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "U2",
+        "name":  "UNION HP E=10 mm",
+        "unit":  "m",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "U3",
+        "name":  "UNION UNIVERSAL",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "U4",
+        "name":  "UNION UNIVERSAL 1 1/2\" FG",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "U5",
+        "name":  "UNION UNIVERSAL 1\" FG",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "U6",
+        "name":  "UNION UNIVERSAL 1/2\" FG",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "U7",
+        "name":  "UNION UNIVERSAL 3/4\" FG",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "U8",
+        "name":  "URINARIO",
+        "unit":  "pza",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "V1",
+        "name":  "VALVULA",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "V2",
+        "name":  "VENESTA YESQUERO",
+        "unit":  "m²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "V3",
+        "name":  "VENTANA DE ALUMINIO CORREDIZA TIPO GUILLOTINA INCLUYE VIDRIO DE 4mm",
+        "unit":  "m2",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "V4",
+        "name":  "VENTANA DE ALUMINIO FIJA L-25, INCLUYE VIDRIO DE 4MM",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "V5",
+        "name":  "VIDRIO PLANO 2 mm INCOLORO",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "V6",
+        "name":  "VIDRIO PLANO 6mm INCOLORO",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "V7",
+        "name":  "VIDRIO PLANO INCOLORO 3mm",
+        "unit":  "m",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "V8",
+        "name":  "VIDRIO TEMPLADO 10 mm",
+        "unit":  "m²",
+        "group":  "PRODUCTOS NO METALICOS",
+        "groupId":  "5"
+    },
+    {
+        "code":  "V9",
+        "name":  "VIGAS DE MADERA",
+        "unit":  "pie²",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    },
+    {
+        "code":  "V10",
+        "name":  "VIGUETA PRETENSADA",
+        "unit":  "M2",
+        "group":  "PRODUCROS QUIMICOS",
+        "groupId":  "2"
+    },
+    {
+        "code":  "V11",
+        "name":  "VOLANDA 1/2\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "Y1",
+        "name":  "YEE",
+        "unit":  "PZA",
+        "group":  "MATERIAL SANITARIO",
+        "groupId":  "8"
+    },
+    {
+        "code":  "Y2",
+        "name":  "YEE DE REDUCCION PVC C-9 4\"x3\"",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "Y3",
+        "name":  "YEE PVC 4\" C-9 (ESTRUCTURADO UNION ANILLO DE GOMA)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "Y4",
+        "name":  "YEE PVC 4\" SDR 35 (ESTRUCTURADO UNION ANILLO DE GOMA)",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "Y5",
+        "name":  "YEE REDUC. PVC C-9 4”x4”X2”",
+        "unit":  "pza",
+        "group":  "",
+        "groupId":  ""
+    },
+    {
+        "code":  "Z1",
+        "name":  "ZÓCALO DE MADERA ROBLE DE 3\"",
+        "unit":  "m",
+        "group":  "MADERA Y DERIVADOS",
+        "groupId":  "4"
+    }
+]
