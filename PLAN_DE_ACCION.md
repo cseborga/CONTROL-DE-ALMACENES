@@ -102,6 +102,11 @@ data/obras/<CODIGO-OBRA>/
 
 ---
 
+## Estado de ejecución
+- **Fase 0 (archivo en GitHub):** completada — commit `9f44e67` en `main` + este documento.
+- **Fases 1 a 5 (local):** completadas e implementadas con el esquema modular indicado (`server/` y `js/core` + `js/modules`), incluye login/roles/cargos, obras con Google Maps, carpetas físicas/lógicas, auditoría en vivo vía SSE, pagos y adjuntos.
+- **Fases 6 y 7 (nube y producción):** pendientes a criterio del usuario, una vez concluidas y probadas las modificaciones locales. **My Cloud Home Duo** se usa solo como archivo/respaldo, no como servidor de aplicación.
+
 ## Plan de acción paso a paso
 
 | Fase | Entregable | Cambios principales | Validación |
@@ -118,6 +123,7 @@ data/obras/<CODIGO-OBRA>/
 ---
 
 ## Consideraciones técnicas para la nube
+- **My Cloud Home Duo:** útil para respaldar la carpeta `data/` y los documentos, pero no aloja ni ejecuta la aplicación (sin Node.js/PostgreSQL ni HTTPS público con dominio); la migración se hará después de validar todas las modificaciones locales.
 - **Obras con Internet propio:** `localhost` no sirve; la BD y los archivos deben vivir en un servidor público con HTTPS. El navegador de cada obra se conecta a la URL pública (ej. `https://almacenes.tuservidor.com`).
 - **Tiempo real y concurrencia:** una BD relacional con `revision` por fila + SSE/WebSocket evita que dos obras se sobrescriban; el control actual de `revision` en `PUT /api/db` se mantiene como base de la concurrencia optimista.
 - **Trazabilidad:** cada mutación pasa por un único `audit.log()` del servidor; el cliente nunca decide quién hizo el cambio (evita suplantación).

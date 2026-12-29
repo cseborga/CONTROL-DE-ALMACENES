@@ -1,7 +1,5 @@
-# Datos de ejecución / demostración (se generan al arrancar server.js)
-almacenes-app/data/almacenes-db.json
-almacenes-app/data/indices-comprobantes.json
-almacenes-app/data/obras/
+# Datos de ejecución, obras y respaldos (se generan al arrancar server.js)
+almacenes-app/data/
 
 # Temporales de Windows / editores
 *.tmp

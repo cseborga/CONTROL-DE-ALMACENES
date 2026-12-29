@@ -190,8 +190,12 @@
     data.priceLinks = data.priceLinks || {};
     data.stock = data.stock || {};
     data.movements = data.movements || [];
+    data.obras = data.obras || [];
+    data.workFolders = data.workFolders || [];
+    data.attachments = data.attachments || [];
+    data.payments = data.payments || [];
     data.session = data.session || { user: 'Administrador', role: 'Administrador' };
-    data.version = 2;
+    data.version = 3;
     data.movements.forEach(m => {
       m.period = String(m.date || '').slice(0, 7);
       const dest = data.warehouses.find(w => w.id === m.destWarehouseId);
@@ -212,6 +216,19 @@
   }
 
   let db = loadDB();
+  window.MLApp = {
+    getDB: () => db,
+    setDB: (next) => { clearTimeout(syncTimer); pendingAuditChanges = []; db = next; lastDBSnapshot = snapshotForAudit(); localStorage.setItem(DB_KEY, JSON.stringify(db)); },
+    save: (changes) => saveTrackedDB(changes),
+    saveRaw: (push = true) => saveDB(push),
+    toast,
+    esc,
+    uid,
+    num,
+    moneyFmt,
+    qtyFmt,
+    sessionResponsible
+  };
   let syncEnabled = false;
   let syncTimer = null;
   const SYNC_URL_KEY = 'almacenes_api_url_v1';
@@ -233,7 +250,7 @@
     const base = apiBase();
     if (base === null) { setSyncStatus('BD local (sin servidor API).'); syncEnabled = false; return false; }
     try {
-      const r = await fetch(`${base}/api/db`);
+      const r = await fetch(`${base}/api/db`, { headers: window.MLAuth?.headers() || {} });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const payload = await r.json();
       const incoming = migrateDB(payload.db);
@@ -252,6 +269,8 @@
       if (num(payload.revision) > localRev || !localStorage.getItem(DB_KEY)) {
         db = incoming;
         db.revision = num(payload.revision);
+        pendingAuditChanges = [];
+        lastDBSnapshot = snapshotForAudit();
         localStorage.setItem(DB_KEY, JSON.stringify(db));
         if (typeof renderAll === 'function') renderAll();
       }
@@ -264,34 +283,68 @@
       return false;
     }
   }
-  async function pushCloud() {
+  let pushingCloud = false;
+  async function pushCloud(pendingChanges = []) {
     const base = apiBase();
-    if (!syncEnabled || base === null) return;
+    if (!syncEnabled || base === null || pushingCloud) return;
+    pushingCloud = true;
+    const snapshot = JSON.parse(JSON.stringify(db));
     try {
       const r = await fetch(`${base}/api/db`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ db, baseRevision: num(db.revision) })
+        headers: { 'Content-Type': 'application/json', ...(window.MLAuth?.headers() || {}) },
+        body: JSON.stringify({ db: snapshot, baseRevision: num(snapshot.revision), changes: pendingChanges })
       });
-      if (r.status === 409) { await pullCloud(); return; }
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const res = await r.json();
-      db.revision = num(res.revision);
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-      setSyncStatus(`BD compartida conectada · rev. ${db.revision}`, true);
+      if (r.status === 409) {
+        const conflict = await r.json();
+        snapshot.revision = num(conflict.revision);
+        const retry = await fetch(`${base}/api/db`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', ...(window.MLAuth?.headers() || {}) },
+          body: JSON.stringify({ db: snapshot, baseRevision: num(conflict.revision), changes: pendingChanges })
+        });
+        if (!retry.ok) { await pullCloud(true); return; }
+        const res = await retry.json();
+        if (num(res.revision) > num(db.revision)) await pullCloud(true);
+      } else if (!r.ok) throw new Error('HTTP ' + r.status);
+      else {
+        const res = await r.json();
+        db.revision = num(res.revision);
+        snapshot.revision = db.revision;
+        localStorage.setItem(DB_KEY, JSON.stringify(snapshot));
+        setSyncStatus(`BD compartida conectada · rev. ${db.revision}`, true);
+      }
     } catch (e) {
       console.warn('Sync push error', e);
       syncEnabled = false;
       setSyncStatus('BD local (error de sincronización).');
-    }
+    } finally { pushingCloud = false; }
   }
-  function saveDB(push = true) {
+  let pendingAuditChanges = [];
+  function saveDB(push = true, changes = null) {
+    const tracked = push && syncEnabled
+      ? (Array.isArray(changes) && changes.length ? changes : (lastDBSnapshot ? changesSince(lastDBSnapshot) : []))
+      : (Array.isArray(changes) ? changes : []);
+    if (tracked.length) pendingAuditChanges.push(...tracked);
+    if (push) lastDBSnapshot = snapshotForAudit();
     localStorage.setItem(DB_KEY, JSON.stringify(db));
     if (push && syncEnabled) {
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(pushCloud, 700);
+      syncTimer = setTimeout(async () => {
+        const batch = pendingAuditChanges.splice(0);
+        await pushCloud(batch);
+      }, 700);
     }
   }
+  function saveTrackedDB(changes) { saveDB(true, changes); }
+  function snapshotForAudit() {
+    return JSON.stringify({
+      items: db.items, stock: db.stock, movements: db.movements, assets: db.assets,
+      orders: db.orders, priceHistory: db.priceHistory, priceLinks: db.priceLinks,
+      warehouses: db.warehouses, obras: db.obras, company: db.company
+    });
+  }
+  let lastDBSnapshot = '';
 
   // ---------- Lookups & Indexing ----------
   const getWarehouse = (id) => db.warehouses.find(w => w.id === id);
@@ -468,7 +521,7 @@
       date: byId('priceDate').value || todayISO(),
       doc: byId('priceDoc').value.trim(),
       notes: byId('priceNotes').value.trim(),
-      createdBy: db.session.user || 'Usuario',
+      createdBy: sessionResponsible(),
       createdAt: new Date().toISOString()
     });
     saveDB(); renderAll(); openPriceModal(itemId, refId);
@@ -476,7 +529,7 @@
   }
 
   // ---------- Navigation / UI ----------
-  const views = ['dashboard','items','movements','receipts','stock','assets','orders','reports','settings'];
+  const views = ['dashboard','items','movements','receipts','stock','assets','orders','rendiciones','archivos','obras','reports','admin','settings'];
   const viewMeta = {
     dashboard: ['Dashboard', 'Resumen general de almacenes y movimientos.'],
     items: ['Base de datos de ítems', 'Catálogo maestro con codificación automática y registro de precios referenciales (abril 2023) / vigentes.'],
@@ -485,7 +538,11 @@
     stock: ['Stock por almacén', 'Existencias actuales por almacén general y obras.'],
     assets: ['Activos / Fichas', 'Herramientas, equipos, maquinaria pesada y vehículos con destino obra/oficina y tiempo de vida.'],
     orders: ['Pedidos · Compras · Rendición', 'FOR-ALM-04 por obra u oficina: búsqueda rápida, pegado desde Excel y material NUEVO.'],
+    rendiciones: ['Rendiciones y pagos', 'Control de pagos a proveedores y personal con facturas y comprobantes digitales de respaldo.'],
+    archivos: ['Carpetas y respaldos', 'Carpetas automáticas por obra y archivo de facturas / comprobantes de pago.'],
+    obras: ['Obras en desarrollo', 'Registro de obras con ubicación compartible, mapa y creación automática de almacén y carpetas.'],
     reports: ['Reportes / Kardex', 'Kardex por ítem, alertas y resumen para decisiones.'],
+    admin: ['Usuarios, Roles y Auditoría', 'Gestión de usuarios, cargos, roles, permisos y registro de cambios en tiempo real.'],
     settings: ['Configuración', 'Obras, almacenes, datos de empresa y sincronización con base de datos.']
   };
 
@@ -495,7 +552,8 @@
     byId('viewTitle').textContent = viewMeta[name][0];
     byId('viewSubtitle').textContent = viewMeta[name][1];
     db.session.lastView = name;
-    saveDB();
+    if (window.MLPermissions && !window.MLPermissions.canView(name)) { showView('dashboard'); return; }
+    saveDB(false);
     renderAll();
   }
   function renderAll() {
@@ -511,6 +569,7 @@
     renderOrders();
     renderReports();
     renderSettings();
+    if (window.MLModules) Object.values(window.MLModules).forEach(m => m.render?.());
     updateClock();
   }
   function updateClock() {
@@ -526,12 +585,60 @@
     if (db.session.warehouseId && getWarehouse(db.session.warehouseId)) sel.value = db.session.warehouseId;
     else if (db.warehouses[0]) { db.session.warehouseId = db.warehouses[0].id; sel.value = db.session.warehouseId; }
   }
+  function changesSince(beforeSnapshot) {
+    const b = snapshotForAudit();
+    if (beforeSnapshot === b) return [];
+    let before;
+    try { before = typeof beforeSnapshot === 'string' ? JSON.parse(beforeSnapshot) : beforeSnapshot; } catch (e) { return []; }
+    if (!before || typeof before !== 'object') return [];
+    const keys = ['items', 'stock', 'movements', 'assets', 'orders', 'priceHistory', 'priceLinks', 'warehouses', 'obras', 'company'];
+    const changed = keys.filter(k => JSON.stringify(db[k]) !== JSON.stringify(before[k]));
+    if (!changed.length) return [];
+    const labels = {
+      orders: ['Pedido / orden de compra', 'order', (o) => `${o.num || o.code || o.id} · ${o.requester || ''}`],
+      movements: ['Comprobante de movimiento', 'movement', (m) => `${m.num || m.code || m.id} · ${m.type || ''}`],
+      assets: ['Ficha de activo', 'asset', (a) => `${a.code || ''} · ${a.name || ''}`],
+      priceHistory: ['Registro de precio', 'price', (p) => `${p.itemId || ''} · Bs. ${p.price || ''}`],
+      obras: ['Obra', 'obra', (o) => `${o.code || ''} · ${o.name || ''}`],
+      items: ['Ítem de catálogo', 'item', (i) => `${i.code || ''} · ${i.name || ''}`],
+      warehouses: ['Almacén / obra', 'warehouse', (w) => w.name || ''],
+      stock: ['Existencias', 'stock', () => 'Actualización de stock'],
+      priceLinks: ['Enlace de precio', 'price_link', () => 'Enlace de referencia'],
+      company: ['Configuración de empresa', 'company', () => 'Datos generales']
+    };
+    return changed.map(k => {
+      const [entity, ent, describe] = labels[k] || [k, k, () => ''];
+      const arr = Array.isArray(db[k]) ? db[k] : [];
+      const prev = Array.isArray(before[k]) ? before[k] : [];
+      const added = arr.length > prev.length ? arr[arr.length - 1] : null;
+      const action = added ? 'CREATE' : 'UPDATE';
+      const obraId = added?.workId || added?.obraId || (k === 'movements' ? (arr[arr.length - 1]?.workId || '') : '');
+      return {
+        action, entity, entityId: added?.id || '', obraId: obraId || '',
+        label: added ? describe(added) : `${entity} actualizado`,
+        before: null, after: added || null, clientOnly: true
+      };
+    });
+  }
+  function sessionResponsible() {
+    const u = window.MLAuth?.user?.();
+    return u ? (u.fullName || u.username) : (db.session?.user || 'Administrador');
+  }
   function saveSessionFromUI() {
     db.session.user = byId('sessionUser').value.trim() || 'Usuario';
     db.session.role = byId('sessionRole').value;
     db.session.warehouseId = byId('sessionWarehouse').value;
     saveDB();
     toast('Sesión guardada.');
+  }
+  function notifyRealtime(ev, payload) {
+    if (ev === 'auth' || ev === 'admin') { window.MLAuth?.verify(); return; }
+    pullCloud(true).then(ok => {
+      if (ok) {
+        setSyncStatus(`BD compartida en vivo · rev. ${db.revision} · ${payload?.actor?.fullName || payload?.actor?.username || 'cambio remoto'}`, true);
+        if (window.MLModules?.admin) window.MLModules.admin.renderAudit();
+      }
+    });
   }
 
   // ---------- Dashboard ----------
@@ -840,7 +947,7 @@
       delivererSig: getSignatureData('sigDeliver'),
       receiverSig: getSignatureData('sigReceive'),
       status: type === 'TRANSFERENCIA' ? 'En tránsito/Entregado' : 'Emitido',
-      createdBy: db.session.user || 'Usuario',
+      createdBy: sessionResponsible(),
       createdAt: new Date().toISOString(),
       lines
     });
@@ -1696,7 +1803,7 @@
       purchase,
       notes: byId('orderNotes').value.trim(),
       status: 'Solicitado',
-      createdBy: db.session.user || 'Usuario',
+      createdBy: sessionResponsible(),
       createdAt: new Date().toISOString(),
       lines
     };
@@ -1726,7 +1833,7 @@
         notes: order.notes,
         delivererSig: '', receiverSig: '',
         status: 'Emitido',
-        createdBy: db.session.user || 'Usuario',
+        createdBy: sessionResponsible(),
         createdAt: new Date().toISOString(),
         lines: receivedLines.map(l => ({ itemId: l.itemId, code: l.code, name: l.name, unit: l.unit, qty: l.received, note: l.note || 'Recepción de compra' }))
       });
@@ -2053,7 +2160,7 @@
   }
   function resetDemo() {
     if (!confirm('Esto borrará los datos actuales de este navegador y cargará la demo. ¿Continuar?')) return;
-    db = seedDB(); saveDB(); renderAll(); showView('dashboard'); toast('Demo restablecida.');
+    db = seedDB(); saveTrackedDB([{ action: 'RESET_DEMO', entity: 'database', label: 'Demo restablecida' }]); renderAll(); showView('dashboard'); toast('Demo restablecida.');
   }
 
   // ---------- Event Wiring ----------
@@ -2192,18 +2299,25 @@
   }
 
   // ---------- Init ----------
-  function init() {
+  async function init() {
     setupSignature('sigDeliver');
     setupSignature('sigReceive');
+    // Autenticación obligatoria contra el servidor; si hay sesión válida continúa
+    const session = window.MLAuth ? await window.MLAuth.verify() : null;
+    if (!session && window.location.pathname !== '/' && !window.location.pathname.endsWith('/login.html')) return;
+    window.MLPermissions?.applyToNav();
     wireEvents();
     clearAssetForm();
     addLineRow();
     addOrderLine();
     renderAll();
     const lastView = db.session.lastView;
-    if (lastView && views.includes(lastView)) showView(lastView); else showView('dashboard');
+    if (lastView && views.includes(lastView) && window.MLPermissions.canView(lastView)) showView(lastView); else window.MLApp.__pendingFirstView = 'dashboard';
     setInterval(updateClock, 30000);
-    pullCloud(true);
+    await pullCloud(true);
+    lastDBSnapshot = snapshotForAudit();
+    if (window.MLApp.__pendingFirstView) { showView(window.MLApp.__pendingFirstView); delete window.MLApp.__pendingFirstView; }
+    window.MLApi?.startRealtime(notifyRealtime);
   }
   document.addEventListener('DOMContentLoaded', init);
 })();

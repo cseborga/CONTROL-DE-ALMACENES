@@ -15,6 +15,11 @@ Software web para control de almacén general y almacenes de obra: comprobantes 
 - **Fichas de activos expandibles e imprimibles (FOR-ALM-06):** identifica equipos, herramientas, maquinaria pesada y automóviles livianos con **destino obra / oficina**, explicación del estado físico/funcional, **tiempo de vida** (transcurrida, estimada y restante por años y por horómetro/km) y **tiempo para el próximo mantenimiento**, con alertas de vencimiento y vida ≥80%.
 - **Registro de precios (`MATERIALES-ABRIL-2023`):** **6.709 insumos** con precios referenciales históricos de abril 2023 (columnas *Estado* y *Clasificación* no se utilizan). Permite buscar por ID o nombre, **extraer cualquier insumo al catálogo maestro** con código automático y **registrar manualmente el precio vigente** (precio, proveedor, fecha, documento y observaciones), con historial por ítem. El precio vigente se muestra en la tabla de ítems; si aún no existe, se muestra el precio referencial de abril 2023.
 - **Pedidos · Compras · Recepción · Rendición (FOR-ALM-04):** con **origen OBRA / OFICINA CENTRAL (pedido general)** y filtro exclusivo por obra (oficina ve el consolidado). Enlazado a `MATERIAL BASE` (688 insumos / 21 grupos), al registro `MATERIALES-ABRIL-2023` y al stock de la BD de almacenes. Incluye **búsqueda rápida con autocompletado**, **pegado masivo desde Excel/CSV**, **duplicar línea** y **repetir pedido anterior** para pedidos extensos; permite solicitar un material **`NUEVO`** no existente, genera automáticamente su código al guardar y, al registrar cantidades recibidas, emite el comprobante de **INGRESO** y actualiza el stock.
+- **Obras en desarrollo + ubicación compartible:** alta de obra con dirección y enlace de Google Maps (vista previa embebida + botón «Copiar enlace»); al crearla se generan automáticamente su **Almacén de Obra** y **8 carpetas físicas** (`01_PEDIDOS`, `02_RENDICIONES`, `03_PAGOS/{PROVEEDORES,PERSONAL}`, `04_COMPROBANTES`, `05_RESPALDOS/{FACTURAS,COMPROBANTES_DE_PAGO}`, `06_ACTIVOS`, `07_INVENTARIOS`, `08_REPORTES`) más subcarpetas por mes `YYYY-MM`.
+- **Página principal de acceso y roles:** `login.html` con usuario personal, cargo y contraseña cifrada (`scrypt` + salt); primer ingreso con clave temporal y **cambio obligatorio**; 8 roles predefinidos (Administrador, Jefe de Logística, Almacén General, Almacén de Obra, Compras, Mantenimiento, Auditor, Residente de Obra), permisos y cargos **reevaluables por Jefe de Logística / Administrador**, y alcance por obra para roles de obra.
+- **Rendiciones, pagos y respaldos:** registro de pagos a **proveedores** y **personal** vinculados a obra/pedido, cuadre `entregado vs. pagado + saldo`, y carga de **facturas digitales/escaneadas y comprobantes de pago** (JPG/PNG/WEBP/PDF hasta 10 MB) archivados en la carpeta física correspondiente y visibles desde «Carpetas y respaldos».
+- **Auditoría y tiempo real:** cada cambio (incluidos los hechos desde el cliente) queda registrado con **usuario, rol, obra, fecha, acción y detalle**; sincronización en vivo mediante SSE (`/api/events`) e indicador «● En vivo».
+- **Arquitectura modular** (`js/core/` + `js/modules/` y `server/` por dominio) documentada en `PLAN_DE_ACCION.md` para incorporar cambios sin reanalizar todo el programa.
 - **Sincronización con base de datos compartida** (`server.js`, sin dependencias externas) con respaldo automático en `localStorage` si el servidor no está disponible.
 - **12 formatos imprimibles** (PDF desde el navegador) y plantillas en blanco en `formatos/formatos.html`.
 
@@ -29,22 +34,35 @@ cd almacenes-app
 node server.js
 ```
 
-Abra `http://localhost:3000` (o la IP de red que muestra la consola desde otra obra). **Sobre la dirección:** `localhost:3000` apunta siempre a la máquina donde se abre el navegador; para acceder desde obras en la misma red use `http://192.168.1.9:3000` (o la IP que muestra la consola), y para acceder por Internet con dominio propio debe desplegar `server.js` en un hosting/VPS con HTTPS (ver «Despliegue para uso por Internet»). El puerto se puede cambiar con `PORT=8080 node server.js`. La primera vez, el servidor publica la BD inicial y crea:
+Abra `http://localhost:3000` y **inicie sesión en `login.html`**. En el primer arranque:
 
-- `data/almacenes-db.json`: base de datos persistente compartida.
+- Usuario: `admin`
+- Contraseña temporal: `MLAdmin2026!` (configurable con `ADMIN_INITIAL_PASSWORD`)
+- El sistema exige **crear una contraseña personal** antes de entrar (mínimo 8 caracteres, letras y números).
+
+Desde **Usuarios, Roles y Auditoría** el Administrador o el Jefe de Logística crea cada usuario con su cargo, rol, obra(s) asignada(s) y contraseña temporal, y puede reevaluar rol/cargo u otorgar permisos por rol.
+
+**Sobre la dirección:** `localhost:3000` apunta siempre a la máquina donde se abre el navegador; para acceder desde obras en la misma red use la IP que muestra la consola (ej. `http://192.168.1.25:3000`), y para acceder por Internet con dominio propio debe desplegar `server.js` en un hosting/VPS con HTTPS (ver «Despliegue para uso por Internet»). El puerto se puede cambiar con `PORT=8080 node server.js`. El servidor crea:
+
+- `data/almacenes-db.json`: base de datos persistente compartida (usuarios con hash, roles, obras, pagos, adjuntos, auditoría, sesiones).
 - `data/indices-comprobantes.json`: índices de comprobantes por obra y periodo `YYYY-MM`.
+- `data/obras/<CODIGO>_<OBRA>/...`: carpetas físicas por obra, con los respaldos adjuntos organizados por carpeta y mes.
 
-**API disponible:**
+**API autenticada** (enviar `Authorization: Bearer <token>` obtenido en `POST /api/auth/login`; también se acepta `?t=<token>` para SSE y descargas):
 
 | Ruta | Uso |
 |---|---|
-| `GET /api/health` | Estado del servidor, empresa, revisión y total de comprobantes |
-| `GET /api/db` | Descarga completa de la BD + claves de índices |
-| `PUT /api/db` | Sincronización de cambios (control de concurrencia por revisión; `409` si otra versión es más reciente) |
-| `GET /api/comprobantes?obra=<id>&mes=YYYY-MM&tipo=INGRESO` | Consulta indexada rápida por obra / mes / tipo |
-| `GET /api/index` | Índices completos |
+| `POST /api/auth/login`, `POST /api/auth/change-password`, `POST /api/auth/logout`, `GET /api/auth/verify` | Acceso, cambio obligatorio de clave y sesión |
+| `GET /api/health` | Estado del servidor, empresa, revisión y totales |
+| `GET/PUT /api/db` | Sincronización de la BD (concurrencia optimista por `revision`; `409` si otra persona modificó antes) |
+| `GET /api/obras`, `POST /api/obras`, `PUT /api/obras/:id`, `GET /api/obras/:id/folders` | Obras, ubicación Maps y árbol de carpetas |
+| `GET/POST /api/users`, `PUT/DELETE /api/users/:id`, `GET /api/roles`, `PUT /api/roles` | Usuarios, cargos, roles y permisos |
+| `GET/POST /api/payments`, `PUT/DELETE /api/payments/:id` | Pagos a proveedores / personal |
+| `POST /api/attachments`, `GET /api/attachments/:id` | Subida y descarga de facturas y comprobantes de pago |
+| `GET /api/audit`, `GET /api/changes`, `GET /api/events` | Historial de cambios y canal SSE en tiempo real |
+| `GET /api/comprobantes?obra=<id>&mes=YYYY-MM&tipo=INGRESO`, `GET /api/index` | Consulta indexada por obra / mes / tipo |
 
-En **Configuración → Almacenamiento en nube / base de datos** puede indicar una URL de API externa (ej. `https://almacenes.tuservidor.com`) y forzar la sincronización. Si no hay servidor, la app sigue funcionando en modo local.
+En **Configuración → Almacenamiento en nube / base de datos** puede indicar una URL de API externa (ej. `https://almacenes.tuservidor.com`) y forzar la sincronización.
 
 ### Opción B — Uso local sin servidor
 
@@ -119,10 +137,30 @@ Ver el apartado "Consideraciones sobre MATERIAL BASE" en la respuesta técnica e
 - 145 insumos no tienen grupo asignado y varias descripciones presentan errores de digitación (`PRODUCROS QUIMICOS`, `MATRIAL DE LIMPIEZA`, `MATRIAL DE BIOSEGURIDAD`, `característics`); conviene depurar el catálogo antes de usarlo como maestro definitivo.
 - Se recomienda **un catálogo maestro único** con tabla de equivalencias `código MATERIAL BASE ↔ código almacén`, más control de duplicados por nombre normalizado, y mantener el flujo `pedido → autorización → compra → recepción (ING) → rendición` con fondos y saldo cuadrados.
 
+## Arquitectura modular (fases 1–5 implementadas)
+
+```
+server.js                 ← arranque, puerto, estáticos y composición de módulos
+server/config.js          ← rutas, puerto, carpeta de obras, límites de adjuntos
+server/db.js              ← carga/migración/escritura atómica de la BD
+server/auth.js            ← hash scrypt, sesiones y matriz RBAC
+server/audit.js           ← registro inmutable de cambios
+server/storage.js         ← carpetas físicas por obra y archivos de respaldo
+server/realtime.js        ← SSE de cambios en vivo
+server/api.js             ← rutas autenticadas
+login.html                ← acceso por usuario/rol y cambio de contraseña
+index.html                ← shell de la aplicación (módulos por vista)
+js/core/                  ← auth.js, api.js, permissions.js
+js/modules/               ← obras.js, rendiciones.js, archivos.js, admin.js
+```
+
+Ver `../PLAN_DE_ACCION.md` para el esquema completo, la matriz de roles, el árbol de carpetas y las fases 6–7 (migración a PostgreSQL y producción).
+
 ## Archivos incluidos
 
-- `index.html`, `styles.css`, `app.js`: aplicación web.
-- `server.js`: API + servidor estático + BD persistente e índices (sin dependencias npm).
+- `login.html`, `index.html`, `styles.css`, `app.js`: acceso y aplicación web.
+- `server.js` + `server/`: API autenticada, servidor estático, BD persistente, índices, auditoría, tiempo real y almacenamiento por obra (sin dependencias npm).
+- `js/core/`, `js/modules/`: cliente de autenticación/API y módulos de obras, rendiciones, archivos y administración.
 - `data/`: BD compartida e índices (creados al ejecutar `server.js`).
 - `material-base-data.js`, `material_base.json`, `importador_material_base.ps1`: catálogo MATERIAL BASE.
 - `materiales-abril-2023-data.js`, `materiales_abril_2023.json`, `importador_materiales_abril2023.ps1`: catálogo referencial de precios de abril 2023.
@@ -133,7 +171,7 @@ Ver el apartado "Consideraciones sobre MATERIAL BASE" en la respuesta técnica e
 
 ## Despliegue para uso por Internet (oficina + obras)
 
-1. Desplegar esta carpeta completa en un servidor con Node.js (Render, Railway, Fly.io o VPS con Nginx + PM2) o en un contenedor Docker, con **volumen persistente** para `data/`.
-2. Habilitar **HTTPS** y un proxy inverso; configurar `PORT` y la URL pública de la API en **Configuración** de cada equipo.
-3. Para producción multiempresa/multiusuario con alto volumen: migrar `data/almacenes-db.json` a **PostgreSQL** (tablas `items`, `warehouses`, `movements`, `movement_lines`, `assets`, `orders`, `order_lines`, índices `(work_id, period)`), agregar **autenticación real**, roles por obra, auditoría de cambios, respaldo automático y adjuntos (fotos/facturas/firmas) en almacenamiento de objetos.
+1. **My Cloud Home Duo:** sirve como **respaldo de documentos** (copias de `data/`, facturas y comprobantes), pero **no ejecuta Node.js ni PostgreSQL ni ofrece HTTPS con dominio propio**, por lo que no puede ser el servidor de la aplicación en tiempo real. Dejar la migración para después de finalizar y probar todas las modificaciones locales (según indicación).
+2. Desplegar esta carpeta completa en un servidor con Node.js (Render, Railway, Fly.io o VPS con Nginx + PM2) o en un contenedor Docker, con **volumen persistente** para `data/` y **HTTPS** obligatorio (necesario para que las obras con Internet propio accedan con su usuario y contraseña).
+3. Para producción con alto volumen: migrar `data/almacenes-db.json` a **PostgreSQL** conservando las mismas entidades (`users`, `roles`, `obras`, `work_folders`, `audit_log`, `payments`, `attachments`, `items`, `warehouses`, `movements`, `assets`, `orders`, `price_history`) e índices `(obra_id, periodo)`; mover los adjuntos a almacenamiento de objetos y programar respaldos automáticos de BD + archivos.
 4. Para obras con conexión intermitente: agregar cola offline (PWA/IndexedDB) que reintente `PUT /api/db` al reconectar; el control de `revision` evita sobrescribir cambios de otra obra.
