@@ -145,7 +145,7 @@
                   </select>
                 </label>
                 <label>Fecha y hora <input type="datetime-local" id="movDate" required /></label>
-                <label id="movOriginLabel">Almacén origen <select id="movOrigin" required></select></label>
+                <label id="movOriginLabel">Origen <select id="movOrigin" required></select></label>
                 <label id="movDestLabel">Almacén / Obra destino <select id="movDest"></select></label>
                 <label id="movRendicionLabel" class="hidden">Rendición de cuentas (código y fecha de compra) *
                   <select id="movRendicion"></select>
@@ -153,8 +153,8 @@
                 <label>Documento respaldo (factura/guía/OC) <span class="opt-tag">Opcional</span>
                   <input id="movDoc" placeholder="Ej. Factura 001-123" />
                 </label>
-                <label>Proveedor / Origen <span class="opt-tag">Opcional</span>
-                  <input id="movSupplier" placeholder="Proveedor o procedencia" />
+                <label>Proveedor / Procedencia <span class="opt-tag">Opcional</span>
+                  <input id="movSupplier" placeholder="Nombre del proveedor o procedencia" />
                 </label>
                 <label>Responsable de entrega
                   <input id="movDeliverer" placeholder="Nombre quien entrega" required />
@@ -198,7 +198,7 @@
                 <button type="submit" class="btn primary">Confirmar y generar comprobante</button>
                 <button type="button" class="btn" id="btnClearMovement">Limpiar</button>
               </div>
-              <p class="muted small-note">Al confirmar, el stock y el kardex se actualizan en tiempo real. Todo <strong>INGRESO por compra</strong> debe ligarse a una Rendición de cuentas (código y fecha de compra). En transferencias y bajas solo se muestra y valida el stock del <strong>almacén de origen</strong>.</p>
+              <p class="muted small-note">Al confirmar, el stock y el kardex se actualizan en tiempo real. Todo <strong>INGRESO</strong> es de <strong>compra externa / proveedor</strong> (no movimiento entre almacenes) y debe ligarse a una Rendición de cuentas (código y fecha de compra). En salidas, transferencias, devoluciones y bajas el <strong>Origen</strong> es un almacén y solo se muestra y valida su stock.</p>
             </form>
           </div>
 

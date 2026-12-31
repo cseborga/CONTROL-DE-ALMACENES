@@ -147,6 +147,7 @@ function createApi(state, callbacks) {
       id: uid('mov'), type, number, format: formatByType[type], date, period,
       scopeId: scope.id, scopeCode: scope.code, scopeType: scope.type,
       workId: scope.type === 'OBRA' ? scope.id : '', workName: scope.name,
+      originKind: type === 'INGRESO' ? 'EXTERNAL_PURCHASE' : (hasRealOrigin ? 'WAREHOUSE' : 'NONE'),
       originWarehouseId: type === 'INGRESO' ? '' : (type === 'AJUSTE' ? destWarehouseId : originWarehouseId),
       destWarehouseId: (type === 'BAJA' || type === 'SALIDA' && destWarehouseId === 'EXTERNAL') ? '' : (type === 'AJUSTE' ? destWarehouseId : destWarehouseId),
       docRef: String(body.docRef || '').slice(0, 150),

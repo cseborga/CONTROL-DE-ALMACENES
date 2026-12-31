@@ -25,6 +25,7 @@ Plataforma web multiusuario para control de almacén general, oficina y almacene
 3. **Paso 3 · Compra, registro y llegada:** la compra se documenta mediante rendición y el ingreso al almacén de la obra descuenta la reserva y actualiza el stock.
 
 ### Ingresos, salidas y bajas
+- **INGRESO = compra externa / proveedor:** el desplegable se denomina **«Origen»** y predetermina **«Compra externa / Proveedor»** (`EXTERNAL_PURCHASE`); no es un movimiento entre almacenes. El campo «Proveedor / Procedencia» permite detallar el proveedor y se refleja en el comprobante y PDF como `Origen: Compra externa / Proveedor · <proveedor>`.
 - **INGRESO por compra** exige estar ligado a una **Rendición de cuentas** con **código y fecha de compra** (el servidor rechaza cualquier INGRESO sin `rendicionId`, salvo el despacho interno desde el Paso 3).
 - En **transferencias** (formulario y comprobante) se muestra **solo el stock del almacén origen**.
 - **BAJA de insumo / equipo / maquinaria (FOR-ALM-08)** con almacén origen obligatorio.

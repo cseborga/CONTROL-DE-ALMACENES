@@ -342,6 +342,9 @@
   const getWarehouse = (id) => db.warehouses.find(w => w.id === id);
   const getItem = (id) => db.items.find(it => it.id === id);
   const warehouseName = (id) => getWarehouse(id)?.name || (id ? '(no encontrado)' : '-');
+  const originDisplay = (m) => m.type === 'INGRESO'
+    ? ('Compra externa / Proveedor' + (m.supplier ? ' · ' + m.supplier : ''))
+    : warehouseName(m.originWarehouseId);
   function stockKey(whId, itemId) { return `${whId}__${itemId}`; }
   function getStock(whId, itemId) { return num(db.stock[stockKey(whId, itemId)]); }
   function getReserved(whId, itemId) { return num(db.reservations?.[stockKey(whId, itemId)]); }
@@ -540,7 +543,7 @@
         <td>${esc(fmtDate(m.date))}</td>
         <td>${typeBadge(m.type)}</td>
         <td><button class="action-link" data-open-receipt="${m.id}">${esc(m.number)}</button></td>
-        <td>${esc(warehouseName(m.originWarehouseId))}</td>
+        <td>${esc(originDisplay(m))}</td>
         <td>${esc(warehouseName(m.destWarehouseId))}</td>
         <td>${esc(m.receiver || m.deliverer || '')}</td>
       </tr>`).join('') : `<tr><td colspan="6" class="empty">Sin movimientos registrados.</td></tr>`;
@@ -686,7 +689,7 @@
     const origin = byId('movOrigin');
     const dest = byId('movDest');
     const whOptions = db.warehouses.map(w => `<option value="${w.id}">${esc(w.name)} (${esc(w.type)})</option>`).join('');
-    origin.innerHTML = `<option value="">-- Seleccionar --</option>` + whOptions;
+    origin.innerHTML = `<option value="">-- Seleccionar --</option><option value="EXTERNAL_PURCHASE">Compra externa / Proveedor</option>` + whOptions;
     dest.innerHTML = `<option value="">-- Seleccionar --</option>` + whOptions + `<option value="EXTERNAL">Externo / Consumo</option>`;
     const ren = byId('movRendicion');
     if (ren) {
@@ -708,28 +711,28 @@
     const generalWh = baseWarehouse('GENERAL')?.id || db.warehouses[0]?.id || '';
     const oficinaWh = baseWarehouse('OFICINA')?.id || generalWh;
     const obraWh = db.warehouses.find(w => w.obraId)?.id || '';
-    byId('movOriginLabel').firstChild.textContent = hasRealOrigin(type) ? 'Almacén origen (stock validado) ' : 'Almacén origen ';
-    byId('movDestLabel').firstChild.textContent = type === 'INGRESO' ? 'Almacén / Obra destino ' : 'Almacén / Obra destino ';
+    byId('movOriginLabel').firstChild.textContent = 'Origen ';
+    byId('movDestLabel').firstChild.textContent = 'Almacén / Obra destino ';
     const renLabel = byId('movRendicionLabel');
     renLabel?.classList.toggle('hidden', type !== 'INGRESO');
     if (renLabel) byId('movRendicion').required = type === 'INGRESO';
 
     if (type === 'INGRESO') {
-      origin.value = '';
-      origin.required = false;
+      origin.value = 'EXTERNAL_PURCHASE';
+      origin.required = true;
       dest.required = true;
       if (forceDefaults || !dest.value || dest.value === 'EXTERNAL') dest.value = generalWh;
     } else if (type === 'SALIDA') {
       origin.required = true; dest.required = false;
-      if (forceDefaults || !origin.value) origin.value = generalWh;
+      if (forceDefaults || !origin.value || origin.value === 'EXTERNAL_PURCHASE') origin.value = generalWh;
       if (forceDefaults || !dest.value || dest.value === origin.value) dest.value = 'EXTERNAL';
     } else if (type === 'TRANSFERENCIA') {
       origin.required = true; dest.required = true;
-      if (forceDefaults || !origin.value) origin.value = generalWh;
+      if (forceDefaults || !origin.value || origin.value === 'EXTERNAL_PURCHASE') origin.value = generalWh;
       if (forceDefaults || !dest.value || dest.value === 'EXTERNAL' || dest.value === origin.value) dest.value = obraWh || oficinaWh;
     } else if (type === 'DEVOLUCION' || type === 'BAJA') {
       origin.required = true; dest.required = false;
-      if (forceDefaults || !origin.value) origin.value = type === 'BAJA' ? generalWh : (obraWh || generalWh);
+      if (forceDefaults || !origin.value || origin.value === 'EXTERNAL_PURCHASE') origin.value = type === 'BAJA' ? generalWh : (obraWh || generalWh);
       if (type === 'DEVOLUCION' && (forceDefaults || !dest.value || dest.value === 'EXTERNAL' || dest.value === origin.value)) dest.value = generalWh;
       if (type === 'BAJA') dest.value = '';
     } else if (type === 'AJUSTE') {
@@ -842,11 +845,12 @@
     if (!deliverer || !receiver) return toast('Ingrese responsable de entrega y recepción.', 'error');
     if (!lines.length) return toast('Agregue al menos un ítem con cantidad.', 'error');
     if (type === 'INGRESO') {
+      if (originWarehouseId !== 'EXTERNAL_PURCHASE') return toast('Seleccione «Compra externa / Proveedor» como Origen del ingreso.', 'error');
       if (!destWarehouseId || destWarehouseId === 'EXTERNAL') return toast('Seleccione el almacén receptor.', 'error');
       if (!rendicionId) return toast('Todo INGRESO por compra debe ligarse a una Rendición de cuentas (código y fecha de compra).', 'error');
     }
     if (hasRealOrigin(type)) {
-      if (!originWarehouseId || originWarehouseId === 'EXTERNAL') return toast('Seleccione el almacén de origen.', 'error');
+      if (!originWarehouseId || originWarehouseId === 'EXTERNAL' || originWarehouseId === 'EXTERNAL_PURCHASE') return toast('Seleccione un almacén de origen válido.', 'error');
       for (const l of lines) {
         if (l.qty > Number(l.stockOrigin)) return toast(`Stock insuficiente en almacén origen para ${l.code}. Disponible: ${qtyFmt(l.stockOrigin)}.`, 'error');
       }
@@ -931,7 +935,7 @@
         <td><strong>${esc(m.number)}</strong></td>
         <td>${typeBadge(m.type)}</td>
         <td>${esc(fmtDateShort(m.date))}</td>
-        <td>${esc(warehouseName(m.originWarehouseId))}</td>
+        <td>${esc(originDisplay(m))}</td>
         <td>${esc(warehouseName(m.destWarehouseId))}</td>
         <td><button class="action-link" data-open-receipt="${m.id}">Ver/Imprimir</button></td>
       </tr>`).join('') : `<tr><td colspan="6" class="empty">Aún no hay comprobantes.</td></tr>`;
@@ -956,7 +960,7 @@
       .filter(m => !type || m.type === type)
       .filter(m => !month || (m.period || String(m.date || '').slice(0, 7)) === month)
       .filter(m => !work || receiptScope(m) === work)
-      .filter(m => !q || norm([m.number,m.type,m.docRef,m.supplier,m.reason,m.notes,m.deliverer,m.receiver,m.workName,m.rendicionCode,warehouseName(m.originWarehouseId),warehouseName(m.destWarehouseId)].join(' ')).includes(q))
+      .filter(m => !q || norm([m.number,m.type,m.docRef,m.supplier,m.reason,m.notes,m.deliverer,m.receiver,m.workName,m.rendicionCode,originDisplay(m),warehouseName(m.destWarehouseId)].join(' ')).includes(q))
       .sort((a,b)=> new Date(b.date)-new Date(a.date));
   }
   function renderReceiptsTable() {
@@ -970,7 +974,7 @@
         <td>${typeBadge(m.type)}</td>
         <td>${esc(fmtDate(m.date))}</td>
         <td>${esc(m.workName || scopeLabel(receiptScope(m)))}</td>
-        <td>${esc(warehouseName(m.originWarehouseId))}</td>
+        <td>${esc(originDisplay(m))}</td>
         <td>${esc(warehouseName(m.destWarehouseId))}</td>
         <td>${esc(m.deliverer)}</td>
         <td>${esc(m.receiver)}</td>
@@ -1011,8 +1015,8 @@
     const title = MOVEMENT_TITLES[m.type] || 'COMPROBANTE DE MOVIMIENTO';
     const isIngreso = m.type === 'INGRESO';
     const showOriginStock = REAL_ORIGIN_TYPES.includes(m.type);
-    const originLabel = isIngreso ? 'Proveedor / Origen' : 'Almacén origen';
-    const originValue = isIngreso ? (m.supplier || warehouseName(m.originWarehouseId) || '-') : warehouseName(m.originWarehouseId);
+    const originLabel = 'Origen';
+    const originValue = originDisplay(m);
     const destLabel = (m.type === 'SALIDA' || m.type === 'TRANSFERENCIA') ? 'Obra / Destino' : 'Almacén receptor';
     const destValue = m.destWarehouseId ? warehouseName(m.destWarehouseId) : (m.type === 'SALIDA' ? 'Externo/Consumo' : (m.type === 'BAJA' ? 'Sin destino (baja)' : '-'));
     const docLabel = isIngreso ? 'Factura / Guía / OC' : 'Doc. respaldo / Ref.';
@@ -1053,7 +1057,7 @@
           <div class="meta-item"><span class="k">Responsable de entrega</span><span class="v">${dash(m.deliverer)}</span></div>
           <div class="meta-item"><span class="k">Responsable de recepción</span><span class="v">${dash(m.receiver)}</span></div>
           <div class="meta-item" style="grid-column: span 2;"><span class="k">Motivo / Área de trabajo / Referencia (opcional)</span><span class="v">${dash(m.reason)}</span></div>
-          <div class="meta-item" style="grid-column: span 2;"><span class="k">Proveedor / Procedencia (opcional)</span><span class="v">${dash(m.supplier)}</span></div>
+          ${isIngreso ? '' : `<div class="meta-item" style="grid-column: span 2;"><span class="k">Proveedor / Procedencia (opcional)</span><span class="v">${dash(m.supplier)}</span></div>`}
         </div>
         <table class="receipt-table">
           <thead><tr>
@@ -1853,13 +1857,13 @@
             if (m.destWarehouseId === whId) entry = num(l.qty);
           }
           if (entry === 0 && exit === 0) return;
-          relevant.push({ date: m.date, number: m.number, type: m.type, origin: warehouseName(m.originWarehouseId), dest: warehouseName(m.destWarehouseId), entry, exit, responsible: m.receiver || m.deliverer || '' });
+          relevant.push({ date: m.date, number: m.number, type: m.type, origin: originDisplay(m), dest: warehouseName(m.destWarehouseId), entry, exit, responsible: m.receiver || m.deliverer || '' });
         } else {
           let entry=0, exit=0;
           if (m.type === 'INGRESO') entry = num(l.qty);
           else if (m.type === 'AJUSTE') { if (num(l.qty) >= 0) entry = num(l.qty); else exit = Math.abs(num(l.qty)); }
           else { exit = num(l.qty); entry = (m.destWarehouseId ? num(l.qty) : 0); }
-          relevant.push({ date: m.date, number: m.number, type: m.type, origin: warehouseName(m.originWarehouseId), dest: warehouseName(m.destWarehouseId), entry, exit, responsible: m.receiver || m.deliverer || '', global:true });
+          relevant.push({ date: m.date, number: m.number, type: m.type, origin: originDisplay(m), dest: warehouseName(m.destWarehouseId), entry, exit, responsible: m.receiver || m.deliverer || '', global:true });
         }
       });
     });

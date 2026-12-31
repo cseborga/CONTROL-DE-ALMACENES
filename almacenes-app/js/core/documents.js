@@ -39,7 +39,7 @@
       ['Tipo de movimiento', m.type],
       ['Obra / Almacén', m.workName || m.scopeCode || '-'],
       ['Documento respaldo', m.docRef || '-'],
-      [isIn ? 'Proveedor / Origen' : 'Almacén de origen', isIn ? (m.supplier || 'Proveedor / Externo') : whName(m.originWarehouseId)],
+      ['Origen', isIn ? ('Compra externa / Proveedor' + (m.supplier ? ' · ' + m.supplier : '')) : whName(m.originWarehouseId)],
       ['Almacén receptor', m.destWarehouseId ? whName(m.destWarehouseId) : (m.type === 'BAJA' || m.type === 'SALIDA' ? 'Sin destino (baja/consumo)' : '-')],
       ['Responsable de entrega', m.deliverer || '-'],
       ['Responsable de recepción', m.receiver || '-']
