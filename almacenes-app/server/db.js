@@ -3,6 +3,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const { DATA_DIR, DB_FILE, COMPANY_NAME } = require('./config');
 const { hashPassword } = require('./auth');
+const { buildMasterItems } = require('./master-items');
 
 const uid = (p = 'id') => p + '_' + crypto.randomBytes(6).toString('hex');
 
@@ -75,6 +76,9 @@ function migrateSchema(db) {
   }
 
   ensureBaseWarehouses(db);
+
+  // Catálogo maestro único: siempre disponible en la BD compartida (6.812 ítems)
+  if (!Array.isArray(db.items) || !db.items.length) db.items = buildMasterItems();
 
   // Obras derivadas de almacenes de obra existentes (compatibilidad con versiones anteriores)
   if (!Array.isArray(db.obras)) db.obras = [];

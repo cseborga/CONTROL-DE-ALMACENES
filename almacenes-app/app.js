@@ -110,7 +110,7 @@
       seen.add(k);
       const b = baseByNorm.get(k) || null;
       out.push({
-        id: uid(), code: 'MC-' + String(out.length + 1).padStart(4, '0'),
+        id: 'id_mc_' + String(out.length + 1).padStart(4, '0'), code: 'MC-' + String(out.length + 1).padStart(4, '0'),
         name: r.name, category: groupOf(b), unit: r.unit || b?.unit || 'PZA',
         minStock: 0, location: '', notes: '', active: true,
         baseCode: b?.code || '', priceRefId: String(r.id), refPrice: num(r.price),
@@ -122,7 +122,7 @@
       if (!k || seen.has(k)) return;
       seen.add(k);
       out.push({
-        id: uid(), code: 'MC-' + String(out.length + 1).padStart(4, '0'),
+        id: 'id_mc_' + String(out.length + 1).padStart(4, '0'), code: 'MC-' + String(out.length + 1).padStart(4, '0'),
         name: b.name, category: groupOf(b), unit: b.unit || 'PZA',
         minStock: 0, location: '', notes: '', active: true,
         baseCode: b.code, priceRefId: '', refPrice: 0, refPeriod: ''
@@ -245,11 +245,14 @@
       const incoming = migrateDB(payload.db);
       if (!incoming) throw new Error('BD inválida');
       const localRev = num(db.revision);
-      const serverEmpty = !incoming.warehouses.length && !incoming.items.length;
-      const localHasData = Array.isArray(db.warehouses) && db.warehouses.length > 0;
+      const serverRawItems = Array.isArray(payload.db?.items) ? payload.db.items : [];
+      const serverUntouched = !incoming.movements.length && !incoming.orders.length && !(incoming.rendiciones || []).length;
+      const serverNeedsMaster = !serverRawItems.length && serverUntouched;
+      const serverEmpty = !incoming.warehouses.length && !serverRawItems.length;
+      const localHasData = Array.isArray(db.warehouses) && db.warehouses.length > 0 && Array.isArray(db.items) && db.items.length > 0;
       syncEnabled = true;
-      if (serverEmpty && localHasData) {
-        // Primer arranque con API vacía: publicar la BD inicial (seed o importación local)
+      if (localHasData && (serverEmpty || serverNeedsMaster)) {
+        // Primer arranque con API vacía o sin catálogo maestro: publicar la BD inicial (seed o importación local)
         localStorage.setItem(DB_KEY, JSON.stringify(db));
         setSyncStatus(`BD compartida conectada · rev. ${payload.revision}`, true);
         await pushCloud();

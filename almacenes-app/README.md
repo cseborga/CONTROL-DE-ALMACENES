@@ -11,7 +11,7 @@ Plataforma web multiusuario para control de almacén general, oficina y almacene
 ### Almacenes y catálogo maestro
 - **Dos almacenes base del sistema:** `ALMACÉN GENERAL` y `ALMACÉN OFICINA`, con sus propias carpetas físicas (`data/almacenes/ALMACEN_GENERAL` y `data/almacenes/ALMACEN_OFICINA`). No hay almacenes de demostración ni se crean almacenes manualmente en Configuración.
 - **Un almacén por obra:** al registrar una obra (ej. `KOIKA`) se crea automáticamente `ALMACÉN KOIKA` y su árbol de carpetas.
-- **Catálogo maestro único (`MC-0001…`):** 6.812 ítems únicos resultantes de unificar por nombre los 6.709 de `MATERIALES-ABRIL-2023` y los 688 de `MATERIAL BASE`. Conserva `A1…` como `baseCode`, los grupos y el precio referencial de abril 2023; el precio vigente se registra manualmente por ítem. Incluye búsqueda y paginación. La antigua vista «Registro de precios · MATERIALES ABRIL 2023» fue eliminada.
+- **Catálogo maestro único (`MC-0001…`):** 6.812 ítems únicos resultantes de unificar por nombre los 6.709 de `MATERIALES-ABRIL-2023` y los 688 de `MATERIAL BASE`. Conserva `A1…` como `baseCode`, los grupos y el precio referencial de abril 2023; el precio vigente se registra manualmente por ítem. Incluye búsqueda y paginación. La antigua vista «Registro de precios · MATERIALES ABRIL 2023» fue eliminada. **El servidor siembra este catálogo en la BD compartida al arrancar** (`server/master-items.js`, idéntico al generador del cliente), de modo que la pestaña «Base de datos de ítems» nunca aparece vacía incluso tras borrar `data/`.
 - **«Stock por almacén»:** muestra **únicamente filas con stock > 0** (con o sin filtros), sin interruptor de agotados. Columnas: Almacén, Código, Ítem, Categoría, Unidad, Stock, Reservado, **Disponible (`Stock − Reservado`)**, **En pedido** (compras pendientes por recibir), Mín. y Estado.
 
 ### Correlativos por obra y periodo
@@ -137,6 +137,7 @@ Las **12 plantillas en blanco** están en `formatos/formatos.html` (logotipo, ra
 server.js                 ← arranque, puerto, estáticos y composición de módulos
 server/config.js          ← rutas, puerto, carpeta de datos, límites de adjuntos
 server/db.js              ← esquema v4, migración y escritura atómica de la BD
+server/master-items.js    ← catálogo maestro unificado (6.812 ítems) sembrado en la BD compartida
 server/auth.js            ← hash scrypt, sesiones y matriz RBAC
 server/audit.js           ← registro inmutable de cambios
 server/storage.js         ← ámbitos, carpetas físicas, PDFs autoguardados y adjuntos
