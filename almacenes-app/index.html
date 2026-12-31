@@ -618,13 +618,13 @@
       <div class="modal-header"><h3 id="newOrderItemTitle">Registrar nuevo material del Catálogo maestro</h3><button class="icon-btn" data-close-modal="newOrderItemModal">✕</button></div>
       <form id="newOrderItemForm" class="form">
         <div class="form-grid">
-          <label>Nombre / descripción del material <input id="newOrderItemName" required placeholder="Ej. HOJAS TAMAÑO TABLOIDE" /></label>
+          <label>Nombre del material <input id="newOrderItemName" required placeholder="Ej. HOJAS TAMAÑO TABLOIDE" /></label>
           <label>Unidad <input id="newOrderItemUnit" required value="PZA" placeholder="PZA, KG, M3, GLB..." /></label>
-          <label>Categoría <select id="newOrderItemCategory"></select></label>
           <label>Cantidad a pedir <input id="newOrderItemQty" type="number" min="0.01" step="0.01" value="1" required /></label>
+          <label>Categoría <select id="newOrderItemCategory"></select></label>
         </div>
-        <label>Observaciones del catálogo <span class="opt-tag">Opcional</span><textarea id="newOrderItemNotes" rows="2" placeholder="Características o especificaciones del material"></textarea></label>
-        <p class="muted small-note" style="margin:0">Se asignará automáticamente un código <strong>MC-####</strong> y se guardará en la <strong>BD compartida</strong> para que cualquier usuario pueda solicitarlo en el futuro. Precio vigente se define manualmente en «Precios».</p>
+        <label>Observaciones <span class="opt-tag">Opcional · si corresponde</span><textarea id="newOrderItemNotes" rows="2" placeholder="Características o especificaciones del material"></textarea></label>
+        <p class="muted small-note" style="margin:0">Se asignará automáticamente un código <strong>MC-####</strong> y se guardará en la <strong>BD compartida</strong> para que cualquier usuario pueda solicitarlo en el futuro. El precio vigente se define manualmente en «Precios».</p>
         <div class="form-actions"><button class="btn primary" type="submit" id="btnSaveNewCatalogItem">Agregar al catálogo y al pedido</button><button type="button" class="btn" data-close-modal="newOrderItemModal">Cancelar</button></div>
       </form>
     </div>
