@@ -61,7 +61,7 @@
         </tr>`;
       }).join('') || '<tr><td colspan="5" class="muted">No hay obras registradas todavía.</td></tr>';
     }
-    ['payObra', 'fileObraFilter', 'fileObra', 'auditObraFilter'].forEach(id => {
+    ['payObra', 'auditObraFilter'].forEach(id => {
       const el = $(id); if (!el) return;
       const prev = el.value;
       fillWorkSelect(id, id === 'fileObraFilter' || id === 'auditObraFilter');

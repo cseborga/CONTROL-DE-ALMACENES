@@ -4,7 +4,7 @@
   const VIEW_PERMISSION = {
     dashboard: 'dashboard', items: 'items', movements: 'movements', receipts: 'receipts',
     stock: 'stock', assets: 'assets', orders: 'orders', rendiciones: 'rendiciones',
-    archivos: 'archivos', reportes: 'reportes', obras: 'obras', admin: 'admin.users',
+    archivos: 'archivos', reports: 'reportes', obras: 'obras', admin: 'admin.users',
     settings: 'settings'
   };
   const canView = (view) => {

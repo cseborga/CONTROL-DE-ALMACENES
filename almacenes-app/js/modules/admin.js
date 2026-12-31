@@ -7,7 +7,7 @@
   const PERMISSIONS = [
     'dashboard', 'obras', 'obras.create', 'items', 'movements', 'movements.create',
     'receipts', 'stock', 'assets', 'assets.manage', 'orders', 'orders.create', 'orders.receive',
-    'orders.approve', 'rendiciones', 'payments.create', 'archivos', 'reportes',
+    'orders.approve', 'orders.review', 'rendiciones', 'rendiciones.approve', 'payments.create', 'archivos', 'reportes',
     'prices.manage', 'settings', 'admin.users', 'admin.roles', 'audit.view', 'only.own.obra', 'readonly'
   ];
   let usersCache = [], rolesCache = [];

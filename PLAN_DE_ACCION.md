@@ -49,12 +49,14 @@ CONTROL-DE-ALMACENES/
     │           ├── rendiciones.js     ← rendición, pagos y adjuntos
     │           ├── activos.js         ← fichas FOR-ALM-06
     │           ├── reportes.js        ← kardex y reportes
-    │           ├── archivos.js        ← subida/previsualización de respaldos
+    │           ├── archivos.js        ← consulta de carpetas, visor y descarga de PDFs
     │           └── admin.js           ← usuarios, roles, permisos, auditoría
     ├── formatos/formatos.html     ← 12 formatos imprimibles
     ├── data/                      ← BD compartida + data/obras/<codigo>/... (o PostgreSQL + S3)
     └── assets/Logo ML.jpg
 ```
+
+*Esquema objetivo de organización del código; la implementación local vigente usa módulos planos en `server/` y `js/core` + `js/modules`, detallados en `almacenes-app/README.md`.*
 
 ### Entidades principales del modelo de datos
 | Entidad | Campos clave | Propósito |
@@ -82,29 +84,33 @@ CONTROL-DE-ALMACENES/
 
 ---
 
-## Estructura automática de carpetas por obra
+## Estructura automática de carpetas y PDFs autoguardados
 
-Al crear una obra se generan **físicamente en el servidor/nube** y **lógicamente en la BD** (para que el árbol sea visible en la app y navegable por fecha y por pedido):
+Al crear una obra se generan **físicamente en el servidor/nube** y **lógicamente en la BD** sus 8 carpetas, y al arrancar el servidor se crean también las de `ALMACÉN GENERAL` y `ALMACÉN OFICINA`. Cada documento emitido (pedido, rendición, movimiento, ficha de activo, kardex) **autoguarda su PDF** en la carpeta física de su ámbito, organizado por mes `YYYY-MM`; «Carpetas y respaldos» permite navegar el árbol, visualizar y descargar sin carga manual.
 
 ```
-data/obras/<CODIGO-OBRA>/
-├── 01_PEDIDOS/                 ← subcarpeta por PED-######## y por YYYY-MM
-├── 02_RENDICIONES/             ← por YYYY-MM
+data/almacenes/ALMACEN_GENERAL/…   ← PDFs del almacén general
+data/almacenes/ALMACEN_OFICINA/…   ← PDFs de oficina
+data/obras/<CODIGO>_<OBRA>/
+├── 01_PEDIDOS/                 ← PDF de pedido <OBRA>-PED-####, por YYYY-MM
+├── 02_RENDICIONES/             ← PDF FOR-ALM-10 REN-<OBRA>-YYYYMM-####
 ├── 03_PAGOS/                   ← Proveedores / Personal, por YYYY-MM
-├── 04_COMPROBANTES/            ← ING / SAL / TRF / DEV / AJU firmados
+├── 04_COMPROBANTES/            ← PDFs ING / SAL / TRANS / DEV / AJU / BAJA firmados
 ├── 05_RESPALDOS/               ← facturas digitales o escaneadas y comprobantes de pago
 ├── 06_ACTIVOS/                 ← fichas de activos y mantenimientos
 ├── 07_INVENTARIOS/             ← actas de inventario físico y ajustes
 └── 08_REPORTES/                ← kardex y reportes exportados
 ```
 
-*Carpetas adicionales recomendadas:* `05_RESPALDOS/FACTURAS`, `05_RESPALDOS/COMPROBANTES_DE_PAGO`, `03_PAGOS/PROVEEDORES`, `03_PAGOS/PERSONAL`, para separar pagos a proveedores de pagos a personal y facilitar auditorías y cierres contables.
+*Subcarpetas incluidas:* `05_RESPALDOS/FACTURAS`, `05_RESPALDOS/COMPROBANTES_DE_PAGO`, `03_PAGOS/PROVEEDORES`, `03_PAGOS/PERSONAL`, para separar pagos a proveedores de pagos a personal y facilitar auditorías y cierres contables.
 
 ---
 
 ## Estado de ejecución
-- **Fase 0 (archivo en GitHub):** completada — commit `9f44e67` en `main` + este documento.
-- **Fases 1 a 5 (local):** completadas e implementadas con el esquema modular indicado (`server/` y `js/core` + `js/modules`), incluye login/roles/cargos, obras con Google Maps, carpetas físicas/lógicas, auditoría en vivo vía SSE, pagos y adjuntos.
+- **Fase 0 (archivo en GitHub):** completada — `main` publicado en `https://github.com/cseborga/CONTROL-DE-ALMACENES.git` (commits `9f44e67`, `1f430d4` y evolución local pendiente de publicar).
+- **Fases 1 a 5 (local):** completadas con el esquema modular implementado (`server/` y `js/core` + `js/modules`), incluye login/roles/cargos, obras con Google Maps, almacén automático por obra, carpetas físicas/lógicas, auditoría en vivo vía SSE, pedidos por 3 pasos, rendiciones parciales, pagos, respaldos y visor/descarga de PDFs autoguardados.
+- **9 solicitudes funcionales confirmadas:** completadas e integradas — identidad sin RUC/NIT en impresos, almacenes base + por obra, catálogo maestro único de 6.812 ítems (`MC-0001…`, `baseCode A1…`), stock > 0 con `Disponible` y `En pedido`, INGRESO ligado a rendición codificada y `BAJA`, correlativos `<OBRA>-PED-####` / `<PREFIJO>-<OBRA>-YYYYMM-####`, pedidos de 3 pasos con reserva de stock, rendiciones parciales con respaldo y firma del Jefe de Logística para gastos sin respaldo, y PDF autoguardado con visor en «Carpetas y respaldos».
+- **Validación E2E:** prueba integral automatizada de API + PDFs (login, obra, pedido, pasos 2 y 3, rendiciones con respaldo y gasto firmado, ingreso ligado a rendición, stock/reservas, transferencia, baja, rechazo de ingreso sin rendición, PDFs en General/Oficina/Obra, visor/descarga y auditoría) **aprobada**; datos de prueba retirados y servidor dejado limpio para uso real.
 - **Fases 6 y 7 (nube y producción):** pendientes a criterio del usuario, una vez concluidas y probadas las modificaciones locales. **My Cloud Home Duo** se usa solo como archivo/respaldo, no como servidor de aplicación.
 
 ## Plan de acción paso a paso

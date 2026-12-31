@@ -15,6 +15,13 @@
   };
   const clear = () => { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); localStorage.removeItem(ROLE_KEY); };
   const headers = () => token() ? { Authorization: 'Bearer ' + token() } : {};
+  const attachmentUrl = (id, download = false) => {
+    const q = new URLSearchParams();
+    if (token()) q.set('t', token());
+    if (download) q.set('download', '1');
+    const s = q.toString();
+    return '/api/attachments/' + encodeURIComponent(id) + (s ? '?' + s : '');
+  };
   const perms = () => (role()?.permissions) || [];
   const can = (perm) => { const p = perms(); return p.includes('*') || p.includes(perm); };
   const canWrite = () => !perms().includes('readonly');
@@ -47,5 +54,5 @@
     clear();
     location.replace('login.html');
   }
-  window.MLAuth = { token, user, role, saveSession, clear, headers, perms, can, canWrite, scopeObra, verify, logout, gotoLogin };
+  window.MLAuth = { token, user, role, saveSession, clear, headers, attachmentUrl, perms, can, canWrite, scopeObra, verify, logout, gotoLogin };
 })();

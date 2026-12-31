@@ -22,7 +22,7 @@
     if (!window.MLAuth?.token() || es) return;
     try {
       es = new EventSource('/api/events?t=' + encodeURIComponent(window.MLAuth.token()));
-      ['db-changed', 'obras', 'admin', 'attachments', 'payments', 'auth'].forEach(ev => {
+      ['db-changed', 'obras', 'admin', 'attachments', 'payments', 'orders', 'rendiciones', 'movements', 'auth'].forEach(ev => {
         es.addEventListener(ev, (e) => {
           try { onChange?.(ev, JSON.parse(e.data)); } catch (err) { onChange?.(ev, {}); }
         });

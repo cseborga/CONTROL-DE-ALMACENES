@@ -9,6 +9,8 @@
   <script src="js/core/auth.js"></script>
   <script src="js/core/api.js"></script>
   <script src="js/core/permissions.js"></script>
+  <script src="js/core/pdf.js"></script>
+  <script src="js/core/documents.js"></script>
 </head>
 <body>
   <div class="app">
@@ -63,7 +65,7 @@
         <div class="sync-status" id="sidebarSync">BD local</div>
         <button class="btn ghost small" id="btnExport">Exportar datos (JSON)</button>
         <label class="btn ghost small file-label">Importar JSON<input type="file" id="importFile" accept="application/json" hidden></label>
-        <button class="btn ghost small danger-text" id="btnReset">Restablecer demo</button>
+        <button class="btn ghost small" id="btnReloadServer">Recargar desde servidor</button>
       </div>
     </aside>
 
@@ -115,16 +117,14 @@
             </div>
           </div>
           <div class="table-wrap"><table class="table" id="tblItems"><thead><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Unidad</th><th>Stock mín.</th><th>Stock total</th><th>Precio ref. / vigente</th><th>Estado</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
-        </div>
-        <div class="card" style="margin-top:16px">
-          <div class="card-header">
-            <h3>Registro de precios · MATERIALES ABRIL 2023 <span class="badge" id="priceCountBadge">0</span></h3>
+          <div class="row gap" style="margin-top:10px;justify-content:space-between;align-items:center">
+            <span class="muted small-note" id="itemsCountLabel">0 ítems</span>
             <div class="row gap">
-              <input id="priceSearch" class="search" placeholder="Buscar insumo en el listado de abril 2023 por ID o nombre..." />
+              <button class="btn small" id="btnItemsPrev">← Anterior</button>
+              <span id="itemsPageLabel" class="muted">Página 1 de 1</span>
+              <button class="btn small" id="btnItemsNext">Siguiente →</button>
             </div>
           </div>
-          <p class="muted small-note" style="margin-bottom:10px">Los precios de <strong>MATERIALES-ABRIL-2023</strong> (6.709 registros) son <strong>referenciales e históricos</strong>; las columnas <em>Estado</em> y <em>Clasificación</em> no se utilizan. Registre el <strong>precio vigente</strong> manualmente por insumo, proveedor y fecha; también puede extraer un insumo de esta lista al catálogo maestro con código automático.</p>
-          <div class="table-wrap"><table class="table" id="tblPriceRef"><thead><tr><th>ID</th><th>Descripción (abril 2023)</th><th>U.M.</th><th>Precio abril 2023</th><th>Precio vigente</th><th>Proveedor / Fecha</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
         </div>
       </section>
 
@@ -140,12 +140,16 @@
                     <option value="SALIDA">SALIDA (FOR-ALM-02)</option>
                     <option value="TRANSFERENCIA">TRANSFERENCIA (FOR-ALM-02)</option>
                     <option value="DEVOLUCION">DEVOLUCIÓN (FOR-ALM-05)</option>
+                    <option value="BAJA">BAJA DE INSUMO / EQUIPO / MAQUINARIA (FOR-ALM-08)</option>
                     <option value="AJUSTE">AJUSTE (FOR-ALM-12)</option>
                   </select>
                 </label>
                 <label>Fecha y hora <input type="datetime-local" id="movDate" required /></label>
-                <label>Almacén origen <select id="movOrigin" required></select></label>
-                <label>Almacén / Obra destino <select id="movDest"></select></label>
+                <label id="movOriginLabel">Almacén origen <select id="movOrigin" required></select></label>
+                <label id="movDestLabel">Almacén / Obra destino <select id="movDest"></select></label>
+                <label id="movRendicionLabel" class="hidden">Rendición de cuentas (código y fecha de compra) *
+                  <select id="movRendicion"></select>
+                </label>
                 <label>Documento respaldo (factura/guía/OC) <span class="opt-tag">Opcional</span>
                   <input id="movDoc" placeholder="Ej. Factura 001-123" />
                 </label>
@@ -173,7 +177,7 @@
                 </div>
                 <div class="table-wrap">
                   <table class="table" id="tblLines">
-                    <thead><tr><th style="width:28%">Ítem</th><th>Código</th><th>Unidad</th><th>Stock origen</th><th style="width:10%">Cantidad</th><th>Estado/Obs.</th><th></th></tr></thead>
+                    <thead><tr><th style="width:28%">Ítem</th><th>Código</th><th>Unidad</th><th>Stock en origen</th><th style="width:10%">Cantidad</th><th>Estado/Obs.</th><th></th></tr></thead>
                     <tbody></tbody>
                   </table>
                 </div>
@@ -194,7 +198,7 @@
                 <button type="submit" class="btn primary">Confirmar y generar comprobante</button>
                 <button type="button" class="btn" id="btnClearMovement">Limpiar</button>
               </div>
-              <p class="muted small-note">Al confirmar, el stock y el kardex se actualizan en tiempo real. Para SALIDA/TRANSFERENCIA se valida stock disponible en origen.</p>
+              <p class="muted small-note">Al confirmar, el stock y el kardex se actualizan en tiempo real. Todo <strong>INGRESO por compra</strong> debe ligarse a una Rendición de cuentas (código y fecha de compra). En transferencias y bajas solo se muestra y valida el stock del <strong>almacén de origen</strong>.</p>
             </form>
           </div>
 
@@ -218,6 +222,7 @@
                 <option value="SALIDA">Salida</option>
                 <option value="TRANSFERENCIA">Transferencia</option>
                 <option value="DEVOLUCION">Devolución</option>
+                <option value="BAJA">Baja</option>
                 <option value="AJUSTE">Ajuste</option>
               </select>
               <input id="receiptSearch" class="search" placeholder="Buscar por N°, responsable, obra..." />
@@ -240,7 +245,8 @@
               <input id="stockSearch" class="search" placeholder="Buscar ítem..." />
             </div>
           </div>
-          <div class="table-wrap"><table class="table" id="tblStock"><thead><tr><th>Almacén</th><th>Código</th><th>Ítem</th><th>Categoría</th><th>Unidad</th><th>Stock</th><th>Mín.</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+          <p class="muted small-note" style="margin-bottom:8px">Solo se muestran filas con <strong>stock &gt; 0</strong>. <strong>Disponible = Stock − Reservado</strong> (reservas de pedidos por pasos); <strong>En pedido</strong> muestra compras pendientes.</p>
+          <div class="table-wrap"><table class="table" id="tblStock"><thead><tr><th>Almacén</th><th>Código</th><th>Ítem</th><th>Categoría</th><th>Unidad</th><th>Stock</th><th>Reservado</th><th>Disponible</th><th>En pedido</th><th>Mín.</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
         </div>
       </section>
 
@@ -307,50 +313,33 @@
       </section>
 
       <section id="view-orders" class="view hidden">
-        <div class="grid-2" style="grid-template-columns: 1.8fr 1fr">
+        <p class="muted small-note" style="margin:0 0 12px"><strong>Flujo por pasos:</strong> Paso 1 · Pedido de material por obra/oficina → Paso 2 · Revisión en almacén y autorización de Logística → Paso 3 · Compra, registro y llegada al almacén de la obra. A continuación se registra la <strong>Rendición de cuentas y pagos</strong>.</p>
+        <div class="grid-2" style="grid-template-columns: 1.5fr 1fr">
           <div class="card">
-            <div class="card-header"><h3>Pedido · Compra · Recepción · Rendición (FOR-ALM-04)</h3><span class="badge" id="baseCatalogBadge">Material Base: 0</span></div>
+            <div class="card-header"><h3>PASO 1 · Pedido de material (FOR-ALM-04)</h3><span class="badge" id="baseCatalogBadge">Catálogo maestro: 0</span></div>
             <form id="orderForm" class="form">
-              <div class="sub-section-title">1. PEDIDO DE MATERIAL</div>
               <div class="form-grid">
-                <label>Fecha pedido <input type="date" id="orderDate" required /></label>
-                <label>Origen del pedido <select id="orderOrigin"></select></label>
-                <label>Obra solicitante <select id="orderWork"></select></label>
-                <label>Responsable pedido <input id="orderRequester" required /></label>
-                <label>Área / Prioridad <input id="orderArea" placeholder="Ej. Muro perimetral / Urgente" /></label>
-              </div>
-              <div class="sub-section-title">2. COMPRAS Y RENDICIÓN DE CUENTAS <span class="opt-tag">Opcional al pedido</span></div>
-              <div class="form-grid">
-                <label>Responsable de compra <input id="orderBuyer" /></label>
-                <label>C.I. responsable compra <input id="orderBuyerCi" /></label>
-                <label>Representante de empresa <input id="orderRep" /></label>
-                <label>C.I. representante <input id="orderRepCi" /></label>
-                <label>Fecha entrega de dinero <input type="date" id="orderMoneyDate" /></label>
-                <label>Monto para compra (Bs.) <input type="number" id="orderAmount" step="0.01" min="0" /></label>
-                <label>Forma de pago
-                  <select id="orderPayMethod"><option>Efectivo</option><option>Depósito</option><option>Cheque</option></select>
-                </label>
-                <label>Proveedor <input id="orderSupplier" placeholder="Opcional" /></label>
+                <label>Fecha del pedido <input type="date" id="orderDate" required /></label>
+                <label>Origen del pedido <select id="orderOrigin"><option value="OBRA">Obra</option><option value="OFICINA">Oficina</option></select></label>
+                <label id="orderWorkLabel">Obra solicitante <select id="orderWork"></select></label>
+                <label>Responsable del pedido <input id="orderRequester" required placeholder="Nombre de quien solicita" /></label>
+                <label>Área / referencia <span class="opt-tag">Opcional</span><input id="orderArea" placeholder="Ej. Muro perimetral / Urgente" /></label>
               </div>
               <div class="detail-block">
                 <div class="detail-header">
-                  <h4>Detalle (enlazado a Almacenes y Material Base)</h4>
-                  <div class="row gap wrap">
-                    <button type="button" class="btn secondary small" id="btnAddOrderLine">+ Agregar línea</button>
-                    <button type="button" class="btn small" id="btnPasteOrderLines">Pegar desde Excel</button>
-                    <button type="button" class="btn small" id="btnRepeatOrder">Repetir pedido anterior</button>
-                  </div>
+                  <h4>Materiales del Catálogo maestro de ítems</h4>
+                  <button type="button" class="btn secondary small" id="btnAddOrderLine">+ Agregar línea</button>
                 </div>
                 <div class="quick-add" style="position:relative;margin-bottom:8px">
-                  <input id="orderQuickSearch" class="search" style="width:100%" placeholder="Búsqueda rápida: escriba código o nombre del material y pulse Enter para agregar al pedido..." autocomplete="off" />
+                  <input id="orderQuickSearch" class="search" style="width:100%" placeholder="Escriba el código o nombre del material y elija de la lista..." autocomplete="off" />
                   <div id="orderSuggestions" class="suggestions hidden"></div>
                 </div>
-                <p class="muted small-note" style="margin-bottom:8px">Escriba en la búsqueda rápida, pegue un bloque de Excel o seleccione de <strong>Material Base</strong> / <strong>BD de Almacén</strong> / <strong>NUEVO</strong>. El stock se consulta en tiempo real.</p>
-                <div class="table-wrap"><table class="table order-lines-table" id="tblOrderLines"><thead><tr><th style="min-width:110px">Origen</th><th style="min-width:230px">Material / Código</th><th style="min-width:120px">Características</th><th style="min-width:60px">Und.</th><th style="min-width:60px">Stock</th><th style="min-width:65px">Solic.</th><th style="min-width:65px">Comprar</th><th style="min-width:65px">Autoriz.</th><th style="min-width:65px">Recib.</th><th style="min-width:70px">P. Unit.</th><th style="min-width:75px">Pagado</th><th style="min-width:110px">Obs.</th><th style="min-width:60px"></th></tr></thead><tbody></tbody></table></div>
+                <p class="muted small-note" style="margin-bottom:8px">Solo se solicitan materiales del <strong>Catálogo maestro de ítems</strong>. El código se muestra automáticamente.</p>
+                <div class="table-wrap"><table class="table order-lines-table" id="tblOrderLines"><thead><tr><th style="min-width:90px">Código</th><th style="min-width:230px">Material</th><th style="min-width:55px">Und.</th><th style="min-width:70px">Stock / En pedido</th><th style="min-width:70px">Cantidad</th><th style="min-width:110px">Observación</th><th style="min-width:45px"></th></tr></thead><tbody></tbody></table></div>
                 <div id="orderTotals" class="kardex-summary" style="margin-top:10px;margin-bottom:0"></div>
               </div>
-              <label>Observaciones generales <textarea id="orderNotes" rows="2"></textarea></label>
-              <div class="form-actions"><button type="submit" class="btn primary">Registrar pedido / compra</button><button type="button" class="btn" id="btnOrderClear">Limpiar</button></div>
+              <label>Observaciones generales <span class="opt-tag">Opcional</span><textarea id="orderNotes" rows="2"></textarea></label>
+              <div class="form-actions"><button type="submit" class="btn primary" id="btnSaveOrder">Registrar pedido (Paso 1)</button><button type="button" class="btn" id="btnOrderClear">Limpiar</button></div>
             </form>
           </div>
           <div class="card">
@@ -415,63 +404,72 @@
         </div>
       </section>
 
-      <!-- Rendiciones y pagos a proveedores / personal -->
+      <!-- Rendiciones de cuentas (parciales) y pagos con respaldos -->
       <section id="view-rendiciones" class="view hidden">
         <div class="card" id="rendicionesSummary"></div>
-        <div class="grid-2" style="grid-template-columns: 1fr 1.3fr; margin-top:16px">
+        <div class="grid-2" style="grid-template-columns: 1.25fr 1fr; margin-top:16px">
           <div class="card">
-            <div class="card-header"><h3>Registrar pago y respaldo</h3></div>
-            <form id="paymentForm" class="form">
-              <input type="hidden" id="payId" />
+            <div class="card-header"><h3>Registrar rendición de cuentas (FOR-ALM-10)</h3><span class="muted">Varias parciales por pedido</span></div>
+            <form id="rendicionForm" class="form">
               <div class="form-grid">
-                <label>Obra <select id="payObra" required></select></label>
-                <label>Pedido / Rendición <select id="payPedido"></select></label>
-                <label>Tipo de pago <select id="payType"><option value="Proveedor">Proveedor</option><option value="Personal">Personal</option></select></label>
-                <label>Monto (Bs.) <input type="number" id="payAmount" step="0.01" min="0.01" required /></label>
-                <label>Fecha <input type="date" id="payDate" required /></label>
-                <label>Forma de pago <select id="payMethod"><option>Efectivo</option><option>Transferencia</option><option>Cheque</option><option>Depósito</option></select></label>
+                <label>Obra / Almacén <select id="renObra" required></select></label>
+                <label>Pedido autorizado <select id="renOrder" required></select></label>
+                <label>Fecha de compra <input type="date" id="renDate" required /></label>
+                <label>Responsable de compra <input id="renBuyer" /></label>
+                <label>C.I. responsable <input id="renBuyerCi" /></label>
+                <label>Monto entregado para la compra (Bs.) <input type="number" id="renDelivered" step="0.01" min="0" required /></label>
+                <label>Forma de entrega <select id="renMethod"><option>Efectivo</option><option>Depósito</option><option>Transferencia</option><option>Cheque</option></select></label>
               </div>
-              <label>Beneficiario <input id="payBeneficiary" required placeholder="Proveedor o persona" /></label>
-              <label>Referencia / N° de comprobante <input id="payRef" placeholder="N° factura, recibo, transferencia" /></label>
-              <label>Comprobante de pago / factura (JPG, PNG, PDF · máx. 10 MB) <input type="file" id="payFile" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
-              <label>Observaciones <input id="payNotes" /></label>
-              <div class="form-actions"><button type="submit" class="btn primary" id="btnSavePayment">Guardar pago y respaldo</button><button type="button" class="btn" id="btnClearPayment">Limpiar</button></div>
+              <div class="sub-section-title">Gastos y respaldos (facturas, depósitos, comprobantes de pago)</div>
+              <div class="form-grid">
+                <label>Tipo <select id="expType"><option value="Proveedor">Proveedor</option><option value="Personal">Personal</option></select></label>
+                <label>Fecha <input type="date" id="expDate" /></label>
+                <label>Beneficiario <input id="expBeneficiary" placeholder="Proveedor o persona" /></label>
+                <label>Monto (Bs.) <input type="number" id="expAmount" step="0.01" min="0.01" /></label>
+                <label>Forma de pago <select id="expMethod"><option>Efectivo</option><option>Transferencia</option><option>Depósito</option><option>Cheque</option></select></label>
+                <label>Referencia / N° comprobante <input id="expRef" placeholder="Factura, depósito, recibo..." /></label>
+              </div>
+              <label id="expFileLabel">Respaldo (JPG, PNG, WEBP, PDF · máx. 10 MB) <input type="file" id="expFile" accept="image/jpeg,image/png,image/webp,application/pdf" /></label>
+              <label><input type="checkbox" id="expNoSupport" /> Gasto sin respaldo (aprobación y firma digital del Jefe de Logística)</label>
+              <div id="expNoSupportBox" class="hidden">
+                <label>Justificación aprobada por Gerencia de Logística <input id="expJustification" placeholder="Explique el motivo del gasto sin respaldo" /></label>
+                <div class="sig-box"><div class="sig-head"><span>Firma digital · Jefe de Logística</span><button type="button" class="btn ghost small" data-clear-sig="sigNoSupport">Limpiar</button></div><canvas id="sigNoSupport" width="420" height="120" class="sig-canvas"></canvas></div>
+              </div>
+              <div class="form-actions"><button type="button" class="btn secondary" id="btnAddExpense">+ Agregar gasto a la rendición</button></div>
+              <div class="table-wrap"><table class="table" id="tblDraftExpenses"><thead><tr><th>Tipo</th><th>Fecha</th><th>Beneficiario</th><th>Respaldo</th><th>Monto</th><th></th></tr></thead><tbody></tbody></table></div>
+              <div id="renBalancePreview" class="kardex-summary"></div>
+              <label>Observaciones <textarea id="renNotes" rows="2"></textarea></label>
+              <div class="form-actions"><button type="submit" class="btn primary" id="btnSaveRendicion">Registrar rendición y generar PDF</button><button type="button" class="btn" id="btnClearRendicion">Limpiar</button></div>
             </form>
           </div>
           <div class="card">
-            <div class="card-header"><h3>Rendiciones por pedido</h3><span class="muted">Monto entregado vs. pagado + saldo</span></div>
-            <div class="table-wrap"><table class="table" id="tblRendiciones"><thead><tr><th>Pedido</th><th>Obra</th><th>Entregado</th><th>Pagado</th><th>Saldo</th><th>Respaldos</th></tr></thead><tbody></tbody></table></div>
+            <div class="card-header"><h3>Rendiciones registradas</h3><span class="muted">Código y fecha de compra</span></div>
+            <div class="table-wrap"><table class="table" id="tblRendiciones"><thead><tr><th>Código / Fecha compra</th><th>Pedido / Obra</th><th>Entregado</th><th>Gastado</th><th>Saldo</th><th>PDF</th></tr></thead><tbody></tbody></table></div>
           </div>
         </div>
         <div class="card" style="margin-top:16px">
-          <div class="card-header"><h3>Pagos registrados</h3><span class="badge" id="paymentsCountBadge">0</span></div>
-          <div class="table-wrap"><table class="table" id="tblPayments"><thead><tr><th>Fecha</th><th>Obra</th><th>Pedido</th><th>Tipo</th><th>Beneficiario</th><th>Respaldo</th><th>Monto</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+          <div class="card-header"><h3>Gastos y pagos registrados</h3><span class="badge" id="paymentsCountBadge">0</span></div>
+          <div class="table-wrap"><table class="table" id="tblPayments"><thead><tr><th>Fecha</th><th>Obra</th><th>Pedido</th><th>Tipo</th><th>Beneficiario</th><th>Respaldo</th><th>Monto</th></tr></thead><tbody></tbody></table></div>
         </div>
       </section>
 
-      <!-- Carpetas por obra y archivos de respaldo -->
+      <!-- Carpetas por obra / almacén e historial PDF (sin carga adicional) -->
       <section id="view-archivos" class="view hidden">
-        <div class="grid-2" style="grid-template-columns: 1fr 1.4fr">
+        <p class="muted small-note" style="margin:0 0 12px"><strong>Solo consulta:</strong> los PDF de pedidos, rendiciones, comprobantes, fichas de activos y respaldos se guardan automáticamente al emitir cada documento. No se cargan archivos adicionales desde esta vista.</p>
+        <div class="grid-2" style="grid-template-columns: 1fr 1.5fr">
           <div class="card">
-            <div class="card-header"><h3>Carpetas de obra</h3></div>
+            <div class="card-header"><h3>Árbol de carpetas</h3></div>
             <div class="form" style="padding-bottom:8px">
-              <label>Obra <select id="fileObraFilter"></select></label>
+              <label>Obra / Almacén <select id="fileObraFilter"></select></label>
             </div>
             <div id="folderTree" class="folder-tree"></div>
           </div>
           <div class="card">
-            <div class="card-header"><h3>Insertar factura / comprobante de pago</h3></div>
-            <form id="fileUploadForm" class="form">
-              <label>Obra <select id="fileObra" required></select></label>
-              <div class="form-grid">
-                <label>Carpeta <select id="fileFolder"></select></label>
-                <label>Se asocia a <select id="fileEntityType"><option value="rendicion">Rendición de cuentas</option><option value="pago">Pago</option><option value="pedido">Pedido</option><option value="movimiento">Comprobante</option></select></label>
-              </div>
-              <label>Archivo (JPG, PNG, WEBP, PDF · máx. 10 MB) <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,application/pdf" required /></label>
-              <label>Observaciones <input id="fileNotes" placeholder="Factura N°, proveedor, fecha, número de pago..." /></label>
-              <div class="form-actions"><button type="submit" class="btn primary" id="btnUploadFile">Subir respaldo</button></div>
-            </form>
-            <div class="table-wrap" style="margin-top:14px"><table class="table" id="tblFiles"><thead><tr><th>Archivo</th><th>Carpeta</th><th>Asociado a</th><th>Subido por</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
+            <div class="card-header">
+              <h3>Historial de documentos PDF</h3>
+              <select id="fileTypeFilter"><option value="">Todos los documentos</option><option value="pedido">Pedidos</option><option value="rendicion">Rendiciones</option><option value="movimiento">Comprobantes</option><option value="activo">Fichas de activos</option><option value="respaldo">Facturas / Respaldos</option></select>
+            </div>
+            <div class="table-wrap"><table class="table" id="tblFiles"><thead><tr><th>Documento / PDF</th><th>Carpeta</th><th>Generado / subido por</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody></tbody></table></div>
           </div>
         </div>
       </section>
@@ -545,14 +543,9 @@
       <section id="view-settings" class="view hidden">
         <div class="grid-2">
           <div class="card">
-            <div class="card-header"><h3>Obras y almacenes</h3></div>
-            <form id="warehouseForm" class="form inline-form">
-              <input id="whName" placeholder="Nombre almacén / obra" required />
-              <select id="whType"><option value="GENERAL">Almacén general</option><option value="OBRA">Almacén de obra</option></select>
-              <input id="whProject" placeholder="Obra / proyecto (opcional)" />
-              <button class="btn primary" type="submit">Agregar</button>
-            </form>
-            <div class="table-wrap"><table class="table" id="tblWarehouses"><thead><tr><th>Nombre</th><th>Tipo</th><th>Obra/Proyecto</th><th></th></tr></thead><tbody></tbody></table></div>
+            <div class="card-header"><h3>Almacenes del sistema</h3><span class="muted">General, Oficina y uno automático por obra</span></div>
+            <p class="muted small-note" style="margin-bottom:10px">No se crean almacenes manualmente: al registrar una obra se genera automáticamente su almacén (ej. <strong>ALMACÉN KOIKA</strong>).</p>
+            <div class="table-wrap"><table class="table" id="tblWarehouses"><thead><tr><th>Nombre</th><th>Tipo</th><th>Obra/Proyecto</th></tr></thead><tbody></tbody></table></div>
           </div>
           <div class="card">
             <div class="card-header"><h3>Configuración de empresa / formatos</h3></div>
@@ -659,24 +652,17 @@
           <label>Observaciones <input id="priceNotes" placeholder="Condiciones, IVA, volumen, vigencia..." /></label>
           <div class="form-actions"><button type="submit" class="btn primary">Guardar precio vigente</button><button type="button" class="btn" data-close-modal="priceModal">Cerrar</button></div>
         </form>
-        <div class="sub-section-title">Coincidencias en MATERIALES-ABRIL-2023 (referencial)</div>
-        <div id="priceCandidates" class="table-wrap" style="margin-top:8px"></div>
         <div class="sub-section-title" style="margin-top:12px">Historial de precios vigentes registrados</div>
         <div id="priceHistoryList" class="table-wrap" style="margin-top:8px"></div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Pegar líneas desde Excel/CSV -->
-  <div class="modal hidden" id="pasteModal">
-    <div class="modal-card">
-      <div class="modal-header"><h3>Pegar líneas de pedido desde Excel / CSV</h3><button class="icon-btn" data-close-modal="pasteModal">✕</button></div>
-      <div class="form">
-        <p class="muted small-note" style="margin:0">Copie filas desde Excel o una tabla de proveedor. Columnas admitidas (en cualquier orden, separadas por <strong>Tab</strong>, <strong>;</strong> o <strong>,</strong>): <strong>Material / Código</strong>, <strong>Cantidad</strong>, <strong>Unidad</strong>, <strong>Características</strong>, <strong>Precio</strong>. Si el material no existe en Material Base ni en Almacenes, se marca como <strong>NUEVO</strong>.</p>
-        <textarea id="pasteText" rows="12" placeholder="Ejemplo (copiado desde Excel):&#10;Cemento Portland	20	BOLSA	Grado 42.5	68&#10;A1	5	m3		180"></textarea>
-        <div id="pastePreview" class="muted small-note"></div>
-        <div class="form-actions"><button type="button" class="btn primary" id="btnApplyPaste">Agregar líneas al pedido</button><button type="button" class="btn" data-close-modal="pasteModal">Cancelar</button></div>
-      </div>
+  <!-- Modal Pasos 2 y 3 del pedido -->
+  <div class="modal hidden" id="orderStepsModal">
+    <div class="modal-card modal-wide">
+      <div class="modal-header no-print"><h3>Gestión del pedido · Pasos 2 y 3</h3><button class="icon-btn" data-close-modal="orderStepsModal">✕</button></div>
+      <div id="orderStepsArea" class="form"></div>
     </div>
   </div>
 
