@@ -2,6 +2,7 @@
 const crypto = require('crypto');
 const { DB_FILE, INDEX_FILE, COMPANY_NAME, DEFAULT_ADMIN } = require('./config');
 const { uid } = require('./db');
+const { norm } = require('./master-items');
 const authSvc = require('./auth');
 const audit = require('./audit');
 const storage = require('./storage');
@@ -742,6 +743,40 @@ function createApi(state, callbacks) {
       if (p === '/api/events' && method === 'GET') {
         realtime.subscribe(res);
         return;
+      }
+
+      // ---------- Catálogo maestro: alta atómica de insumos nuevos (desde pedido o catálogo) ----------
+      if (p === '/api/items' && method === 'POST') {
+        if (!canWrite) return sendJSON(res, 403, { error: 'Su rol es de solo lectura.' });
+        const b = await readBody(req);
+        const name = String(b.name || '').replace(/\s+/g, ' ').trim();
+        const unit = String(b.unit || '').trim();
+        const category = String(b.category || 'Sin grupo').trim() || 'Sin grupo';
+        if (!name) return sendJSON(res, 400, { error: 'Ingrese el nombre del material.' });
+        if (!unit) return sendJSON(res, 400, { error: 'Ingrese la unidad del material.' });
+        const key = norm(name);
+        const dup = (db.items || []).find(x => norm(x.name) === key);
+        if (dup) return sendJSON(res, 409, { error: `El material ya existe en el Catálogo maestro como ${dup.code} · ${dup.name}.`, item: dup });
+        const usedCodes = new Set((db.items || []).map(x => String(x.code || '').match(/^MC-(\d+)$/)?.[1]).filter(Boolean).map(Number));
+        const usedIds = new Set((db.items || []).map(x => x.id));
+        let n = 1;
+        while (usedCodes.has(n) || usedIds.has('id_mc_' + String(n).padStart(4, '0'))) n++;
+        const seq = String(n).padStart(4, '0');
+        const item = {
+          id: 'id_mc_' + seq, code: 'MC-' + seq, name, category, unit,
+          baseCode: '', priceRefId: '', refPrice: 0, refPeriod: '',
+          minStock: r2(b.minStock || 0), location: String(b.location || '').slice(0, 100),
+          notes: String(b.notes || '').slice(0, 300), active: true,
+          createdBy: auth.user.fullName || auth.user.username, createdAt: new Date().toISOString()
+        };
+        db.items.push(item);
+        audit.append(db, auth, {
+          action: 'CREATE_ITEM', entity: 'item', entityId: item.id,
+          label: `${item.code} · ${item.name}`,
+          after: { code: item.code, name: item.name, unit: item.unit, category: item.category }, ip
+        });
+        commit('db-changed', { action: 'create-item', itemId: item.id }, auth.user);
+        return sendJSON(res, 201, { item });
       }
 
       // ---------- BD compartida (sincronización de catálogo, activos, ajustes) ----------

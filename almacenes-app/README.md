@@ -20,7 +20,7 @@ Plataforma web multiusuario para control de almacén general, oficina y almacene
 - Ejemplos: `KOIKA-PED-0001`, `REN-KOIKA-202612-0001`, `ING-KOIKA-202612-0001`.
 
 ### Pedidos en 3 pasos (FOR-ALM-04)
-1. **Paso 1 · Documento simple por obra:** una o más líneas **exclusivamente del catálogo maestro**, sin importar Excel. Al guardar se reserva stock y se autoguarda el PDF en la carpeta `01_PEDIDOS`.
+1. **Paso 1 · Documento simple por obra:** una o más líneas **exclusivamente del catálogo maestro**, sin importar Excel. Si el material buscado no existe (p. ej. «HOJAS TAMAÑO TABLOIDE»), el propio pedido ofrece **«+ Registrar … en el Catálogo maestro»** / **«+ Nuevo material del catálogo»**: `POST /api/items` le asigna el siguiente código `MC-####`, lo guarda atómicamente en la BD compartida (evitando duplicados por nombre) y lo agrega a la línea del pedido, quedando disponible para futuros pedidos de todos los usuarios. Al guardar se reserva stock y se autoguarda el PDF en la carpeta `01_PEDIDOS`.
 2. **Paso 2 · Revisión y aprobación:** revisión en Almacén + aprobación de Logística, con designación de comprador/despachador.
 3. **Paso 3 · Compra, registro y llegada:** la compra se documenta mediante rendición y el ingreso al almacén de la obra descuenta la reserva y actualiza el stock.
 

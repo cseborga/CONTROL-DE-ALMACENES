@@ -258,7 +258,10 @@
         await pushCloud();
         return true;
       }
-      if (num(payload.revision) > localRev || !localStorage.getItem(DB_KEY)) {
+      const catalogMatches = incoming.items.length === db.items.length && incoming.items.every((x, i) => x.id === db.items[i]?.id);
+      const shouldAdopt = num(payload.revision) > localRev || !localStorage.getItem(DB_KEY)
+        || (!pendingAuditChanges.length && (num(payload.revision) < localRev || !catalogMatches));
+      if (shouldAdopt) {
         db = incoming;
         db.revision = num(payload.revision);
         pendingAuditChanges = [];
@@ -1500,7 +1503,7 @@
     const matches = orderSearchMatches(q);
     box.innerHTML = matches.length
       ? matches.map((m, idx) => `<div class="sug-item" data-sug="${idx}"><span><strong>${esc(m.code)}</strong> · ${esc(m.name)} <small>${esc(m.unit)}${m.baseCode ? ' · Base ' + esc(m.baseCode) : ''}</small></span><small>+ Pedido</small></div>`).join('')
-      : `<div class="sug-empty">Sin coincidencias en el <strong>Catálogo maestro de ítems</strong>. Solo se solicitan materiales registrados en el catálogo.</div>`;
+      : `<div class="sug-item sug-new" data-new-item="${esc(q)}"><span><strong>+ Registrar «${esc(q)}»</strong> en el Catálogo maestro de ítems</span><small>Agregar al pedido</small></div>`;
     box.classList.remove('hidden');
   }
   function addQuickSuggestion(idx) {
@@ -1514,6 +1517,57 @@
     byId('orderQuickSearch').value = '';
     renderOrderSuggestions();
     byId('orderQuickSearch').focus();
+  }
+  function openNewOrderItemModal(name = '') {
+    if (!window.MLApi) return toast('Se requiere conexión con el servidor para incrementar el catálogo maestro.', 'error');
+    const catSel = byId('newOrderItemCategory');
+    catSel.innerHTML = CATEGORIES.map(c => `<option>${esc(c)}</option>`).join('');
+    catSel.value = CATEGORIES.includes('Sin grupo') ? 'Sin grupo' : CATEGORIES[0];
+    byId('newOrderItemName').value = String(name || '').replace(/\s+/g, ' ').trim();
+    byId('newOrderItemUnit').value = 'PZA';
+    byId('newOrderItemQty').value = 1;
+    byId('newOrderItemNotes').value = '';
+    byId('newOrderItemModal').classList.remove('hidden');
+    byId('newOrderItemName').focus();
+  }
+  async function saveNewCatalogItem(e) {
+    e.preventDefault();
+    const name = byId('newOrderItemName').value.replace(/\s+/g, ' ').trim();
+    const unit = byId('newOrderItemUnit').value.trim();
+    const category = byId('newOrderItemCategory').value;
+    const qty = num(byId('newOrderItemQty').value);
+    const notes = byId('newOrderItemNotes').value.trim();
+    if (!name || !unit) return toast('Complete el nombre y la unidad del material.', 'error');
+    if (!(qty > 0)) return toast('Ingrese una cantidad válida para el pedido.', 'error');
+    const btn = byId('btnSaveNewCatalogItem');
+    btn.disabled = true;
+    try {
+      let item;
+      try {
+        const res = await window.MLApi.post('/api/items', { name, unit, category, notes });
+        item = res.item;
+      } catch (err) {
+        if (!/ya existe/i.test(err.message || '')) throw err;
+        await pullCloud(true);
+        item = db.items.find(it => norm(it.name) === norm(name));
+        if (!item) throw err;
+        toast(err.message);
+      }
+      await pullCloud(true);
+      orderItemsKey = '';
+      refreshOrderLineOptions();
+      const existing = qsa('#tblOrderLines tbody tr').find(tr => tr.querySelector('.ol-item').value === item.id && !num(tr.querySelector('.ol-qty').value));
+      if (existing) {
+        existing.querySelector('.ol-qty').value = qty;
+        refreshOrderLine(existing);
+      } else addOrderLine({ itemId: item.id, qty });
+      closeModal('newOrderItemModal');
+      byId('orderQuickSearch').value = '';
+      renderOrderSuggestions();
+      toast(`Ítem ${item.code} · ${item.name} incorporado al Catálogo maestro y agregado al pedido.`);
+    } catch (err) {
+      toast(err.message || 'No se pudo registrar el material en el catálogo maestro.', 'error');
+    } finally { btn.disabled = false; }
   }
   function syncOrderOriginUI() {
     const origin = byId('orderOrigin').value || 'OBRA';
@@ -2053,6 +2107,8 @@
 
     // Pedidos · Paso 1
     on('btnAddOrderLine', 'click', () => addOrderLine());
+    on('btnNewCatalogItem', 'click', () => openNewOrderItemModal(byId('orderQuickSearch').value));
+    on('newOrderItemForm', 'submit', saveNewCatalogItem);
     on('btnOrderClear', 'click', clearOrderForm);
     on('orderForm', 'submit', saveOrder);
     on('orderOrigin', 'change', syncOrderOriginUI);
@@ -2063,13 +2119,17 @@
     on('orderQuickSearch', 'keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        const first = byId('orderSuggestions').querySelector('[data-sug]');
-        if (first) addQuickSuggestion(Number(first.dataset.sug));
+        const sug = byId('orderSuggestions').querySelector('[data-sug]');
+        const neu = byId('orderSuggestions').querySelector('[data-new-item]');
+        if (sug) addQuickSuggestion(Number(sug.dataset.sug));
+        else if (neu) openNewOrderItemModal(neu.dataset.newItem);
       } else if (e.key === 'Escape') byId('orderSuggestions').classList.add('hidden');
     });
     on('orderSuggestions', 'click', e => {
       const item = e.target.closest('[data-sug]');
-      if (item) addQuickSuggestion(Number(item.dataset.sug));
+      if (item) return addQuickSuggestion(Number(item.dataset.sug));
+      const neu = e.target.closest('[data-new-item]');
+      if (neu) openNewOrderItemModal(neu.dataset.newItem);
     });
 
     // Reportes

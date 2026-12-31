@@ -328,13 +328,16 @@
               <div class="detail-block">
                 <div class="detail-header">
                   <h4>Materiales del Catálogo maestro de ítems</h4>
-                  <button type="button" class="btn secondary small" id="btnAddOrderLine">+ Agregar línea</button>
+                  <div class="row gap">
+                    <button type="button" class="btn secondary small" id="btnNewCatalogItem">+ Nuevo material del catálogo</button>
+                    <button type="button" class="btn secondary small" id="btnAddOrderLine">+ Agregar línea</button>
+                  </div>
                 </div>
                 <div class="quick-add" style="position:relative;margin-bottom:8px">
                   <input id="orderQuickSearch" class="search" style="width:100%" placeholder="Escriba el código o nombre del material y elija de la lista..." autocomplete="off" />
                   <div id="orderSuggestions" class="suggestions hidden"></div>
                 </div>
-                <p class="muted small-note" style="margin-bottom:8px">Solo se solicitan materiales del <strong>Catálogo maestro de ítems</strong>. El código se muestra automáticamente.</p>
+                <p class="muted small-note" style="margin-bottom:8px">Si el material no está en el <strong>Catálogo maestro de ítems</strong>, puede registrarlo aquí mismo: recibirá un código <code>MC-####</code> en la BD compartida y quedará disponible para este y futuros pedidos.</p>
                 <div class="table-wrap"><table class="table order-lines-table" id="tblOrderLines"><thead><tr><th style="min-width:90px">Código</th><th style="min-width:230px">Material</th><th style="min-width:55px">Und.</th><th style="min-width:70px">Stock / En pedido</th><th style="min-width:70px">Cantidad</th><th style="min-width:110px">Observación</th><th style="min-width:45px"></th></tr></thead><tbody></tbody></table></div>
                 <div id="orderTotals" class="kardex-summary" style="margin-top:10px;margin-bottom:0"></div>
               </div>
@@ -605,6 +608,24 @@
         </div>
         <label>Observaciones <textarea id="itemNotes" rows="2"></textarea></label>
         <div class="form-actions"><button class="btn primary" type="submit">Guardar ítem</button><button type="button" class="btn" data-close-modal="itemModal">Cancelar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Nuevo material del Catálogo maestro desde el Pedido -->
+  <div class="modal hidden" id="newOrderItemModal">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="newOrderItemTitle">Registrar nuevo material del Catálogo maestro</h3><button class="icon-btn" data-close-modal="newOrderItemModal">✕</button></div>
+      <form id="newOrderItemForm" class="form">
+        <div class="form-grid">
+          <label>Nombre / descripción del material <input id="newOrderItemName" required placeholder="Ej. HOJAS TAMAÑO TABLOIDE" /></label>
+          <label>Unidad <input id="newOrderItemUnit" required value="PZA" placeholder="PZA, KG, M3, GLB..." /></label>
+          <label>Categoría <select id="newOrderItemCategory"></select></label>
+          <label>Cantidad a pedir <input id="newOrderItemQty" type="number" min="0.01" step="0.01" value="1" required /></label>
+        </div>
+        <label>Observaciones del catálogo <span class="opt-tag">Opcional</span><textarea id="newOrderItemNotes" rows="2" placeholder="Características o especificaciones del material"></textarea></label>
+        <p class="muted small-note" style="margin:0">Se asignará automáticamente un código <strong>MC-####</strong> y se guardará en la <strong>BD compartida</strong> para que cualquier usuario pueda solicitarlo en el futuro. Precio vigente se define manualmente en «Precios».</p>
+        <div class="form-actions"><button class="btn primary" type="submit" id="btnSaveNewCatalogItem">Agregar al catálogo y al pedido</button><button type="button" class="btn" data-close-modal="newOrderItemModal">Cancelar</button></div>
       </form>
     </div>
   </div>
