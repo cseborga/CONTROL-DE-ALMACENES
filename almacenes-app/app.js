@@ -1756,10 +1756,143 @@ async function submitOrderStep(id, action) {
   }
 
   // Pasos 2 y 3: revisión en almacén, aprobación de Logística y llegada al almacén de la obra
-  function orderStepsSignature(canvasId) {
-    setupSignature(canvasId);
+  function canRole(p){ return window.MLAuth && window.MLAuth.can(p); }
+  function currentUserId(){ return (window.MLAuth && window.MLAuth.user() && window.MLAuth.user().id) || ''; }
+
+  function openOrderSteps(id) {
+    const o = db.orders.find(x => x.id === id);
+    if (!o) return;
+    const area = byId('orderStepsArea');
+    const buyerIds = o.buyerUserIds || (o.approval && o.approval.buyerUserIds) || [];
+    const isAssignedBuyer = buyerIds.includes(currentUserId());
+    const dispatchWhId = (o.approval && o.approval.dispatchWarehouseId) || o.reserveWarehouseId || (db.warehouses[0]?.id || '');
+    const whOptions = (db.warehouses||[]).map(w => '<option value="'+esc(w.id)+'" '+(w.id===dispatchWhId?'selected':'')+'>'+esc(w.name)+'</option>').join('');
+    const lines = (o.lines || []).map((l, idx) => {
+      const authVal = (l.authorizedQty != null && Number(l.authorizedQty) > 0) ? l.authorizedQty : l.qty;
+      const avail = getAvailable(dispatchWhId, l.itemId);
+      const fromVal = (l.reservedQty != null) ? l.reservedQty : Math.min(authVal, avail);
+      const canEditAuth = (o.status === 'Solicitado' || (o.status||'').indexOf('Revisado') === 0) && (canRole('orders.approve') || canRole('*'));
+      const buyVal = Math.max(0, num(authVal) - num(fromVal));
+      return '<tr data-step-line="'+esc(l.itemId)+'">'
+        + '<td style="text-align:center">'+(idx+1)+'</td><td>'+esc(l.code)+'</td><td>'+esc(l.name)+'</td><td>'+esc(l.unit)+'</td>'
+        + '<td style="text-align:right">'+esc(qtyFmt(l.qty))+'</td>'
+        + '<td style="text-align:right" data-avail-for="'+esc(l.itemId)+'">'+esc(qtyFmt(avail))+'</td>'
+        + '<td style="text-align:right">'+(canEditAuth ? '<input type="number" min="0" max="'+esc(l.qty)+'" step="0.01" data-auth-line="'+esc(l.itemId)+'" value="'+esc(authVal)+'" style="width:92px;text-align:right;background:#fffde7" />' : esc(qtyFmt(l.authorizedQty||0)))+'</td>'
+        + '<td style="text-align:right">'+(canEditAuth ? '<input type="number" min="0" max="'+esc(l.qty)+'" step="0.01" data-from-line="'+esc(l.itemId)+'" value="'+esc(fromVal)+'" style="width:92px;text-align:right;background:#fffde7" />' : esc(qtyFmt(l.reservedQty||0)))+'</td>'
+        + '<td style="text-align:right" data-buy-for="'+esc(l.itemId)+'"><strong>'+esc(qtyFmt(canEditAuth ? buyVal : (l.buyQty||0)))+'</strong></td>'
+        + '<td style="text-align:right">'+esc(qtyFmt(l.receivedQty||0))+'</td>'
+      + '</tr>';
+    }).join('');
+    const users = (db.users || []).filter(u => u.active !== false);
+    const buyerOptions = users.map(u => {
+      const sel = buyerIds.includes(u.id) ? 'selected' : '';
+      return '<option value="'+esc(u.id)+'" '+sel+'>'+esc((u.fullName||u.username) + ' - ' + (u.cargo||u.roleId||''))+'</option>';
+    }).join('');
+
+    let actions = '';
+    const isLogistica = canRole('orders.approve') || canRole('*');
+    if ((o.status === 'Solicitado' || (o.status||'').indexOf('Revisado') === 0) && isLogistica) {
+      actions = ''
+        + '<div class="sub-section-title">PASO 2 - Autorización Logística (autorizar cantidades / compra / stock)</div>'
+        + '<div class="muted" style="margin-bottom:8px;padding:8px;border:1px solid #f0d6d6;background:#fff8f8;border-radius:8px">'
+        + 'Aquí se autoriza la compra parcial. <strong>Autoriz.</strong> = cantidad aprobada (puede ser menor al pedido, o 0). '
+        + '<strong>Desde stock</strong> = cuánto sale del almacén elegido (reserva). <strong>A comprar</strong> = Autoriz. − Desde stock. '
+        + 'Si el stock está lejos/no conviene, ponga <strong>Desde stock = 0</strong> y se comprará lo autorizado.'
+        + '</div>'
+        + '<div class="form-grid">'
+        +   '<label>Almacén de despacho / origen de stock<select id="stepDispatchWarehouse">'+whOptions+'</select></label>'
+        +   '<label>Comprador(es) designado(s) (usuarios)<select id="stepBuyerUsers" multiple size="6">'+buyerOptions+'</select></label>'
+        +   '<label>Observaciones / indicaciones <input id="stepApprovalNotes" placeholder="Compra, traslado, proveedor sugerido..." value="'+esc((o.approval&&o.approval.notes)||'')+'" /></label>'
+        + '</div>'
+        + '<div class="form" style="margin-top:8px">'
+        +   '<div class="sig-box"><div class="sig-head"><span>Firma de quien autoriza (Logística)</span><button type="button" class="btn ghost small" data-clear-sig="stepApproveSig">Limpiar</button></div><canvas id="stepApproveSig" class="sig-canvas" width="520" height="140"></canvas></div>'
+        +   '<div class="form-actions"><button class="btn" id="btnDoApprove">Autorizar pedido y designar comprador</button></div>'
+        + '</div>';
+    } else if (o.status === 'Autorizado' && (isAssignedBuyer || isLogistica)) {
+      actions = ''
+        + '<div class="sub-section-title">PASO 3A - Compra / Rendición (comprador designado)</div>'
+        + '<p class="muted">Registre la compra/rendición. Las cantidades autorizadas por Logística no se pueden modificar.</p>'
+        + '<div class="form-grid">'
+        +   '<label>Fecha de compra <input id="stepPurchaseDate" type="date" value="'+todayISO()+'" /></label>'
+        +   '<label>Monto entregado (Bs) <input id="stepDeliveredAmount" type="number" step="0.01" min="0" value="0" /></label>'
+        +   '<label>Método <select id="stepPurchaseMethod"><option>Efectivo</option><option>Transferencia</option><option>Cheque</option><option>Depósito</option></select></label>'
+        +   '<label>Observaciones <input id="stepPurchaseNotes" placeholder="Proveedor, detalle..." /></label>'
+        + '</div>'
+        + '<div class="form" style="margin-top:8px">'
+        +   '<div class="muted">Agregue al menos un gasto (monto). Para respaldos/firma completa use "Rendiciones y pagos".</div>'
+        +   '<div id="stepPurchaseExpenses"></div>'
+        +   '<div class="form-actions"><button class="btn ghost" type="button" id="btnAddPurchaseExpense">+ Agregar gasto</button><button class="btn" id="btnDoPurchase">Registrar compra/rendición (Paso 3A)</button></div>'
+        + '</div>';
+    } else if ((o.status === 'Comprado' || o.status === 'Autorizado') && (canRole('orders.receive') || isLogistica)) {
+      actions = ''
+        + '<div class="sub-section-title">PASO 3B - Llegada al almacén (responsable asignado)</div>'
+        + '<p class="muted">'+(o.status==='Autorizado' ? '<strong>Pendiente:</strong> falta registrar la compra/rendición (Paso 3A) por el comprador designado.' : 'Compra/rendición registrada. Confirme llegada física para generar INGRESO y finalizar.')+'</p>'
+        + (o.status==='Comprado' ? ('<div class="form">'
+          + '<label>Fecha de llegada <input id="stepReceiveDate" type="date" value="'+todayISO()+'" /></label>'
+          + '<label>Observaciones <input id="stepReceiveNotes" placeholder="Observaciones de recepción..." /></label>'
+          + '<div class="sig-box"><div class="sig-head"><span>Firma de quien recibe en almacén</span><button type="button" class="btn ghost small" data-clear-sig="stepReceiveSig">Limpiar</button></div><canvas id="stepReceiveSig" class="sig-canvas" width="520" height="140"></canvas></div>'
+          + '<div class="form-actions"><button class="btn" id="btnDoReceive">Confirmar llegada y registrar INGRESO (Finalizar)</button></div>'
+          + '</div>') : '');
+    } else {
+      const msg = o.status==='Autorizado' ? 'Pendiente de compra/rendición por comprador designado.' : (o.status==='Comprado' ? 'Pendiente de confirmación de llegada por almacén destinatario.' : 'Sin acciones disponibles para su rol en este estado.');
+      actions = '<div class="muted" style="padding:10px 0">Estado actual: <strong>'+esc(o.status)+'</strong>. '+msg+'</div>';
+    }
+
+    area.innerHTML = ''
+      + '<div class="card" style="border:2px solid var(--red)">'
+      +   '<div class="card-header"><h3>Pedido '+esc(o.number)+' - Pasos de atención</h3><button class="btn ghost small" id="btnCloseSteps">Cerrar</button></div>'
+      +   '<div class="muted" style="margin-bottom:8px">Solicitante: <strong>'+esc(o.requester)+'</strong> | Obra/Almacén: <strong>'+esc(o.scopeCode||'')+'</strong> | Estado: <strong>'+esc(o.status)+'</strong> | Comprador(es): <strong>'+esc((o.approval&&o.approval.buyer)||(buyerIds.length?buyerIds.length+' usuario(s)':'-'))+'</strong></div>'
+      +   '<div class="table-wrap"><table class="table compact"><thead><tr><th>#</th><th>Código</th><th>Material</th><th>Unid.</th><th>Pedido</th><th>Disponible</th><th style="background:#fff3cd">Autoriz.</th><th style="background:#fff3cd">Desde stock</th><th>A comprar</th><th>Recibido</th></tr></thead><tbody>'+lines+'</tbody></table></div>'
+      +   actions
+      + '</div>';
+
+    byId('btnCloseSteps').onclick = () => { area.innerHTML = ''; };
+    area.querySelectorAll('canvas.sig-canvas').forEach(c => setupSignature(c.id));
+
+    function refreshStepCalcs() {
+      const wh = byId('stepDispatchWarehouse')?.value || dispatchWhId;
+      (o.lines||[]).forEach(l => {
+        const availEl = area.querySelector('[data-avail-for="'+CSS.escape(l.itemId)+'"]');
+        const avail = getAvailable(wh, l.itemId);
+        if (availEl) availEl.textContent = qtyFmt(avail);
+        const authInp = area.querySelector('[data-auth-line="'+CSS.escape(l.itemId)+'"]');
+        const fromInp = area.querySelector('[data-from-line="'+CSS.escape(l.itemId)+'"]');
+        const buyEl = area.querySelector('[data-buy-for="'+CSS.escape(l.itemId)+'"]');
+        if (!authInp || !fromInp || !buyEl) return;
+        let auth = num(authInp.value); if (auth < 0) auth = 0; if (auth > num(l.qty)) auth = num(l.qty);
+        let from = num(fromInp.value); if (from < 0) from = 0; if (from > auth) from = auth; if (from > avail) from = avail;
+        authInp.value = auth;
+        fromInp.value = from;
+        buyEl.innerHTML = '<strong>'+esc(qtyFmt(Math.max(0, r2(auth - from))))+'</strong>';
+      });
+    }
+    const whSel = byId('stepDispatchWarehouse');
+    if (whSel) whSel.onchange = () => { refreshStepCalcs(); };
+    area.querySelectorAll('[data-auth-line],[data-from-line]').forEach(inp => inp.addEventListener('input', refreshStepCalcs));
+    refreshStepCalcs();
+
+    const approveBtn = byId('btnDoApprove');
+    if (approveBtn) approveBtn.onclick = () => submitOrderStep(o.id, 'approve');
+    const receiveBtn = byId('btnDoReceive');
+    if (receiveBtn) receiveBtn.onclick = () => submitOrderStep(o.id, 'receive');
+    const purchaseBtn = byId('btnDoPurchase');
+    if (purchaseBtn) {
+      const wrap = byId('stepPurchaseExpenses');
+      const addExpenseRow = () => {
+        const row = document.createElement('div'); row.className='form-grid'; row.style.marginTop='6px';
+        row.innerHTML = '<label>Beneficiario<input data-exp-beneficiary placeholder="Proveedor / persona" /></label>'
+          + '<label>Monto (Bs)<input data-exp-amount type="number" step="0.01" min="0" value="0" /></label>'
+          + '<label>Tipo<select data-exp-type><option>Proveedor</option><option>Personal</option></select></label>'
+          + '<label>Justificación (si sin respaldo)<input data-exp-just placeholder="Solo si no hay respaldo" /></label>';
+        wrap.appendChild(row);
+      };
+      addExpenseRow();
+      const addBtn = byId('btnAddPurchaseExpense'); if (addBtn) addBtn.onclick = addExpenseRow;
+      purchaseBtn.onclick = () => submitOrderStep(o.id, 'purchase');
+    }
   }
-function canRole(p){ return window.MLAuth && window.MLAuth.can(p); }  // ---------- Reports / Kardex ----------
+
+  // ---------- Reports / Kardex ----------
   let kardexItemsKey = '';
   function renderReports() {
     const itemSel = byId('kardexItem');
