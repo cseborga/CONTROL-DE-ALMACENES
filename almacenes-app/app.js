@@ -55,6 +55,7 @@
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
+  const r2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
   const qtyFmt = (n) => {
     const v = num(n);
     return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
@@ -1771,7 +1772,7 @@ async function submitOrderStep(id, action) {
       const authVal = (l.authorizedQty != null && Number(l.authorizedQty) > 0) ? l.authorizedQty : l.qty;
       const avail = getAvailable(dispatchWhId, l.itemId);
       const fromVal = (l.reservedQty != null) ? l.reservedQty : Math.min(authVal, avail);
-      const canEditAuth = (o.status === 'Solicitado' || (o.status||'').indexOf('Revisado') === 0) && (canRole('orders.approve') || canRole('*'));
+      const canEditAuth = (o.status === 'Solicitado' || (o.status||'').indexOf('Revisado') === 0 || o.status === 'Autorizado') && (canRole('orders.approve') || canRole('*'));
       const buyVal = Math.max(0, num(authVal) - num(fromVal));
       return '<tr data-step-line="'+esc(l.itemId)+'">'
         + '<td style="text-align:center">'+(idx+1)+'</td><td>'+esc(l.code)+'</td><td>'+esc(l.name)+'</td><td>'+esc(l.unit)+'</td>'
@@ -1791,7 +1792,7 @@ async function submitOrderStep(id, action) {
 
     let actions = '';
     const isLogistica = canRole('orders.approve') || canRole('*');
-    if ((o.status === 'Solicitado' || (o.status||'').indexOf('Revisado') === 0) && isLogistica) {
+    if ((o.status === 'Solicitado' || (o.status||'').indexOf('Revisado') === 0 || o.status === 'Autorizado') && isLogistica) {
       actions = ''
         + '<div class="sub-section-title">PASO 2 - Autorización Logística (autorizar cantidades / compra / stock)</div>'
         + '<div class="muted" style="margin-bottom:8px;padding:8px;border:1px solid #f0d6d6;background:#fff8f8;border-radius:8px">'
@@ -1808,7 +1809,7 @@ async function submitOrderStep(id, action) {
         +   '<div class="sig-box"><div class="sig-head"><span>Firma de quien autoriza (Logística)</span><button type="button" class="btn ghost small" data-clear-sig="stepApproveSig">Limpiar</button></div><canvas id="stepApproveSig" class="sig-canvas" width="520" height="140"></canvas></div>'
         +   '<div class="form-actions"><button class="btn" id="btnDoApprove">Autorizar pedido y designar comprador</button></div>'
         + '</div>';
-    } else if (o.status === 'Autorizado' && (isAssignedBuyer || isLogistica)) {
+    } else if (o.status === 'Autorizado' && (isAssignedBuyer && !isLogistica)) {
       actions = ''
         + '<div class="sub-section-title">PASO 3A - Compra / Rendición (comprador designado)</div>'
         + '<p class="muted">Registre la compra/rendición. Las cantidades autorizadas por Logística no se pueden modificar.</p>'
