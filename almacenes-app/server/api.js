@@ -22,9 +22,10 @@ const sendJSON = (res, status, obj) => {
 const publicUser = u => ({ id: u.id, username: u.username, fullName: u.fullName, roleId: u.roleId, cargo: u.cargo, obraIds: u.obraIds || [], mustChangePassword: !!u.mustChangePassword, active: u.active !== false, createdAt: u.createdAt });
 const r2 = n => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
 const stockKey = (whId, itemId) => `${whId}__${itemId}`;
-const getStock = (db, whId, itemId) => Number(db.stock[stockKey(whId, itemId)]) || 0;
-const addStock = (db, whId, itemId, delta) => { if (!whId || !itemId) return; db.stock[stockKey(whId, itemId)] = r2(getStock(db, whId, itemId) + Number(delta || 0)); };
-const getReserved = (db, whId, itemId) => Number(db.reservations[stockKey(whId, itemId)]) || 0;
+const getStock = (db, whId, itemId) => { const v = db.stock[stockKey(whId, itemId)]; return Number((v && typeof v === 'object') ? v.qty : v) || 0; };
+const setStock = (db, whId, itemId, qty) => { if (!whId || !itemId) return; db.stock[stockKey(whId, itemId)] = r2(qty); };
+const addStock = (db, whId, itemId, delta) => { if (!whId || !itemId) return; setStock(db, whId, itemId, getStock(db, whId, itemId) + Number(delta || 0)); };
+const getReserved = (db, whId, itemId) => { const v = db.reservations[stockKey(whId, itemId)]; return Number((v && typeof v === 'object') ? v.qty : v) || 0; };
 const addReserved = (db, whId, itemId, delta) => { if (!whId || !itemId) return; db.reservations[stockKey(whId, itemId)] = Math.max(0, r2(getReserved(db, whId, itemId) + Number(delta || 0))); };
 const periodOf = (date) => String(date || new Date().toISOString().slice(0, 10)).slice(0, 7);
 
@@ -414,12 +415,10 @@ function createApi(state, callbacks) {
           const qty = r2(l.qty);
           if (!it) throw Object.assign(new Error('El material debe pertenecer al catálogo maestro.'), { status: 400 });
           if (!Number.isFinite(qty) || qty <= 0) throw Object.assign(new Error(`Cantidad inválida para ${it.code}.`), { status: 400 });
-          const available = Math.max(0, r2(getStock(db, reserveWh.id, it.id) - getReserved(db, reserveWh.id, it.id)));
-          const reservedQty = Math.min(qty, available);
-          addReserved(db, reserveWh.id, it.id, reservedQty);
+          // La reserva se define en Paso 2 (Logística). Al crear pedido no se reserva automáticamente.
           return {
             itemId: it.id, code: it.code, name: it.name, unit: it.unit,
-            qty, reservedQty, buyQty: r2(qty - reservedQty), authorizedQty: 0, purchasedQty: 0, receivedQty: 0,
+            qty, reservedQty: 0, buyQty: qty, authorizedQty: 0, purchasedQty: 0, receivedQty: 0,
             characteristics: String(l.characteristics || '').slice(0, 150),
             unitPrice: r2(l.unitPrice || 0), note: String(l.note || '').slice(0, 200)
           };
@@ -446,7 +445,7 @@ function createApi(state, callbacks) {
         return sendJSON(res, 201, { order });
       }
       const orderMatch = p.match(/^\/api\/orders\/([^/]+)$/);
-      if (orderMatch && method === 'PUT') {
+      if (orderMatch && (method === 'PUT' || method === 'POST')) {
         const order = (db.orders || []).find(o => o.id === orderMatch[1]);
         if (!order) return sendJSON(res, 404, { error: 'Pedido no encontrado.' });
         if (!authSvc.userScope(auth, order.origin === 'OFICINA' ? '' : order.obraId)) return sendJSON(res, 403, { error: 'Sin acceso a esta obra.' });
@@ -469,19 +468,35 @@ function createApi(state, callbacks) {
           const buyer = String(b.buyer || buyerNames.join(', ')).trim();
           if (!buyerUserIds.length && !buyer) return sendJSON(res, 400, { error: 'Designe al menos un responsable de compras (usuario).' });
           const dispatchWarehouseId = String(b.dispatchWarehouseId || order.reserveWarehouseId || '');
+          const dispatchWh = (db.warehouses||[]).find(w => w.id === dispatchWarehouseId);
+          if (!dispatchWh) return sendJSON(res, 400, { error: 'Seleccione un almacén de despacho válido.' });
+          // liberar reservas previas (si existían) antes de aplicar nueva decisión
+          const prevDispatch = order.approval?.dispatchWarehouseId || order.reserveWarehouseId;
+          (order.lines||[]).forEach(l => { if (l.reservedQty > 0) { addReserved(db, prevDispatch, l.itemId, -l.reservedQty); l.reservedQty = 0; } });
+
           const authLines = Array.isArray(b.lines) ? b.lines : [];
           order.lines.forEach(l => {
-            const src = authLines.find(x => x.itemId === l.itemId);
-            const q = src ? r2(src.authorizedQty ?? src.qty) : r2(l.qty);
-            if (!Number.isFinite(q) || q < 0 || q > r2(l.qty)) throw Object.assign(new Error(`Cantidad autorizada inválida para ${l.code}.`), { status: 400 });
-            l.authorizedQty = q;
-            l.buyQty = r2(Math.max(0, q - Number(l.reservedQty || 0)));
+            const src = authLines.find(x => x.itemId === l.itemId) || {};
+            let authorizedQty = r2(src.authorizedQty ?? l.qty);
+            if (!Number.isFinite(authorizedQty) || authorizedQty < 0 || authorizedQty > r2(l.qty)) throw Object.assign(new Error(`Cantidad autorizada inválida para ${l.code}.`), { status: 400 });
+            const available = Math.max(0, r2(getStock(db, dispatchWh.id, l.itemId) - getReserved(db, dispatchWh.id, l.itemId)));
+            // fromStockQty: cuánto se tomará del almacén de despacho (reserva). Si no viene, por defecto usa disponible (sin obligar compra).
+            let fromStockQty = src.fromStockQty !== undefined ? r2(src.fromStockQty) : Math.min(authorizedQty, available);
+            if (!Number.isFinite(fromStockQty) || fromStockQty < 0) fromStockQty = 0;
+            if (fromStockQty > authorizedQty) throw Object.assign(new Error(`"Desde stock" no puede ser mayor a lo autorizado para ${l.code}.`), { status: 400 });
+            if (fromStockQty > available) throw Object.assign(new Error(`Stock insuficiente en ${dispatchWh.name} para ${l.code}. Disponible: ${available}.`), { status: 400 });
+            l.authorizedQty = authorizedQty;
+            l.reservedQty = fromStockQty;
+            l.buyQty = r2(Math.max(0, authorizedQty - fromStockQty));
+            l.purchasedQty = l.purchasedQty || 0;
+            addReserved(db, dispatchWh.id, l.itemId, fromStockQty);
           });
           order.approval = {
             by: auth.user.fullName || auth.user.username, byUser: auth.user.username, at: new Date().toISOString(),
             sig, buyer, buyerUserIds, buyerCi: String(b.buyerCi || '').trim(), dispatchWarehouseId,
             notes: String(b.notes || '').slice(0, 300)
           };
+          order.reserveWarehouseId = dispatchWarehouseId;
           order.buyerUserIds = buyerUserIds;
           order.status = 'Autorizado';
           audit.append(db, auth, { action: 'APPROVE_ORDER', entity: 'order', entityId: order.id, obraId: order.scopeId, label: `${order.number} · Comprador(es): ${buyer || '-'}`, ip });

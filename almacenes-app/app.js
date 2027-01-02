@@ -1668,46 +1668,59 @@
     byId('orderPrintArea').innerHTML = buildOrderHTML(o);
     byId('orderModal').classList.remove('hidden');
   }
-  function renderOrders() {
-    byId('baseCatalogBadge').textContent = `Catálogo maestro: ${db.items.length}`;
-    const workSel = byId('orderWork');
-    const prev = workSel.value;
-    const obras = (db.obras || []).filter(o => !window.MLAuth || window.MLAuth.scopeObra(o.id));
-    workSel.innerHTML = obras.map(o => `<option value="${esc(o.id)}">${esc(o.code)} · ${esc(o.name)}</option>`).join('') || '<option value="">(Sin obras registradas)</option>';
-    if (prev && obras.some(o => o.id === prev)) workSel.value = prev;
-    const filterSel = byId('orderWorkFilter');
-    const prevFilter = filterSel.value;
-    filterSel.innerHTML = `<option value="">Todos los pedidos</option><option value="OFICINA">Pedidos de oficina</option>` + obras.map(o => `<option value="${esc(o.id)}">${esc(o.code)} · ${esc(o.name)}</option>`).join('');
-    if (prevFilter) filterSel.value = prevFilter;
-    syncOrderOriginUI();
-    byId('orderDate').value = byId('orderDate').value || todayISO();
-    const all = [...db.orders].sort((a,b)=> String(b.createdAt || b.date).localeCompare(String(a.createdAt || a.date)));
-    const f = filterSel.value;
-    const rows = !f ? all : all.filter(o => f === 'OFICINA' ? o.origin === 'OFICINA' : o.obraId === f);
-    byId('ordersCountBadge').textContent = `${rows.length} / ${all.length}`;
-    const tbody = byId('tblOrders').querySelector('tbody');
-    tbody.innerHTML = rows.length ? rows.map(o => `
-      <tr>
-        <td><strong>${esc(o.number)}</strong>${o.delivery?.movementNumber ? `<div class="muted" style="font-size:10px">${esc(o.delivery.movementNumber)}</div>` : ''}</td>
-        <td>${esc(fmtDateShort(o.date))}</td>
-        <td>${o.origin === 'OFICINA' ? statusPill('OFICINA', 'info') : statusPill('OBRA', 'ok')}<div class="muted" style="font-size:10px">${esc(orderScopeLabel(o))}</div></td>
-        <td>${esc(o.requester)}</td>
-        <td>${(o.lines || []).length}</td>
-        <td>${statusPill(o.status || 'Solicitado', ORDER_STATUS[o.status] || 'info')}</td>
-        <td class="actions-cell">
-          <button class="action-link" data-order-steps="${o.id}">Gestionar pasos</button>
-          <button class="action-link" data-view-order="${o.id}">Ver / PDF</button>
-        </td>
-      </tr>`).join('') : `<tr><td colspan="7" class="empty">No hay pedidos para este filtro.</td></tr>`;
-    if (!byId('tblOrderLines').querySelector('tbody').children.length) addOrderLine();
-    refreshOrderLineOptions();
-  }
-
-  // Pasos 2 y 3: revisión en almacén, aprobación de Logística y llegada al almacén de la obra
-  function orderStepsSignature(canvasId) {
-    setupSignature(canvasId);
-  }
-function canRole(p){ return window.MLAuth && window.MLAuth.can(p); }  function renderOrders() {
+async function submitOrderStep(id, action) {
+    const o = db.orders.find(x => x.id === id); if (!o) return;
+    const payload = { action };
+    if (action === 'approve') {
+      const sel = byId('stepBuyerUsers');
+      const buyerUserIds = sel ? Array.from(sel.selectedOptions).map(op => op.value).filter(Boolean) : [];
+      if (!buyerUserIds.length) return toast('Seleccione al menos un comprador (usuario).', 'error');
+      payload.buyerUserIds = buyerUserIds;
+      payload.dispatchWarehouseId = byId('stepDispatchWarehouse')?.value || '';
+      payload.notes = (byId('stepApprovalNotes')?.value || '').trim();
+      payload.signature = signatureData('stepApproveSig');
+      payload.lines = (o.lines||[]).map(l => ({
+        itemId: l.itemId,
+        authorizedQty: num(document.querySelector('[data-auth-line="'+CSS.escape(l.itemId)+'"]')?.value),
+        fromStockQty: num(document.querySelector('[data-from-line="'+CSS.escape(l.itemId)+'"]')?.value)
+      }));
+    }
+    if (action === 'review') {
+      payload.notes = (byId('stepReviewNotes')?.value || '').trim();
+      payload.signature = signatureData('stepReviewSig');
+    }
+    if (action === 'purchase') {
+      payload.purchaseDate = byId('stepPurchaseDate')?.value || todayISO();
+      payload.deliveredAmount = num(byId('stepDeliveredAmount')?.value);
+      payload.method = byId('stepPurchaseMethod')?.value || 'Efectivo';
+      payload.notes = (byId('stepPurchaseNotes')?.value || '').trim();
+      payload.expenses = Array.from(document.querySelectorAll('#stepPurchaseExpenses .form-grid')).map(row => ({
+        date: payload.purchaseDate,
+        beneficiary: row.querySelector('[data-exp-beneficiary]')?.value?.trim() || '',
+        amount: num(row.querySelector('[data-exp-amount]')?.value),
+        type: row.querySelector('[data-exp-type]')?.value || 'Proveedor',
+        method: payload.method,
+        reference: '',
+        attachmentId: '',
+        noSupport: true,
+        justification: row.querySelector('[data-exp-just]')?.value?.trim() || 'Sin respaldo adjunto en Paso 3A.'
+      })).filter(e => e.amount > 0);
+      if (!payload.expenses.length) return toast('Agregue al menos un gasto con monto.', 'error');
+      payload.approvalSig = 'STEP3A';
+    }
+    if (action === 'receive') {
+      payload.date = byId('stepReceiveDate')?.value || todayISO();
+      payload.notes = (byId('stepReceiveNotes')?.value || '').trim();
+      payload.signature = signatureData('stepReceiveSig');
+    }
+    try {
+      const res = await window.MLApi.post('/api/orders/' + encodeURIComponent(id), payload);
+      await pullCloud(true);
+      renderAll();
+      toast('Pedido actualizado.');
+      openOrderSteps(id);
+    } catch (err) { toast(err.message || 'No se pudo actualizar el pedido.', 'error'); }
+  }function renderOrders() {
     byId('baseCatalogBadge').textContent = `Catálogo maestro: ${db.items.length}`;
     const workSel = byId('orderWork');
     const prev = workSel.value;
