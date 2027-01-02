@@ -13,7 +13,7 @@
     localStorage.setItem(USER_KEY, JSON.stringify(data.user || null));
     localStorage.setItem(ROLE_KEY, JSON.stringify(data.role || null));
   };
-  const clear = () => { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); localStorage.removeItem(ROLE_KEY); };
+  const clear = () => { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); localStorage.removeItem(ROLE_KEY); localStorage.removeItem(IMP_KEY); };
   const headers = () => token() ? { Authorization: 'Bearer ' + token() } : {};
   const attachmentUrl = (id, download = false) => {
     const q = new URLSearchParams();
@@ -22,9 +22,16 @@
     const s = q.toString();
     return '/api/attachments/' + encodeURIComponent(id) + (s ? '?' + s : '');
   };
-  const perms = () => (role()?.permissions) || [];
+  const IMP_KEY = 'ml_auth_impersonation';
+  const impersonating = () => { try { return JSON.parse(localStorage.getItem(IMP_KEY) || 'null'); } catch (e) { return null; } };
+  const setImpersonation = (imp) => { if (!imp) localStorage.removeItem(IMP_KEY); else localStorage.setItem(IMP_KEY, JSON.stringify(imp)); };
+  const effectiveRole = () => impersonating()?.role || role();
+  const perms = () => (effectiveRole()?.permissions) || [];
+  const realPerms = () => (role()?.permissions) || [];
+  const canReal = (perm) => { const p = realPerms(); return p.includes('*') || p.includes(perm); };
   const can = (perm) => { const p = perms(); return p.includes('*') || p.includes(perm); };
   const canWrite = () => !perms().includes('readonly');
+  const isDev = () => canReal('dev.impersonate') || canReal('*');
   const scopeObra = (obraId) => {
     if (!perms().includes('only.own.obra')) return true;
     const own = (user()?.obraIds || []).filter(Boolean);
@@ -54,5 +61,5 @@
     clear();
     location.replace('login.html');
   }
-  window.MLAuth = { token, user, role, saveSession, clear, headers, attachmentUrl, perms, can, canWrite, scopeObra, verify, logout, gotoLogin };
+  window.MLAuth = { token, user, role: effectiveRole, realRole: role, saveSession, clear, headers, attachmentUrl, perms, realPerms, can, canReal, canWrite, isDev, scopeObra, verify, logout, gotoLogin, impersonating, setImpersonation };
 })();

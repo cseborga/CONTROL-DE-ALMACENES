@@ -2242,16 +2242,23 @@ function setupImpersonation() {
     setupSignature('sigReceive');
     const session = window.MLAuth ? await window.MLAuth.verify() : null;
     if (!session && window.location.pathname !== '/' && !window.location.pathname.endsWith('/login.html')) return;
+    const u = byId('authUserName'); if (u) u.textContent = (window.MLAuth?.user()?.fullName || window.MLAuth?.user()?.username || 'Usuario');
+    const r = byId('authUserRole'); if (r) r.textContent = (window.MLAuth?.role()?.name || '') + (window.MLAuth?.impersonating?.() ? ' (modo prueba)' : '');
+    const lo = byId('btnLogout'); if (lo) lo.onclick = async () => { try { await window.MLApi.post('/api/auth/logout', {}); } catch(e){} window.MLAuth?.clear(); window.MLAuth?.setImpersonation?.(null); location.href = 'login.html'; };
     window.MLPermissions?.applyToNav();
     wireEvents();
     clearAssetForm();
     addLineRow();
     addOrderLine();
     renderAll();
+    setupImpersonation();
+    setupDemoActions();
     const lastView = db.session.lastView;
     if (lastView && views.includes(lastView) && (!window.MLPermissions || window.MLPermissions.canView(lastView))) showView(lastView); else window.MLApp.__pendingFirstView = 'dashboard';
     setInterval(updateClock, 30000);
     await pullCloud(true);
+    renderAll();
+    setupImpersonation();
     lastDBSnapshot = snapshotForAudit();
     if (window.MLApp.__pendingFirstView) { showView(window.MLApp.__pendingFirstView); delete window.MLApp.__pendingFirstView; }
     window.MLApi?.startRealtime(notifyRealtime);

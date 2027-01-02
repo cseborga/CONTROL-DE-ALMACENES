@@ -58,6 +58,14 @@ function seedDemoData(db) {
     const k = `${general.id}__${it.id}`; db.stock[k] = { warehouseId: general.id, itemId: it.id, qty: qtys[i] || 10 };
   });
   if (oficina && items[0]) { const k=`${oficina.id}__${items[0].id}`; db.stock[k]={warehouseId:oficina.id,itemId:items[0].id,qty:15}; }
+  // stock demo también en almacenes de obra (para pruebas)
+  const obraWhs = (db.warehouses||[]).filter(w => w.type==='OBRA');
+  obraWhs.forEach((w, wi) => {
+    items.slice(0,5).forEach((it, i) => {
+      const k = `${w.id}__${it.id}`;
+      db.stock[k] = { warehouseId: w.id, itemId: it.id, qty: [20,10,8,5,30][i] || 5 };
+    });
+  });
   // sample orders in different states
   const obra1 = db.obras[0]; const wh1 = db.warehouses.find(w=>w.obraId===obra1.id);
   const comprador = db.users.find(u=>u.username==='compras1');
