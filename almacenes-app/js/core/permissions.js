@@ -7,19 +7,25 @@
     archivos: 'archivos', reports: 'reportes', obras: 'obras', admin: 'admin.users',
     settings: 'settings'
   };
-  const canView = (view) => {
+    const canView = (view) => {
     const perm = VIEW_PERMISSION[view];
-    return !perm || !window.MLAuth || window.MLAuth.can(perm) || window.MLAuth.can('admin.users');
+    if (!perm) return true;
+    if (!window.MLAuth) return true;
+    if (perm === 'admin.users') return window.MLAuth.can('admin.users') || window.MLAuth.can('dev.impersonate') || window.MLAuth.can('*');
+    if (perm === 'settings') return window.MLAuth.can('settings') || window.MLAuth.can('admin.users') || window.MLAuth.can('*');
+    return window.MLAuth.can(perm) || window.MLAuth.can('*');
   };
   const applyToNav = () => {
     document.querySelectorAll('#nav button[data-view]').forEach(b => {
       b.classList.toggle('hidden', !canView(b.dataset.view));
     });
   };
-  const userLabel = () => {
+    const userLabel = () => {
     const u = window.MLAuth?.user();
     const r = window.MLAuth?.role();
-    return u ? `${u.fullName || u.username} · ${u.cargo || r?.name || ''}` : 'Administrador local';
+    const imp = window.MLAuth?.impersonating?.();
+    const base = u ? `${u.fullName || u.username} · ${u.cargo || r?.name || ''}` : 'Usuario';
+    return imp ? `${base} (viendo como: ${imp.label || imp.roleName || 'rol'})` : base;
   };
   window.MLPermissions = { VIEW_PERMISSION, canView, applyToNav, userLabel };
 })();

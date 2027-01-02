@@ -4,7 +4,20 @@
   const A = () => window.MLApp, API = () => window.MLApi, Auth = () => window.MLAuth;
   const $ = id => document.getElementById(id);
   const esc = s => A().esc(s), money = n => A().moneyFmt(n), num = n => A().num(n);
-  const canEdit = () => Auth().canWrite() && (Auth().can('payments.create') || Auth().can('orders.create') || Auth().can('*'));
+  const canEdit = () => {
+    if (!Auth().canWrite()) return false;
+    if (Auth().can('*') || Auth().can('orders.approve')) return true;
+    // compras: solo si tiene pedidos asignados (se valida también en servidor)
+    if (Auth().can('payments.create')) return true;
+    return false;
+  };
+  const isViewerOnlyPending = () => {
+    const p = Auth().perms ? Auth().perms() : [];
+    if (p.includes('*')) return false;
+    const isWarehouse = p.includes('orders.receive') && !p.includes('orders.approve');
+    const isRequester = p.includes('orders.create') && !p.includes('orders.approve');
+    return isWarehouse || isRequester;
+  };
   const readFile = file => new Promise((resolve, reject) => {
     const fr = new FileReader();
     fr.onload = () => resolve(fr.result); fr.onerror = reject; fr.readAsDataURL(file);

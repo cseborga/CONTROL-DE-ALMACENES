@@ -26,6 +26,14 @@
         <div id="authUserBox">
           <div class="auth-name" id="authUserName">Usuario</div>
           <div class="auth-role" id="authUserRole">Rol / Cargo</div>
+          <div id="impersonationBox" class="hidden" style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+            <select id="impersonateRoleSelect" class="small"></select>
+            <div class="row gap" style="gap:6px">
+              <button class="btn ghost small" id="btnImpersonate">Ver como</button>
+              <button class="btn ghost small hidden" id="btnStopImpersonate">Volver</button>
+            </div>
+            <div class="muted" id="impersonationStatus" style="font-size:11px"></div>
+          </div>
           <button class="btn ghost small" id="btnLogout">Cerrar sesión</button>
         </div>
         <div id="legacySessionBox" class="hidden">

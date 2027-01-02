@@ -1707,6 +1707,45 @@
   function orderStepsSignature(canvasId) {
     setupSignature(canvasId);
   }
+function canRole(p){ return window.MLAuth && window.MLAuth.can(p); }  function renderOrders() {
+    byId('baseCatalogBadge').textContent = `Catálogo maestro: ${db.items.length}`;
+    const workSel = byId('orderWork');
+    const prev = workSel.value;
+    const obras = (db.obras || []).filter(o => !window.MLAuth || window.MLAuth.scopeObra(o.id));
+    workSel.innerHTML = obras.map(o => `<option value="${esc(o.id)}">${esc(o.code)} · ${esc(o.name)}</option>`).join('') || '<option value="">(Sin obras registradas)</option>';
+    if (prev && obras.some(o => o.id === prev)) workSel.value = prev;
+    const filterSel = byId('orderWorkFilter');
+    const prevFilter = filterSel.value;
+    filterSel.innerHTML = `<option value="">Todos los pedidos</option><option value="OFICINA">Pedidos de oficina</option>` + obras.map(o => `<option value="${esc(o.id)}">${esc(o.code)} · ${esc(o.name)}</option>`).join('');
+    if (prevFilter) filterSel.value = prevFilter;
+    syncOrderOriginUI();
+    byId('orderDate').value = byId('orderDate').value || todayISO();
+    const all = [...db.orders].sort((a,b)=> String(b.createdAt || b.date).localeCompare(String(a.createdAt || a.date)));
+    const f = filterSel.value;
+    const rows = !f ? all : all.filter(o => f === 'OFICINA' ? o.origin === 'OFICINA' : o.obraId === f);
+    byId('ordersCountBadge').textContent = `${rows.length} / ${all.length}`;
+    const tbody = byId('tblOrders').querySelector('tbody');
+    tbody.innerHTML = rows.length ? rows.map(o => `
+      <tr>
+        <td><strong>${esc(o.number)}</strong>${o.delivery?.movementNumber ? `<div class="muted" style="font-size:10px">${esc(o.delivery.movementNumber)}</div>` : ''}</td>
+        <td>${esc(fmtDateShort(o.date))}</td>
+        <td>${o.origin === 'OFICINA' ? statusPill('OFICINA', 'info') : statusPill('OBRA', 'ok')}<div class="muted" style="font-size:10px">${esc(orderScopeLabel(o))}</div></td>
+        <td>${esc(o.requester)}</td>
+        <td>${(o.lines || []).length}</td>
+        <td>${statusPill(o.status || 'Solicitado', ORDER_STATUS[o.status] || 'info')}</td>
+        <td class="actions-cell">
+          <button class="action-link" data-order-steps="${o.id}">Gestionar pasos</button>
+          <button class="action-link" data-view-order="${o.id}">Ver / PDF</button>
+        </td>
+      </tr>`).join('') : `<tr><td colspan="7" class="empty">No hay pedidos para este filtro.</td></tr>`;
+    if (!byId('tblOrderLines').querySelector('tbody').children.length) addOrderLine();
+    refreshOrderLineOptions();
+  }
+
+  // Pasos 2 y 3: revisión en almacén, aprobación de Logística y llegada al almacén de la obra
+  function orderStepsSignature(canvasId) {
+    setupSignature(canvasId);
+  }
   function openOrderSteps(id) {
     const o = db.orders.find(x => x.id === id);
     if (!o) return;
@@ -2174,7 +2213,30 @@
     qsa('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.add('hidden'); }));
   }
 
-  // ---------- Init ----------
+function setupImpersonation() {
+    const box = byId('impersonationBox');
+    const sel = byId('impersonateRoleSelect');
+    const btn = byId('btnImpersonate');
+    const stop = byId('btnStopImpersonate');
+    const status = byId('impersonationStatus');
+    if (!box || !window.MLAuth) return;
+    const isDev = window.MLAuth.isDev && window.MLAuth.isDev();
+    box.classList.toggle('hidden', !isDev);
+    const devActions = byId('devDataActions');
+    if (devActions) devActions.style.display = isDev ? 'flex' : 'none';
+    if (!isDev) return;
+    const roles = (db.roles || []).filter(r => r.id !== 'ROL_DEV');
+    sel.innerHTML = '<option value="">-- Seleccionar rol para ver como --</option>' + roles.map(r => '<option value="' + esc(r.id) + '">' + esc(r.name) + '</option>').join('');
+    const imp = window.MLAuth.impersonating();
+    if (imp) { sel.value = imp.roleId || ''; status.textContent = 'Modo prueba activo: ' + (imp.label||''); stop.classList.remove('hidden'); }
+    btn.onclick = () => {
+      const roleId = sel.value; const role = roles.find(r=>r.id===roleId);
+      if (!role) return toast('Seleccione un rol.', 'error');
+      window.MLAuth.setImpersonation({ roleId: role.id, role: role, label: role.name });
+      toast('Viendo como: ' + role.name); location.reload();
+    };
+    stop.onclick = () => { window.MLAuth.setImpersonation(null); toast('Volviste a tu rol real.'); location.reload(); };
+  }  // ---------- Init ----------
   async function init() {
     setupSignature('sigDeliver');
     setupSignature('sigReceive');

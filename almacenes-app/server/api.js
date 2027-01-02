@@ -246,8 +246,10 @@ function createApi(state, callbacks) {
 
       // ---------- Usuarios y roles ----------
       if (p === '/api/users' && method === 'GET') {
-        if (!authSvc.can(auth, 'admin.users')) return sendJSON(res, 403, { error: 'Sin permiso para gestionar usuarios.' });
-        return sendJSON(res, 200, { users: db.users.map(publicUser), roles: db.roles });
+        if (!authSvc.can(auth, 'admin.users') && !authSvc.can(auth, 'orders.approve') && !authSvc.can(auth, '*')) return sendJSON(res, 403, { error: 'Sin permiso para listar usuarios.' });
+        const includePrivate = authSvc.can(auth, 'admin.users');
+        const users = (db.users||[]).filter(u => u.active !== false).map(u => includePrivate ? publicUser(u) : ({ id: u.id, username: u.username, fullName: u.fullName, roleId: u.roleId, cargo: u.cargo }));
+        return sendJSON(res, 200, { users, roles: db.roles });
       }
       if (p === '/api/users' && method === 'POST') {
         if (!authSvc.can(auth, 'admin.users') || !canWrite) return sendJSON(res, 403, { error: 'Sin permiso para crear usuarios.' });
@@ -374,7 +376,24 @@ function createApi(state, callbacks) {
 
       // ---------- Pedidos por pasos (Paso 1 / revisión / aprobación / llegada) ----------
       if (p === '/api/orders' && method === 'GET') {
-        return sendJSON(res, 200, { orders: (db.orders || []).filter(o => authSvc.userScope(auth, o.origin === 'OFICINA' ? '' : o.obraId)) });
+        const obra = url.searchParams.get('obra') || '';
+        const perms = (auth.role.permissions||[]);
+        const isAdmin = perms.includes('*');
+        const isLogistica = authSvc.can(auth, 'orders.approve');
+        const isWarehouse = authSvc.can(auth, 'orders.receive') && !isLogistica && !isAdmin;
+        const isBuyerOnly = authSvc.can(auth, 'payments.create') && !isLogistica && !authSvc.can(auth, 'orders.create') && !isAdmin && !isWarehouse;
+        const orders = (db.orders || []).filter(o => {
+          if (obra && o.obraId !== obra && o.scopeId !== obra) return false;
+          if (isAdmin || isLogistica) return true;
+          if (isBuyerOnly) return (o.buyerUserIds||[]).includes(auth.user.id) || (o.approval?.buyerUserIds||[]).includes(auth.user.id);
+          if (isWarehouse) {
+            const own = (auth.user.obraIds||[]);
+            if (!own.length) return true;
+            return own.includes(o.scopeId) || own.includes(o.obraId) || own.includes(o.warehouseId) || own.includes(o.reserveWarehouseId) || (o.origin==='OFICINA' && own.includes('OFICINA')) || own.some(id => { const w=(db.warehouses||[]).find(x=>x.id===id); return w && (w.id===o.warehouseId || w.id===o.reserveWarehouseId || w.code==='OFICINA' && o.origin==='OFICINA'); });
+          }
+          return authSvc.userScope(auth, o.origin === 'OFICINA' ? '' : o.obraId);
+        });
+        return sendJSON(res, 200, { orders });
       }
       if (p === '/api/orders' && method === 'POST') {
         if (!canWrite || !authSvc.can(auth, 'orders.create')) return sendJSON(res, 403, { error: 'Sin permiso para crear pedidos.' });
@@ -386,7 +405,7 @@ function createApi(state, callbacks) {
         if (!String(b.requester || '').trim()) return sendJSON(res, 400, { error: 'Ingrese el responsable del pedido.' });
         const linesIn = Array.isArray(b.lines) ? b.lines : [];
         if (!linesIn.length) return sendJSON(res, 400, { error: 'Agregue al menos un material del catálogo maestro.' });
-        const destWh = origin === 'OFICINA' ? baseWarehouse(db, 'OFICINA') : (db.warehouses.find(w => w.id === scope.id ? false : w.obraId === scope.id) || null);
+        const destWh = origin === 'OFICINA' ? baseWarehouse(db, 'OFICINA') : (db.warehouses.find(w => w.obraId === scope.id) || null);
         if (!destWh) return sendJSON(res, 400, { error: 'La obra no tiene almacén asignado.' });
         const reserveWh = origin === 'OFICINA' ? baseWarehouse(db, 'OFICINA') : baseWarehouse(db, 'GENERAL');
         const date = String(b.date || new Date().toISOString().slice(0, 10));
@@ -400,7 +419,7 @@ function createApi(state, callbacks) {
           addReserved(db, reserveWh.id, it.id, reservedQty);
           return {
             itemId: it.id, code: it.code, name: it.name, unit: it.unit,
-            qty, reservedQty, buyQty: r2(qty - reservedQty), authorizedQty: 0, receivedQty: 0,
+            qty, reservedQty, buyQty: r2(qty - reservedQty), authorizedQty: 0, purchasedQty: 0, receivedQty: 0,
             characteristics: String(l.characteristics || '').slice(0, 150),
             unitPrice: r2(l.unitPrice || 0), note: String(l.note || '').slice(0, 200)
           };
@@ -412,8 +431,9 @@ function createApi(state, callbacks) {
           warehouseId: destWh.id, reserveWarehouseId: reserveWh.id,
           requester: String(b.requester).trim(), area: String(b.area || '').trim(),
           notes: String(b.notes || '').slice(0, 500),
-          status: 'Solicitado', review: null, approval: null, delivery: null,
-          createdBy: auth.user.fullName || auth.user.username, createdByUser: auth.user.username,
+          status: 'Solicitado', review: null, approval: null, purchase: null, delivery: null,
+          buyerUserIds: [],
+          createdBy: auth.user.fullName || auth.user.username, createdByUser: auth.user.username, createdByUserId: auth.user.id,
           createdAt: new Date().toISOString(), lines
         };
         db.orders.push(order);
@@ -443,65 +463,136 @@ function createApi(state, callbacks) {
           return sendJSON(res, 200, { order });
         }
         if (action === 'approve') {
-          if (!canWrite || !authSvc.can(auth, 'orders.approve')) return sendJSON(res, 403, { error: 'Solo el Jefe de Logística o Administrador puede autorizar pedidos.' });
-          if (!order.review) return sendJSON(res, 400, { error: 'El pedido debe revisarse primero en almacén.' });
-          const buyer = String(b.buyer || '').trim();
+          if (!canWrite || !authSvc.can(auth, 'orders.approve')) return sendJSON(res, 403, { error: 'Solo Logística/Administrador autorizado puede aprobar pedidos (Paso 2).' });
+          const buyerUserIds = Array.isArray(b.buyerUserIds) ? b.buyerUserIds.filter(id => (db.users||[]).some(u => u.id === id && u.active !== false)) : [];
+          const buyerNames = buyerUserIds.map(id => { const u=db.users.find(x=>x.id===id); return u ? (u.fullName||u.username) : ''; }).filter(Boolean);
+          const buyer = String(b.buyer || buyerNames.join(', ')).trim();
+          if (!buyerUserIds.length && !buyer) return sendJSON(res, 400, { error: 'Designe al menos un responsable de compras (usuario).' });
           const dispatchWarehouseId = String(b.dispatchWarehouseId || order.reserveWarehouseId || '');
+          const authLines = Array.isArray(b.lines) ? b.lines : [];
+          order.lines.forEach(l => {
+            const src = authLines.find(x => x.itemId === l.itemId);
+            const q = src ? r2(src.authorizedQty ?? src.qty) : r2(l.qty);
+            if (!Number.isFinite(q) || q < 0 || q > r2(l.qty)) throw Object.assign(new Error(`Cantidad autorizada inválida para ${l.code}.`), { status: 400 });
+            l.authorizedQty = q;
+            l.buyQty = r2(Math.max(0, q - Number(l.reservedQty || 0)));
+          });
           order.approval = {
             by: auth.user.fullName || auth.user.username, byUser: auth.user.username, at: new Date().toISOString(),
-            sig, buyer, buyerCi: String(b.buyerCi || '').trim(), dispatchWarehouseId,
+            sig, buyer, buyerUserIds, buyerCi: String(b.buyerCi || '').trim(), dispatchWarehouseId,
             notes: String(b.notes || '').slice(0, 300)
           };
-          order.lines.forEach(l => { l.authorizedQty = l.qty; });
+          order.buyerUserIds = buyerUserIds;
           order.status = 'Autorizado';
-          audit.append(db, auth, { action: 'APPROVE_ORDER', entity: 'order', entityId: order.id, obraId: order.scopeId, label: `${order.number} · Comprador/Despacho: ${buyer || '-'}`, ip });
+          audit.append(db, auth, { action: 'APPROVE_ORDER', entity: 'order', entityId: order.id, obraId: order.scopeId, label: `${order.number} · Comprador(es): ${buyer || '-'}`, ip });
           commit('orders', { action: 'approve-order', obraId: order.scopeId }, auth.user);
           return sendJSON(res, 200, { order });
         }
         if (action === 'receive') {
-          if (!canWrite || (!authSvc.can(auth, 'orders.receive') && !authSvc.can(auth, 'movements.create') && !authSvc.can(auth, 'orders.approve'))) return sendJSON(res, 403, { error: 'Sin permiso para registrar la llegada.' });
-          const received = Array.isArray(b.lines) ? b.lines : [];
-          if (!received.length) return sendJSON(res, 400, { error: 'Ingrese las cantidades recibidas.' });
-          const receiveLines = received.map(r => {
-            const line = order.lines.find(l => l.itemId === r.itemId);
-            const qty = r2(r.qty);
-            if (!line || !Number.isFinite(qty) || qty <= 0) throw Object.assign(new Error('Línea de recepción inválida.'), { status: 400 });
-            line.receivedQty = r2(Number(line.receivedQty || 0) + qty);
-            return { itemId: line.itemId, qty, note: String(r.note || 'Llegada a ' + order.scopeCode).slice(0, 200) };
-          });
-          // Liberar reservas y descontar del almacén de origen lo despachado
-          const dispatchWhId = order.approval?.dispatchWarehouseId || order.reserveWarehouseId;
+          if (!canWrite || !authSvc.can(auth, 'orders.receive')) return sendJSON(res, 403, { error: 'Sin permiso para confirmar llegada a almacén (Paso 3B).' });
+          if (!order.approval) return sendJSON(res, 400, { error: 'El pedido debe estar autorizado por Logística (Paso 2).' });
+          if (!order.purchase) return sendJSON(res, 400, { error: 'El pedido debe tener compra/rendición registrada (Paso 3A) antes de confirmar llegada.' });
+          if (!authSvc.canModifyWarehouse(auth, order.warehouseId, db)) return sendJSON(res, 403, { error: 'Solo el responsable del almacén destinatario asignado puede confirmar la llegada.' });
+          const recvDate = String(b.date || new Date().toISOString().slice(0, 10));
+          const period = periodOf(recvDate);
+          const dispatchWh = (db.warehouses || []).find(w => w.id === (order.approval.dispatchWarehouseId || order.reserveWarehouseId));
+          const destWh = (db.warehouses || []).find(w => w.id === order.warehouseId);
+          if (!dispatchWh || !destWh) return sendJSON(res, 400, { error: 'No se encontró almacén de despacho o destino.' });
+          const lines = [];
           order.lines.forEach(l => {
-            const rec = received.find(r => r.itemId === l.itemId);
-            if (!rec || !l.reservedQty) return;
-            const used = Math.min(l.reservedQty, r2(rec.qty));
-            addReserved(db, dispatchWhId, l.itemId, -used);
-            addStock(db, dispatchWhId, l.itemId, -used);
-            l.reservedQty = r2(l.reservedQty - used);
+            const max = r2(l.authorizedQty || l.qty);
+            if (l.reservedQty > 0) { addReserved(db, dispatchWh.id, l.itemId, -l.reservedQty); l.reservedQty = 0; }
+            const receivedQty = max;
+            l.receivedQty = receivedQty;
+            if (receivedQty <= 0) return;
+            const price = r2(l.unitPrice || 0);
+            lines.push({ itemId: l.itemId, code: l.code, name: l.name, unit: l.unit, qty: receivedQty, unitPrice: price, lineValue: r2(receivedQty * price) });
           });
-          const movement = recordMovement(db, auth, {
-            type: 'INGRESO',
-            date: String(b.date || new Date().toISOString()),
-            originWarehouseId: '', destWarehouseId: order.warehouseId,
-            rendicionId: b.rendicionId || '',
-            docRef: `Pedido ${order.number}`,
-            supplier: String(b.supplier || order.approval?.buyer || ''),
-            deliverer: String(b.deliverer || order.approval?.buyer || order.requester),
-            receiver: String(b.receiver || order.requester),
-            reason: `Llegada de pedido ${order.number}${order.area ? ' · ' + order.area : ''}`,
-            notes: String(b.notes || ''),
-            receiverSig: sig,
-            orderId: order.id,
-            lines: receiveLines,
-            pdfBase64: b.pdfBase64 || ''
-          }, ip, { allowDispatch: !!b.dispatch });
-          order.delivery = { by: auth.user.fullName || auth.user.username, at: new Date().toISOString(), movementId: movement.id, movementNumber: movement.number, rendicionCode: movement.rendicionCode || '' };
-          order.status = order.lines.every(l => Number(l.receivedQty || 0) >= Number(l.qty || 0)) ? 'Recibido' : 'Recibido parcial';
-          audit.append(db, auth, { action: 'RECEIVE_ORDER', entity: 'order', entityId: order.id, obraId: order.scopeId, label: `${order.number} · ${movement.number}`, ip });
+          if (!lines.length) return sendJSON(res, 400, { error: 'No hay cantidades autorizadas para recibir.' });
+          const income = {
+            id: uid('mov'), code: nextSeq(db, 'INGRESO', order.scopeCode, period),
+            type: 'INGRESO', date: recvDate, period, time: new Date().toLocaleTimeString('es-BO', { hour12: false }),
+            scopeId: order.scopeId, scopeCode: order.scopeCode, scopeType: order.scopeType,
+            originWarehouseId: '', destWarehouseId: destWh.id, originKind: 'EXTERNAL_PURCHASE',
+            project: order.scopeCode, requester: order.requester, responsible: auth.user.fullName || auth.user.username,
+            docRef: order.number, notes: `Llegada de pedido ${order.number} al almacén de obra. Compra/rendición: ${order.purchase?.rendicionCode || '-'}.`,
+            status: 'Activo', orderId: order.id, totalValue: r2(lines.reduce((s, l) => s + l.lineValue, 0)),
+            createdBy: auth.user.fullName || auth.user.username, createdByUser: auth.user.username, createdAt: new Date().toISOString(), lines
+          };
+          db.movements.push(income);
+          lines.forEach(l => setStock(db, destWh.id, l.itemId, getStock(db, destWh.id, l.itemId) + l.qty));
+          audit.append(db, auth, { action: 'CREATE_MOVEMENT', entity: 'movement', entityId: income.id, obraId: order.scopeId, label: `${income.code} · Llegada pedido ${order.number}`, after: { type: income.type, code: income.code }, ip });
+          order.delivery = { by: auth.user.fullName || auth.user.username, byUser: auth.user.username, at: new Date().toISOString(), sig, incomeMovementId: income.id, notes: String(b.notes || '').slice(0, 300) };
+          order.status = 'Recibido';
+          // marcar rendiciones del pedido como finalizadas
+          (db.rendiciones||[]).forEach(r => { if (r.orderId === order.id) { r.pendingFinal = false; r.finalizedAt = new Date().toISOString(); r.finalizedBy = auth.user.fullName || auth.user.username; } });
+          if (b.pdfBase64) {
+            const att = storage.saveDocumentPdf(db, auth, { obraId: order.scopeId, folderKey: 'COMPROBANTES', fileName: `${income.code}.pdf`, base64: b.pdfBase64, entityType: 'movimiento', entityId: income.id, period, notes: `Ingreso por llegada de pedido ${order.number}` }, ip);
+            income.pdfAttachmentId = att.id;
+          }
+          audit.append(db, auth, { action: 'RECEIVE_ORDER', entity: 'order', entityId: order.id, obraId: order.scopeId, label: `${order.number} · Ingreso ${income.code}`, ip });
           commit('orders', { action: 'receive-order', obraId: order.scopeId }, auth.user);
-          return sendJSON(res, 200, { order, movement });
+          return sendJSON(res, 200, { order, movement: income });
         }
-        if (action === 'cancel') {
+        if (action === 'purchase') {
+          // Paso 3A: comprador designado registra compra/rendición (sin cambiar cantidades autorizadas)
+          if (!canWrite || (!authSvc.can(auth, 'payments.create') && !authSvc.can(auth, 'orders.create'))) return sendJSON(res, 403, { error: 'Sin permiso para registrar compra (Paso 3A).' });
+          if (order.status !== 'Autorizado' && order.status !== 'Comprado') return sendJSON(res, 400, { error: 'El pedido debe estar autorizado por Logística.' });
+          const buyerIds = order.buyerUserIds || order.approval?.buyerUserIds || [];
+          const isAssigned = buyerIds.includes(auth.user.id);
+          const isAdmin = (auth.role.permissions||[]).includes('*') || authSvc.can(auth, 'orders.approve');
+          if (!isAssigned && !isAdmin) return sendJSON(res, 403, { error: 'Solo el comprador designado en Paso 2 puede registrar esta compra/rendición.' });
+          const purchaseDate = String(b.purchaseDate || new Date().toISOString().slice(0,10));
+          const delivered = r2(b.deliveredAmount);
+          if (!Number.isFinite(delivered) || delivered < 0) return sendJSON(res, 400, { error: 'Monto entregado inválido.' });
+          const scope = storage.scopeOf(db, order.scopeId);
+          // Paso 3A simplificado: acepta gastos con o sin respaldo. Si no hay respaldo, queda justificado y pendiente de validación por logística.
+          const expenses = (Array.isArray(b.expenses)?b.expenses:[]).map(e => {
+            const amount = r2(e.amount);
+            if (!Number.isFinite(amount) || amount <= 0) throw Object.assign(new Error('Monto de gasto inválido.'), { status: 400 });
+            const attId = String(e.attachmentId || '');
+            const noSupport = !!e.noSupport || !attId;
+            const exp = {
+              id: uid('exp'), date: String(e.date || purchaseDate),
+              type: e.type === 'Personal' ? 'Personal' : 'Proveedor',
+              beneficiary: String(e.beneficiary || '').trim() || 'Sin beneficiario',
+              amount, method: String(e.method || b.method || 'Efectivo'), reference: String(e.reference || '').trim(),
+              attachmentId: attId, noSupport,
+              justification: String(e.justification || (noSupport ? 'Sin respaldo adjunto en Paso 3A.' : '')).trim(),
+              approvedBy: noSupport ? '' : (auth.user.fullName || auth.user.username),
+              approvedAt: noSupport ? '' : new Date().toISOString(),
+              approvalSig: noSupport ? '' : String(e.approvalSig || '')
+            };
+            if (noSupport && !exp.justification) throw Object.assign(new Error('Todo gasto sin respaldo requiere justificación.'), { status: 400 });
+            return exp;
+          });
+          if (!expenses.length) return sendJSON(res, 400, { error: 'Agregue al menos un gasto.' });
+          const ren = {
+            id: uid('ren'), code: nextSeq(db, 'RENDICION', order.scopeCode, periodOf(purchaseDate)),
+            obraId: scope.id, scopeCode: order.scopeCode, scopeType: order.scopeType,
+            orderId: order.id, orderNumber: order.number, purchaseDate,
+            buyer: auth.user.fullName || auth.user.username,
+            buyerCi: String(b.buyerCi || '').trim(),
+            deliveredAmount: delivered, method: String(b.method || 'Efectivo'),
+            notes: String(b.notes || '').slice(0, 500),
+            expenses, status: 'Registrada', pendingFinal: true,
+            createdBy: auth.user.fullName || auth.user.username, createdByUser: auth.user.username, createdByUserId: auth.user.id,
+            createdAt: new Date().toISOString()
+          };
+          totalsOf(ren);
+          db.rendiciones.push(ren);
+          syncRendicionPayments(ren);
+          order.purchase = { by: auth.user.fullName || auth.user.username, byUser: auth.user.username, at: new Date().toISOString(), rendicionId: ren.id, rendicionCode: ren.code, notes: String(b.notes||'').slice(0,300) };
+          order.status = 'Comprado';
+          audit.append(db, auth, { action: 'PURCHASE_ORDER', entity: 'order', entityId: order.id, obraId: order.scopeId, label: `${order.number} · Rendición ${ren.code}`, ip });
+          if (b.pdfBase64) {
+            const att = storage.saveDocumentPdf(db, auth, { obraId: scope.id, folderKey: 'RENDICIONES', fileName: `${ren.code}.pdf`, base64: b.pdfBase64, entityType: 'rendicion', entityId: ren.id, period: periodOf(purchaseDate), notes: `Rendición ${ren.code} · Pedido ${order.number}` }, ip);
+            ren.pdfAttachmentId = att.id;
+          }
+          commit('orders', { action: 'purchase-order', obraId: order.scopeId }, auth.user);
+          return sendJSON(res, 200, { order, rendicion: ren });
+        }
+if (action === 'cancel') {
           if (!canWrite || (!authSvc.can(auth, 'orders.approve') && order.createdByUser !== auth.user.username)) return sendJSON(res, 403, { error: 'Sin permiso para anular este pedido.' });
           const dispatchWhId = order.approval?.dispatchWarehouseId || order.reserveWarehouseId;
           order.lines.forEach(l => { if (l.reservedQty) { addReserved(db, dispatchWhId, l.itemId, -l.reservedQty); l.reservedQty = 0; } });
@@ -528,7 +619,24 @@ function createApi(state, callbacks) {
       if (p === '/api/rendiciones' && method === 'GET') {
         const obra = url.searchParams.get('obra') || '';
         const orderId = url.searchParams.get('order') || '';
-        return sendJSON(res, 200, { rendiciones: (db.rendiciones || []).filter(r => (!obra || r.obraId === obra) && (!orderId || r.orderId === orderId) && authSvc.userScope(auth, r.obraId)) });
+        const perms = (auth.role.permissions||[]);
+        const isAdmin = perms.includes('*') || authSvc.can(auth,'orders.approve');
+        const isWarehouse = authSvc.can(auth,'orders.receive') && !isAdmin;
+        const isBuyerOnly = authSvc.can(auth,'payments.create') && !isAdmin && !authSvc.can(auth,'orders.create') && !isWarehouse;
+        const isRequester = authSvc.can(auth,'orders.create') && !isAdmin;
+        const rendiciones = (db.rendiciones || []).filter(r => {
+          if (obra && r.obraId !== obra) return false;
+          if (orderId && r.orderId !== orderId) return false;
+          if (isAdmin) return true;
+          if (isBuyerOnly) return r.createdByUserId === auth.user.id || (r.buyer||'').toLowerCase() === (auth.user.fullName||'').toLowerCase();
+          if (isWarehouse || isRequester) {
+            // ven solo de su alcance y cuando finalizó paso 3 (o marcado como pendiente)
+            if (!authSvc.userScope(auth, r.obraId)) return false;
+            return true; // se mostrará como pendiente en UI; API no oculta para no romper trazabilidad
+          }
+          return authSvc.userScope(auth, r.obraId);
+        });
+        return sendJSON(res, 200, { rendiciones });
       }
       function validateExpenses(auth, scope, expenses) {
         if (!Array.isArray(expenses)) return [];
@@ -590,6 +698,13 @@ function createApi(state, callbacks) {
         const order = b.orderId ? (db.orders || []).find(o => o.id === b.orderId) : null;
         if (!order) return sendJSON(res, 400, { error: 'Seleccione el pedido autorizado a rendir.' });
         if (order.status === 'Solicitado') return sendJSON(res, 400, { error: 'El pedido debe estar autorizado antes de rendir.' });
+        const buyerIds = order.buyerUserIds || order.approval?.buyerUserIds || [];
+        const isAssigned = buyerIds.includes(auth.user.id);
+        const isAdmin = (auth.role.permissions||[]).includes('*') || authSvc.can(auth, 'orders.approve');
+        if (buyerIds.length && !isAssigned && !isAdmin) return sendJSON(res, 403, { error: 'Solo el comprador designado en Paso 2 puede registrar la rendición de este pedido.' });
+        if (!buyerIds.length && authSvc.can(auth, 'payments.create') && !isAdmin && !authSvc.can(auth, 'orders.create')) {
+          return sendJSON(res, 403, { error: 'Este pedido no tiene comprador designado para usted.' });
+        }
         const delivered = r2(b.deliveredAmount);
         if (!Number.isFinite(delivered) || delivered < 0) return sendJSON(res, 400, { error: 'Ingrese el monto entregado para la compra.' });
         const expenses = validateExpenses(auth, scope, b.expenses || []);
@@ -598,17 +713,19 @@ function createApi(state, callbacks) {
           id: uid('ren'), code: nextSeq(db, 'RENDICION', scope.code, periodOf(purchaseDate)),
           obraId: scope.id, scopeCode: scope.code, scopeType: scope.type,
           orderId: order.id, orderNumber: order.number, purchaseDate,
-          buyer: String(b.buyer || order.approval?.buyer || '').trim(),
+          buyer: String(b.buyer || auth.user.fullName || order.approval?.buyer || '').trim(),
           buyerCi: String(b.buyerCi || order.approval?.buyerCi || '').trim(),
           deliveredAmount: delivered, method: String(b.method || 'Efectivo'),
           notes: String(b.notes || '').slice(0, 500),
           expenses, status: 'Registrada',
-          createdBy: auth.user.fullName || auth.user.username, createdByUser: auth.user.username,
+          pendingFinal: order.status !== 'Recibido',
+          createdBy: auth.user.fullName || auth.user.username, createdByUser: auth.user.username, createdByUserId: auth.user.id,
           createdAt: new Date().toISOString()
         };
         totalsOf(ren);
         db.rendiciones.push(ren);
         syncRendicionPayments(ren);
+        if (order.status === 'Autorizado') { order.status = 'Comprado'; order.purchase = order.purchase || { by: auth.user.fullName || auth.user.username, byUser: auth.user.username, at: new Date().toISOString(), rendicionId: ren.id, rendicionCode: ren.code, notes: String(b.notes||'').slice(0,300) }; }
         audit.append(db, auth, { action: 'CREATE_RENDICION', entity: 'rendicion', entityId: ren.id, obraId: scope.id, label: `${ren.code} · ${order.number} · Entregado Bs. ${delivered} · ${ren.balanceText} Bs. ${Math.abs(ren.balance)}`, after: { code: ren.code, purchaseDate, deliveredAmount: delivered, totalSpent: ren.totalSpent, balance: ren.balance }, ip });
         if (b.pdfBase64) {
           const att = storage.saveDocumentPdf(db, auth, { obraId: scope.id, folderKey: 'RENDICIONES', fileName: `${ren.code}.pdf`, base64: b.pdfBase64, entityType: 'rendicion', entityId: ren.id, period: periodOf(purchaseDate), notes: `Rendición ${ren.code} · Pedido ${order.number}` }, ip);
@@ -639,12 +756,29 @@ function createApi(state, callbacks) {
         return sendJSON(res, 200, { rendicion: ren });
       }
 
+      // ---------- Datos de prueba / reset (solo dev/logística) ----------
+      if (p === '/api/admin/seed-demo' && method === 'POST') {
+        if (!authSvc.can(auth,'*') && !authSvc.can(auth,'admin.users')) return sendJSON(res,403,{error:'Sin permiso.'});
+        const { seedDemoData } = require('./seed-demo');
+        seedDemoData(db);
+        commit('admin', { action:'seed-demo' }, auth.user);
+        return sendJSON(res,200,{ok:true, users:(db.users||[]).map(u=>({username:u.username, roleId:u.roleId}))});
+      }
+      if (p === '/api/admin/reset' && method === 'POST') {
+        if (!authSvc.can(auth,'*') && !authSvc.can(auth,'admin.users')) return sendJSON(res,403,{error:'Sin permiso.'});
+        const { resetToZero } = require('./seed-demo');
+        resetToZero(db);
+        commit('admin', { action:'reset-zero' }, auth.user);
+        return sendJSON(res,200,{ok:true});
+      }
+
       // ---------- Comprobantes de movimiento ----------
       if (p === '/api/movements' && method === 'POST') {
         if (!canWrite || !authSvc.can(auth, 'movements.create')) return sendJSON(res, 403, { error: 'Sin permiso para registrar movimientos.' });
         const b = await readBody(req);
         const destId = b.type === 'INGRESO' || b.type === 'AJUSTE' ? b.destWarehouseId : b.originWarehouseId;
-        if (!authSvc.userScope(auth, scopeOfWarehouse(db, destId)?.id || '')) return sendJSON(res, 403, { error: 'Sin acceso a esta obra.' });
+        if (!authSvc.canModifyWarehouse(auth, destId, db)) return sendJSON(res, 403, { error: 'Sin permiso para modificar este almacén.' });
+        if (b.type === 'TRANSFERENCIA' && b.originWarehouseId && !authSvc.canModifyWarehouse(auth, b.originWarehouseId, db)) return sendJSON(res, 403, { error: 'Sin permiso para transferir desde este almacén.' });
         const m = recordMovement(db, auth, b, ip);
         commit('movements', { action: 'create-movement', obraId: m.scopeId }, auth.user);
         return sendJSON(res, 201, { movement: m });
@@ -747,7 +881,7 @@ function createApi(state, callbacks) {
 
       // ---------- Catálogo maestro: alta atómica de insumos nuevos (desde pedido o catálogo) ----------
       if (p === '/api/items' && method === 'POST') {
-        if (!canWrite) return sendJSON(res, 403, { error: 'Su rol es de solo lectura.' });
+        if (!canWrite || (!authSvc.can(auth,'items') && !authSvc.can(auth,'orders.create') && !authSvc.can(auth,'*'))) return sendJSON(res, 403, { error: 'Sin permiso para registrar ítems en catálogo.' });
         const b = await readBody(req);
         const name = String(b.name || '').replace(/\s+/g, ' ').trim();
         const unit = String(b.unit || '').trim();
